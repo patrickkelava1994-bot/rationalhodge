@@ -1,0 +1,27 @@
+cert_id,kind,source,domain,status,axioms,invariant
+C_H13_MIRROR,lean_theorem,hodge13.lean,Wall1_Mirror,verified,zero_axioms+std,2-param CY4 PF + deg-3 mirror map + KP genus-0 GW instantons
+C_H14_WEIL,lean_theorem,hodge14.lean,Wall3_HC,verified,standard,"Gram=diag(24d,8d^2,8d); no isotropic 2-plane for (d=3,2),(d=1,3)"
+C_H15_PTOLEMY,lean_theorem,hodge15.lean,Wannerer,verified,standard,U23/U24+B2 Ptolemy phase transition + g=4->8 Prym
+C_H16_WANNERER,lean_theorem,hodge16.lean,Wannerer,verified,standard,"U_{2,m}+B2 all m>=3 via Sturm-Liouville T*S=I + Doob"
+C_H18_PRYM,lean_theorem,hodge18.lean,Wall3_HC,verified,standard,"All-n det(E)=det(H)^2 + g=3->7 Prym, type=(1,2,2,2), detH=8"
+C_H18_W1_SCAN,lean_theorem,hodge18.lean,Wall1_GHC,verified,zero_axioms,1668/2092 (79.7%) rational coverage via Y_{S3} U Y_{S2xS2}
+C_H19_RAT_W4,lean_theorem,hodge19.lean,Wall3_HC,verified,zero_axioms+std,W4=P4 rationality + Kunneth=24/0 + pairing=384*det>0
+C_H20_OPEN_OBS,lean_theorem,hodge20.lean,Wall3_HC,verified,standard,"Q(i) g=5 Prym + B_{3,inf} + no isotropic 2-plane for d=2,5,7"
+C_H20_CREPANT,lean_theorem,hodge20.lean,Wall1_GHC,verified,zero_axioms+std,"1721/2145 (80.2%), Y_Gred=(0,11,22,11,0) captures 20/20 red orbits"
+C_H21_REDPF,lean_theorem,hodge21.lean,Wall1_GHC,verified,zero_axioms+std,"5D (0,1,3,1,0) PF: 2F1 (psi=0), 5F4 (phi=0), conifold pullback"
+C_H22_DARBOUX,lean_theorem,hodge22.lean,Conformal_Sigmoid,verified,standard,Exact antisurface + P=f1 <-> g=0 and g'!=0 <-> dP!=f1'
+C_H32_TFP_INTERVAL,lean_theorem,hodge32.lean,Conformal_Sigmoid,verified,standard,"Interval-verified T_FP_REAL: unique real fixed point in (79/16, 5), Darboux gap > 97/100"
+C_H23_WANNERER2,lean_theorem,hodge23.lean,Wannerer,verified,standard,"Double-infinite U_{2,m1}+U_{2,m2} (all m1,m2>=3) via 2D tensor-Lagrange SOS"
+C_H30_WANNERER_IRRED,lean_theorem,hodge30.lean,Wannerer,verified,standard,"First infinite IRREDUCIBLE rank-4 Euclidean family M(k;2,2) (all k>=2) via S_{k+2} reduction"
+C_H31_COXETER_K5,lean_theorem,hodge31.lean,Wannerer,verified,standard,Irreducible rank-4 Coxeter A4 graphic matroid M(K5): 10D P2 Bareiss PD (Delta10=188956800000)
+C_H33_COXETER_S4_RAY,lean_theorem,hodge33.lean,Wannerer,verified,standard,"Continuous S4 weight ray t in (0,inf) on Coxeter M(K5): exact 10-square SOS via 2*V2+std_s+std"
+C_H24_K3_RED,lean_theorem,hodge24.lean,Wall1_GHC,verified,propext+Quot+std,"Y_Gred elliptic K3 fibration (I8+8*I2, trans=5) + T2 + infinite-order P0"
+C_H25_P4_DBL,lean_theorem,hodge25.lean,Wall1_GHC,verified,propext+Quot+std,"Y_Gred/<iota_p>=P4 rationality + double-cover P4 + R_{u,s} O(1) I4+4*I2"
+C_H35_ZRED_SELFDUAL_K3,lean_theorem,hodge35.lean,Wall1_GHC,verified,standard,"Y_Gred/<sigma_m>=P4 + Z_red=Y_Gred/<iota_p*sigma_m> self-dual double elliptic K3 (I2*+2*I0*+2*I2, rk 18)"
+C_H26_QI_PRYM,lean_theorem,hodge26.lean,Wall3_HC,verified,propext+Quot+std,"Q(i) type-(1,1,1,3) detH=3 Prym: W4=P4, B3inf primitivity, pairing=768*d1^2>0"
+C_H27_BRIDGES,lean_theorem,hodge27.lean,Unified_Bridge,verified,standard,Zero-sorry cohomology bridges for BOTH non-split Prym HC families + Wall1 GHC
+C_H28_WANNERER3D,lean_theorem,hodge28.lean,Wannerer,verified,standard,"3D U_{3,m}+B1 zonotope Hessian reduction + U_{3,4}+B1 HR + U_{3,5}+B1 phase transition (Q=-8)"
+C_H29_WANNERER3D_U35,lean_theorem,hodge29.lean,Wannerer,verified,propext+std,"Complete 3D Euclidean U_{3,5}+B1 HR via 5x5 Sylvester + zero-axiom Poly8 D4(91)/D5(310)"
+G_W1_CARRIER,open_gap,OPEN,Wall1_GHC,open,unproved,Algebraic surface/cycle carrier for 80 red-core + 344 Fano classes
+G_W3_CARRIER,open_gap,OPEN,Wall3_HC,open,unproved,"Algebraic cycle carrier for non-split Weil 4-folds (d=2,5,7,...)"
+G_FULL_MILLENNIUM,open_gap,OPEN,Millennium_HC,open,unproved,"General smooth projective X, arbitrary codim p, no degree bound"
