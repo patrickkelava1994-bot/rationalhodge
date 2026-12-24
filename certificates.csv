@@ -22,6 +22,13 @@ C_H26_QI_PRYM,lean_theorem,hodge26.lean,Wall3_HC,verified,propext+Quot+std,"Q(i)
 C_H27_BRIDGES,lean_theorem,hodge27.lean,Unified_Bridge,verified,standard,Zero-sorry cohomology bridges for BOTH non-split Prym HC families + Wall1 GHC
 C_H28_WANNERER3D,lean_theorem,hodge28.lean,Wannerer,verified,standard,"3D U_{3,m}+B1 zonotope Hessian reduction + U_{3,4}+B1 HR + U_{3,5}+B1 phase transition (Q=-8)"
 C_H29_WANNERER3D_U35,lean_theorem,hodge29.lean,Wannerer,verified,propext+std,"Complete 3D Euclidean U_{3,5}+B1 HR via 5x5 Sylvester + zero-axiom Poly8 D4(91)/D5(310)"
+C_H34_COXETER_CONE,lean_theorem,hodge34.lean,Wannerer,verified,standard,"2-param S2xS3 weight cone (a,b) in (0,inf)^2 on Coxeter A4=M(K5): 10-square global SOS"
+C_H37_WANNERER_MK33,lean_theorem,hodge37.lean,Wannerer,verified,standard,"Infinite irreducible family M(k;3,3) for ALL k via planar S-matrix reduction"
+C_H38_COXETER_D4,lean_theorem,hodge38.lean,Wannerer,verified,standard,Triality weight ray t>0 on non-graphic Coxeter D4: strict 10-square diagonal SOS
+C_H40_ALLRANK_SPINE,lean_theorem,hodge40.lean,Wannerer,verified,standard,"All-rank irreducible Spine_{m+2}(k;2,...,2) HR positivity for ALL r>=4, k>=2"
+C_H42_SHIODA_INOSE,lean_theorem,hodge42.lean,Wall1_GHC,verified,standard,Root-free 2-step Shioda-Inose tower Z_red->E'->E'' (2I4*+4I1) + rank-19/20 NL singular K3 loci
+C_H43_F52_INTERVAL,lean_theorem,hodge43.lean,Conformal_Sigmoid,verified,standard,"Interval-verified T_F52_R1, T_F52_R2, T_F52_C1, T_F52_C2 (IVT + complex Banach contraction)"
+C_H44_VORT_PI6_INTERVAL,lean_theorem,hodge44.lean,Conformal_Sigmoid,verified,standard,Interval-verified T_VORT_PI6 via Euler pole-shift + complex Banach contraction (gap > 196)
 G_W1_CARRIER,open_gap,OPEN,Wall1_GHC,open,unproved,Algebraic surface/cycle carrier for 80 red-core + 344 Fano classes
 G_W3_CARRIER,open_gap,OPEN,Wall3_HC,open,unproved,"Algebraic cycle carrier for non-split Weil 4-folds (d=2,5,7,...)"
 G_FULL_MILLENNIUM,open_gap,OPEN,Millennium_HC,open,unproved,"General smooth projective X, arbitrary codim p, no degree bound"

@@ -1,0 +1,689 @@
+{
+  "certificates": [
+    {
+      "cert_id": "C_H13_MIRROR",
+      "kind": "lean_theorem",
+      "source": "hodge13.lean",
+      "domain": "Wall1_Mirror",
+      "status": "verified",
+      "axioms": "zero_axioms+std",
+      "invariant": "2-param CY4 PF + deg-3 mirror map + KP genus-0 GW instantons"
+    },
+    {
+      "cert_id": "C_H14_WEIL",
+      "kind": "lean_theorem",
+      "source": "hodge14.lean",
+      "domain": "Wall3_HC",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Gram=diag(24d,8d^2,8d); no isotropic 2-plane for (d=3,2),(d=1,3)"
+    },
+    {
+      "cert_id": "C_H15_PTOLEMY",
+      "kind": "lean_theorem",
+      "source": "hodge15.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "U23/U24+B2 Ptolemy phase transition + g=4->8 Prym"
+    },
+    {
+      "cert_id": "C_H16_WANNERER",
+      "kind": "lean_theorem",
+      "source": "hodge16.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "U_{2,m}+B2 all m>=3 via Sturm-Liouville T*S=I + Doob"
+    },
+    {
+      "cert_id": "C_H18_PRYM",
+      "kind": "lean_theorem",
+      "source": "hodge18.lean",
+      "domain": "Wall3_HC",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "All-n det(E)=det(H)^2 + g=3->7 Prym, type=(1,2,2,2), detH=8"
+    },
+    {
+      "cert_id": "C_H18_W1_SCAN",
+      "kind": "lean_theorem",
+      "source": "hodge18.lean",
+      "domain": "Wall1_GHC",
+      "status": "verified",
+      "axioms": "zero_axioms",
+      "invariant": "1668/2092 (79.7%) rational coverage via Y_{S3} U Y_{S2xS2}"
+    },
+    {
+      "cert_id": "C_H19_RAT_W4",
+      "kind": "lean_theorem",
+      "source": "hodge19.lean",
+      "domain": "Wall3_HC",
+      "status": "verified",
+      "axioms": "zero_axioms+std",
+      "invariant": "W4=P4 rationality + Kunneth=24/0 + pairing=384*det>0"
+    },
+    {
+      "cert_id": "C_H20_OPEN_OBS",
+      "kind": "lean_theorem",
+      "source": "hodge20.lean",
+      "domain": "Wall3_HC",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Q(i) g=5 Prym + B_{3,inf} + no isotropic 2-plane for d=2,5,7"
+    },
+    {
+      "cert_id": "C_H20_CREPANT",
+      "kind": "lean_theorem",
+      "source": "hodge20.lean",
+      "domain": "Wall1_GHC",
+      "status": "verified",
+      "axioms": "zero_axioms+std",
+      "invariant": "1721/2145 (80.2%), Y_Gred=(0,11,22,11,0) captures 20/20 red orbits"
+    },
+    {
+      "cert_id": "C_H21_REDPF",
+      "kind": "lean_theorem",
+      "source": "hodge21.lean",
+      "domain": "Wall1_GHC",
+      "status": "verified",
+      "axioms": "zero_axioms+std",
+      "invariant": "5D (0,1,3,1,0) PF: 2F1 (psi=0), 5F4 (phi=0), conifold pullback"
+    },
+    {
+      "cert_id": "C_H22_DARBOUX",
+      "kind": "lean_theorem",
+      "source": "hodge22.lean",
+      "domain": "Conformal_Sigmoid",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Exact antisurface + P=f1 <-> g=0 and g'!=0 <-> dP!=f1'"
+    },
+    {
+      "cert_id": "C_H32_TFP_INTERVAL",
+      "kind": "lean_theorem",
+      "source": "hodge32.lean",
+      "domain": "Conformal_Sigmoid",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Interval-verified T_FP_REAL: unique real fixed point in (79/16, 5), Darboux gap > 97/100"
+    },
+    {
+      "cert_id": "C_H23_WANNERER2",
+      "kind": "lean_theorem",
+      "source": "hodge23.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Double-infinite U_{2,m1}+U_{2,m2} (all m1,m2>=3) via 2D tensor-Lagrange SOS"
+    },
+    {
+      "cert_id": "C_H30_WANNERER_IRRED",
+      "kind": "lean_theorem",
+      "source": "hodge30.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "First infinite IRREDUCIBLE rank-4 Euclidean family M(k;2,2) (all k>=2) via S_{k+2} reduction"
+    },
+    {
+      "cert_id": "C_H31_COXETER_K5",
+      "kind": "lean_theorem",
+      "source": "hodge31.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Irreducible rank-4 Coxeter A4 graphic matroid M(K5): 10D P2 Bareiss PD (Delta10=188956800000)"
+    },
+    {
+      "cert_id": "C_H33_COXETER_S4_RAY",
+      "kind": "lean_theorem",
+      "source": "hodge33.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Continuous S4 weight ray t in (0,inf) on Coxeter M(K5): exact 10-square SOS via 2*V2+std_s+std"
+    },
+    {
+      "cert_id": "C_H24_K3_RED",
+      "kind": "lean_theorem",
+      "source": "hodge24.lean",
+      "domain": "Wall1_GHC",
+      "status": "verified",
+      "axioms": "propext+Quot+std",
+      "invariant": "Y_Gred elliptic K3 fibration (I8+8*I2, trans=5) + T2 + infinite-order P0"
+    },
+    {
+      "cert_id": "C_H25_P4_DBL",
+      "kind": "lean_theorem",
+      "source": "hodge25.lean",
+      "domain": "Wall1_GHC",
+      "status": "verified",
+      "axioms": "propext+Quot+std",
+      "invariant": "Y_Gred/<iota_p>=P4 rationality + double-cover P4 + R_{u,s} O(1) I4+4*I2"
+    },
+    {
+      "cert_id": "C_H35_ZRED_SELFDUAL_K3",
+      "kind": "lean_theorem",
+      "source": "hodge35.lean",
+      "domain": "Wall1_GHC",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Y_Gred/<sigma_m>=P4 + Z_red=Y_Gred/<iota_p*sigma_m> self-dual double elliptic K3 (I2*+2*I0*+2*I2, rk 18)"
+    },
+    {
+      "cert_id": "C_H26_QI_PRYM",
+      "kind": "lean_theorem",
+      "source": "hodge26.lean",
+      "domain": "Wall3_HC",
+      "status": "verified",
+      "axioms": "propext+Quot+std",
+      "invariant": "Q(i) type-(1,1,1,3) detH=3 Prym: W4=P4, B3inf primitivity, pairing=768*d1^2>0"
+    },
+    {
+      "cert_id": "C_H27_BRIDGES",
+      "kind": "lean_theorem",
+      "source": "hodge27.lean",
+      "domain": "Unified_Bridge",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Zero-sorry cohomology bridges for BOTH non-split Prym HC families + Wall1 GHC"
+    },
+    {
+      "cert_id": "C_H28_WANNERER3D",
+      "kind": "lean_theorem",
+      "source": "hodge28.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "3D U_{3,m}+B1 zonotope Hessian reduction + U_{3,4}+B1 HR + U_{3,5}+B1 phase transition (Q=-8)"
+    },
+    {
+      "cert_id": "C_H29_WANNERER3D_U35",
+      "kind": "lean_theorem",
+      "source": "hodge29.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "propext+std",
+      "invariant": "Complete 3D Euclidean U_{3,5}+B1 HR via 5x5 Sylvester + zero-axiom Poly8 D4(91)/D5(310)"
+    },
+    {
+      "cert_id": "C_H34_COXETER_CONE",
+      "kind": "lean_theorem",
+      "source": "hodge34.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "2-param S2xS3 weight cone (a,b) in (0,inf)^2 on Coxeter A4=M(K5): 10-square global SOS"
+    },
+    {
+      "cert_id": "C_H37_WANNERER_MK33",
+      "kind": "lean_theorem",
+      "source": "hodge37.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Infinite irreducible family M(k;3,3) for ALL k via planar S-matrix reduction"
+    },
+    {
+      "cert_id": "C_H38_COXETER_D4",
+      "kind": "lean_theorem",
+      "source": "hodge38.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Triality weight ray t>0 on non-graphic Coxeter D4: strict 10-square diagonal SOS"
+    },
+    {
+      "cert_id": "C_H40_ALLRANK_SPINE",
+      "kind": "lean_theorem",
+      "source": "hodge40.lean",
+      "domain": "Wannerer",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "All-rank irreducible Spine_{m+2}(k;2,...,2) HR positivity for ALL r>=4, k>=2"
+    },
+    {
+      "cert_id": "C_H42_SHIODA_INOSE",
+      "kind": "lean_theorem",
+      "source": "hodge42.lean",
+      "domain": "Wall1_GHC",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Root-free 2-step Shioda-Inose tower Z_red->E'->E'' (2I4*+4I1) + rank-19/20 NL singular K3 loci"
+    },
+    {
+      "cert_id": "C_H43_F52_INTERVAL",
+      "kind": "lean_theorem",
+      "source": "hodge43.lean",
+      "domain": "Conformal_Sigmoid",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Interval-verified T_F52_R1, T_F52_R2, T_F52_C1, T_F52_C2 (IVT + complex Banach contraction)"
+    },
+    {
+      "cert_id": "C_H44_VORT_PI6_INTERVAL",
+      "kind": "lean_theorem",
+      "source": "hodge44.lean",
+      "domain": "Conformal_Sigmoid",
+      "status": "verified",
+      "axioms": "standard",
+      "invariant": "Interval-verified T_VORT_PI6 via Euler pole-shift + complex Banach contraction (gap > 196)"
+    },
+    {
+      "cert_id": "G_W1_CARRIER",
+      "kind": "open_gap",
+      "source": "OPEN",
+      "domain": "Wall1_GHC",
+      "status": "open",
+      "axioms": "unproved",
+      "invariant": "Algebraic surface/cycle carrier for 80 red-core + 344 Fano classes"
+    },
+    {
+      "cert_id": "G_W3_CARRIER",
+      "kind": "open_gap",
+      "source": "OPEN",
+      "domain": "Wall3_HC",
+      "status": "open",
+      "axioms": "unproved",
+      "invariant": "Algebraic cycle carrier for non-split Weil 4-folds (d=2,5,7,...)"
+    },
+    {
+      "cert_id": "G_FULL_MILLENNIUM",
+      "kind": "open_gap",
+      "source": "OPEN",
+      "domain": "Millennium_HC",
+      "status": "open",
+      "axioms": "unproved",
+      "invariant": "General smooth projective X, arbitrary codim p, no degree bound"
+    }
+  ],
+  "transversals": [
+    {
+      "trans_id": "T_F52_R1",
+      "equation": "f_{5,2}(z)=f1(z)",
+      "box_x": "[-1/8,-1/16]",
+      "box_y": "[-1/32,1/32]",
+      "winding_W": 1.0,
+      "transversality_gap": 75.3,
+      "viewport_angle": "0",
+      "status": "interval_verified"
+    },
+    {
+      "trans_id": "T_F52_C1",
+      "equation": "f_{5,2}(z)=f1(z)",
+      "box_x": "[3/16,1/4]",
+      "box_y": "[3/32,5/32]",
+      "winding_W": 1.0,
+      "transversality_gap": 18.37,
+      "viewport_angle": "0",
+      "status": "interval_verified"
+    },
+    {
+      "trans_id": "T_F52_C2",
+      "equation": "f_{5,2}(z)=f1(z)",
+      "box_x": "[27/32,29/32]",
+      "box_y": "[7/32,9/32]",
+      "winding_W": 1.0,
+      "transversality_gap": 46.79,
+      "viewport_angle": "0",
+      "status": "interval_verified"
+    },
+    {
+      "trans_id": "T_F52_R2",
+      "equation": "f_{5,2}(z)=f1(z)",
+      "box_x": "[9/8,19/16]",
+      "box_y": "[-1/32,1/32]",
+      "winding_W": 1.0,
+      "transversality_gap": 75.2,
+      "viewport_angle": "0",
+      "status": "interval_verified"
+    },
+    {
+      "trans_id": "T_FP_REAL",
+      "equation": "z=f1(z)",
+      "box_x": "[79/16,5]",
+      "box_y": "[-1/32,1/32]",
+      "winding_W": 1.0,
+      "transversality_gap": 0.9727,
+      "viewport_angle": "0",
+      "status": "interval_verified"
+    },
+    {
+      "trans_id": "T_VORT_PI6",
+      "equation": "P_{pi/6}(z)=f1(z)",
+      "box_x": "[-0.052,0.048]",
+      "box_y": "[3.233,3.333]",
+      "winding_W": 1.0,
+      "transversality_gap": 226.72,
+      "viewport_angle": "pi/6",
+      "status": "interval_verified"
+    }
+  ],
+  "edges": [
+    {
+      "src": "START",
+      "dst": "Weil_Algebra",
+      "cert_id": "C_H14_WEIL",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Riemann relations + primitivity + HR Gram matrix"
+    },
+    {
+      "src": "Weil_Algebra",
+      "dst": "NonSplit_Prym_QsqrtM3",
+      "cert_id": "C_H18_PRYM",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "g=3->7 Prym, det(H)=8 not a norm"
+    },
+    {
+      "src": "NonSplit_Prym_QsqrtM3",
+      "dst": "HC_3D_NonSplit_QsqrtM3",
+      "cert_id": "C_H19_RAT_W4",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "W4=P4 rationality + Kunneth isolation + pairing>0"
+    },
+    {
+      "src": "HC_3D_NonSplit_QsqrtM3",
+      "dst": "HC_Bridge_QsqrtM3",
+      "cert_id": "C_H27_BRIDGES",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Zero-sorry WeilPrymCohomologyBridge -> HodgeSpace <= AlgCycles"
+    },
+    {
+      "src": "Open_Fields_Obstructed",
+      "dst": "HC_1D_NonSplit_Qi",
+      "cert_id": "C_H26_QI_PRYM",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Q(i) g=5 Prym: W4=P4 + B3inf primitivity + tau-isometry pairing=768*d1^2>0"
+    },
+    {
+      "src": "HC_1D_NonSplit_Qi",
+      "dst": "HC_Bridge_Qi",
+      "cert_id": "C_H27_BRIDGES",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Zero-sorry WeilPrymCohomologyBridge -> HodgeSpace <= AlgCycles"
+    },
+    {
+      "src": "Weil_Algebra",
+      "dst": "Open_Fields_Obstructed",
+      "cert_id": "C_H20_OPEN_OBS",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Q(i) g=5 Prym + no isotropic 2-plane for d=2,5,7"
+    },
+    {
+      "src": "Open_Fields_Obstructed",
+      "dst": "HC_All_Weil_Fourfolds",
+      "cert_id": "G_W3_CARRIER",
+      "open_barriers": 1,
+      "residual_dim": 0,
+      "weight": 10.0,
+      "relation": "OPEN: geometric cycle carrier for general non-split Weil 4-folds"
+    },
+    {
+      "src": "HC_3D_NonSplit_QsqrtM3",
+      "dst": "HC_All_Weil_Fourfolds",
+      "cert_id": "G_W3_CARRIER",
+      "open_barriers": 1,
+      "residual_dim": 0,
+      "weight": 10.0,
+      "relation": "OPEN: extend beyond Q(sqrt(-3)) Pryms"
+    },
+    {
+      "src": "HC_All_Weil_Fourfolds",
+      "dst": "FULL_MILLENNIUM_HODGE",
+      "cert_id": "G_FULL_MILLENNIUM",
+      "open_barriers": 1,
+      "residual_dim": 0,
+      "weight": 10.0,
+      "relation": "OPEN: general smooth projective X, all codim p"
+    },
+    {
+      "src": "START",
+      "dst": "W1_Mirror_GW_Deg3",
+      "cert_id": "C_H13_MIRROR",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "2-param PF recurrences + exact mirror map + KP instantons"
+    },
+    {
+      "src": "START",
+      "dst": "W1_Untwisted_79.7pct",
+      "cert_id": "C_H18_W1_SCAN",
+      "open_barriers": 0,
+      "residual_dim": 424,
+      "weight": 1.0,
+      "relation": "1668/2092 rational coverage via Y_{S3} U Y_{S2xS2}"
+    },
+    {
+      "src": "W1_Untwisted_79.7pct",
+      "dst": "W1_Crepant_80.2pct",
+      "cert_id": "C_H20_CREPANT",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "+53 twisted S5 classes (1721/2145), Y_Gred=(0,11,22,11,0)"
+    },
+    {
+      "src": "W1_Crepant_80.2pct",
+      "dst": "W1_RedCore_5D_PF",
+      "cert_id": "C_H21_REDPF",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Exact 2-param PF & 2F1/5F4 specializations"
+    },
+    {
+      "src": "W1_RedCore_5D_PF",
+      "dst": "W1_RedCore_K3_MW1",
+      "cert_id": "C_H24_K3_RED",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Weierstrass elliptic K3 fibration (I8+8*I2, trans=5) + MW rank>=1"
+    },
+    {
+      "src": "W1_RedCore_K3_MW1",
+      "dst": "W1_RedCore_DoubleCover_P4",
+      "cert_id": "C_H25_P4_DBL",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Y_Gred/<iota_p>=P4 + double cover of P4 + R_{u,s} O(1) base change"
+    },
+    {
+      "src": "W1_RedCore_DoubleCover_P4",
+      "dst": "W1_RedCore_SelfDual_K3_Zred",
+      "cert_id": "C_H35_ZRED_SELFDUAL_K3",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Z2xZ2 collapse: both single quotients=P4; Z_red self-dual double elliptic K3 (I2*+2I0*+2I2, trivial rk 18)"
+    },
+    {
+      "src": "W1_RedCore_SelfDual_K3_Zred",
+      "dst": "W1_GHC_Bridge_Ready",
+      "cert_id": "C_H27_BRIDGES",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Zero-sorry Wall1GHCCohomologyBridge (1721/2145 + 80 Z_red (-,-) + 344 Fano)"
+    },
+    {
+      "src": "W1_GHC_Bridge_Ready",
+      "dst": "W1_Full_GHC",
+      "cert_id": "G_W1_CARRIER",
+      "open_barriers": 1,
+      "residual_dim": 0,
+      "weight": 10.0,
+      "relation": "OPEN: algebraic correspondence for 80 red-core + 344 Fano"
+    },
+    {
+      "src": "START",
+      "dst": "Wannerer_U2m_B2_All_m",
+      "cert_id": "C_H16_WANNERER",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Sturm-Liouville inverse T*S=I + Doob h-transform"
+    },
+    {
+      "src": "Wannerer_U2m_B2_All_m",
+      "dst": "Wannerer_U2m1_U2m2_All",
+      "cert_id": "C_H23_WANNERER2",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "2D tensor-Lagrange SOS for ALL m1,m2>=3 (imports hodge16)"
+    },
+    {
+      "src": "Wannerer_U2m_B2_All_m",
+      "dst": "Wannerer_Irreducible_Mk22_All_k",
+      "cert_id": "C_H30_WANNERER_IRRED",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "All-k>=2 irreducible M(k;2,2) -> (k+2)-vector planar S_{k+2} (imports hodge16)"
+    },
+    {
+      "src": "START",
+      "dst": "Wannerer_Coxeter_A4_K5",
+      "cert_id": "C_H31_COXETER_K5",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Pure 0/1 pairing Q01 + 15x25 integer Lefschetz + Bareiss PD on 10D P2(M(K5))"
+    },
+    {
+      "src": "Wannerer_Coxeter_A4_K5",
+      "dst": "Wannerer_Coxeter_A4_S4_Ray",
+      "cert_id": "C_H33_COXETER_S4_RAY",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "All t>0 S4 weight ray on M(K5): exact block-diagonal 10-square SOS (imports hodge31)"
+    },
+    {
+      "src": "START",
+      "dst": "Wannerer_3D_U34_B1_And_U35_Threshold",
+      "cert_id": "C_H28_WANNERER3D",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "All-m 3D zonotope Hessian + unconditional U_{3,4}+B1 + U_{3,5}+B1 counterexample"
+    },
+    {
+      "src": "Wannerer_3D_U34_B1_And_U35_Threshold",
+      "dst": "Wannerer_3D_U35_B1_Complete",
+      "cert_id": "C_H29_WANNERER3D_U35",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Generic 5x5 Lorentzian (1,4) + SL3(Z) canonical form + Poly8 D4/D5>0 (imports hodge28)"
+    },
+    {
+      "src": "START",
+      "dst": "Sigmoid_Darboux_Algebra",
+      "cert_id": "C_H22_DARBOUX",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Exact antisurface + g'!=0 <-> dP!=f1'"
+    },
+    {
+      "src": "Sigmoid_Darboux_Algebra",
+      "dst": "Sigmoid_Roots_Certified",
+      "cert_id": "T_VORT_PI6",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 2.0,
+      "relation": "Backward winding W=1 -> isolated transverse forward root"
+    },
+    {
+      "src": "Sigmoid_Darboux_Algebra",
+      "dst": "Sigmoid_FP_Interval_Verified",
+      "cert_id": "C_H32_TFP_INTERVAL",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "10-term Taylor exp(79/16)>400/3 + IVT + global uniqueness + Darboux gap>97/100"
+    },
+    {
+      "src": "Sigmoid_FP_Interval_Verified",
+      "dst": "Sigmoid_F52_All4_Interval_Verified",
+      "cert_id": "C_H43_F52_INTERVAL",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "IVT + complex Banach contraction certifying T_F52_R1, R2, C1, C2"
+    },
+    {
+      "src": "Sigmoid_F52_All4_Interval_Verified",
+      "dst": "Sigmoid_All6_Interval_Verified",
+      "cert_id": "C_H44_VORT_PI6_INTERVAL",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Euler pole-shift + complex Banach contraction certifying T_VORT_PI6 (6/6 interval_verified)"
+    },
+    {
+      "src": "Wannerer_Coxeter_A4_S4_Ray",
+      "dst": "Wannerer_Coxeter_A4_S2S3_Cone",
+      "cert_id": "C_H34_COXETER_CONE",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "2-param S2xS3 weight cone (a,b)>0 on Coxeter M(K5)"
+    },
+    {
+      "src": "Wannerer_Irreducible_Mk22_All_k",
+      "dst": "Wannerer_Irreducible_Mk33_All_k",
+      "cert_id": "C_H37_WANNERER_MK33",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Infinite irreducible family M(k;3,3) for all k"
+    },
+    {
+      "src": "START",
+      "dst": "Wannerer_Coxeter_D4_Ray",
+      "cert_id": "C_H38_COXETER_D4",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "Triality weight ray t>0 on non-graphic Coxeter D4 (strict 10-square diagonal SOS)"
+    },
+    {
+      "src": "Wannerer_Irreducible_Mk22_All_k",
+      "dst": "Wannerer_AllRank_Spine_Irreducible",
+      "cert_id": "C_H40_ALLRANK_SPINE",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "All-rank irreducible Spine_{m+2}(k;2,...,2) for all r>=4, k>=2 (imports hodge16, hodge30)"
+    },
+    {
+      "src": "W1_RedCore_SelfDual_K3_Zred",
+      "dst": "W1_RedCore_ShiodaInose_Tower",
+      "cert_id": "C_H42_SHIODA_INOSE",
+      "open_barriers": 0,
+      "residual_dim": 0,
+      "weight": 1.0,
+      "relation": "2-step Shioda-Inose tower Z_red->E'->E'' (2I4*+4I1) + rank-19/20 singular K3 loci"
+    }
+  ]
+}

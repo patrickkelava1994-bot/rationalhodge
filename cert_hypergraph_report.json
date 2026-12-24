@@ -1,0 +1,505 @@
+{
+  "dyadic_comparisons": [
+    {
+      "pair": [
+        "T_FP_REAL",
+        "T_F52_R1"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 5.0,
+      "d_poincare_max": 5.12538,
+      "nat_widths": [
+        "1/16",
+        "1/16"
+      ],
+      "shade_widths": [
+        "1.71e-03",
+        "6.24e-02"
+      ],
+      "shade_compression_ratio": 0.0275,
+      "bottleneck": null,
+      "bisect_steps": 0
+    },
+    {
+      "pair": [
+        "T_FP_REAL",
+        "T_F52_C1"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 4.68792,
+      "d_poincare_max": 4.81615,
+      "nat_widths": [
+        "1/16",
+        "1/16"
+      ],
+      "shade_widths": [
+        "1.71e-03",
+        "6.18e-02"
+      ],
+      "shade_compression_ratio": 0.0278,
+      "bottleneck": null,
+      "bisect_steps": 0
+    },
+    {
+      "pair": [
+        "T_FP_REAL",
+        "T_F52_C2"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 4.03561,
+      "d_poincare_max": 4.16798,
+      "nat_widths": [
+        "1/16",
+        "1/16"
+      ],
+      "shade_widths": [
+        "1.71e-03",
+        "5.19e-02"
+      ],
+      "shade_compression_ratio": 0.033,
+      "bottleneck": null,
+      "bisect_steps": 0
+    },
+    {
+      "pair": [
+        "T_FP_REAL",
+        "T_F52_R2"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 3.75,
+      "d_poincare_max": 3.8755,
+      "nat_widths": [
+        "1/16",
+        "1/16"
+      ],
+      "shade_widths": [
+        "1.71e-03",
+        "4.55e-02"
+      ],
+      "shade_compression_ratio": 0.0377,
+      "bottleneck": null,
+      "bisect_steps": 0
+    },
+    {
+      "pair": [
+        "T_FP_REAL",
+        "T_VORT_PI6"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 5.84452,
+      "d_poincare_max": 6.06967,
+      "nat_widths": [
+        "1/16",
+        "1/10"
+      ],
+      "shade_widths": [
+        "1.71e-03",
+        "1.00e-01"
+      ],
+      "shade_compression_ratio": 0.0171,
+      "bottleneck": null,
+      "bisect_steps": 0
+    }
+  ],
+  "picture_pivots": {
+    "T_SIGMOID_ALL_CERTIFIED": [
+      {
+        "target": "T_SIGMOID_ALL_CERTIFIED",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_UPGRADE",
+            "picture": "Sigmoid_Interval_Picture",
+            "premises": [
+              "C_H22_DARBOUX",
+              "C_H32_TFP_INTERVAL",
+              "C_H43_F52_INTERVAL",
+              "C_H44_VORT_PI6_INTERVAL"
+            ],
+            "conclusion": "T_SIGMOID_ALL_CERTIFIED",
+            "mechanism": "Darboux transversality (hodge22) + T_FP_REAL (hodge32) + T_F52_R1..C2 (hodge43) + T_VORT_PI6 (hodge44)",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Sigmoid_Interval_Picture"
+      }
+    ],
+    "T_WANNERER_ALLRANK": [
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_SPINE",
+            "picture": "Wannerer_Planar_Spine",
+            "premises": [
+              "C_H16_WANNERER",
+              "C_H30_WANNERER_IRRED",
+              "C_H40_ALLRANK_SPINE"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "Sturm-Liouville T*S=I -> M(k;2,2) -> All-Rank Spine_{m+2}(k;2,...,2) Master Identity",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wannerer_Planar_Spine"
+      },
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          2.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_3D_EUCLID",
+            "picture": "Wannerer_3D_Coxeter",
+            "premises": [
+              "C_H28_WANNERER3D",
+              "C_H29_WANNERER3D_U35",
+              "C_H34_COXETER_CONE",
+              "C_H38_COXETER_D4"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "Zonotope Hessian + Poly8 kernel + S2xS3 cone + Coxeter D4 triality ray",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wannerer_3D_Coxeter"
+      },
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_W_3D_NONEUCLID"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_3D_NONEUCLID",
+            "picture": "Wannerer_NonEuclidean_3D",
+            "premises": [
+              "C_H28_WANNERER3D",
+              "OBS_H28_NONEUCLID"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "Dropping Euclidean Plucker realizability fails at U_{3,5}+B1 (Q = -8 < 0)",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "Non-Euclidean counterexample Q=-8 in hodge28.lean"
+          }
+        ],
+        "picture": "Wannerer_NonEuclidean_3D"
+      }
+    ],
+    "G_W3_CARRIER": [
+      {
+        "target": "G_W3_CARRIER",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          11.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F1_COHOM_INST_PRYM"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W3_PRYM_BRIDGE",
+            "picture": "Wall3_Prym_Bridge_Picture",
+            "premises": [
+              "C_H19_RAT_W4",
+              "C_H26_QI_PRYM",
+              "C_H27_BRIDGES",
+              "F1_COHOM_INST_PRYM"
+            ],
+            "conclusion": "G_W3_CARRIER",
+            "mechanism": "Positive Abel-Prym pairing (hodge19/26) + WeilPrymCohomologyBridge (hodge27) + Cohomology stack F1",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall3_Prym_Bridge_Picture"
+      },
+      {
+        "target": "G_W3_CARRIER",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_W3_SPLIT_CM"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W3_SPLIT_CM",
+            "picture": "Wall3_SplitCM_Picture",
+            "premises": [
+              "C_H14_WEIL",
+              "OBS_H14_NORM"
+            ],
+            "conclusion": "G_W3_CARRIER",
+            "mechanism": "Direct-sum Lefschetz decomposition of Weil fourfold",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "Norm obstruction det(H) not in N(K^x) in hodge14.lean"
+          }
+        ],
+        "picture": "Wall3_SplitCM_Picture"
+      }
+    ],
+    "G_W1_CARRIER": [
+      {
+        "target": "G_W1_CARRIER",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          12.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F2_ZRED_TATE_CYCLE"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W1_ZRED_K3",
+            "picture": "Wall1_SelfDualK3_Picture",
+            "premises": [
+              "C_H24_K3_RED",
+              "C_H25_P4_DBL",
+              "C_H35_ZRED_SELFDUAL_K3",
+              "C_H42_SHIODA_INOSE",
+              "F2_ZRED_TATE_CYCLE"
+            ],
+            "conclusion": "G_W1_CARRIER",
+            "mechanism": "Z/2xZ/2 quotient -> Z_red -> Shioda-Inose tower E'' (hodge42, trans<=3/2 on NL loci) + algebraic 2-cycle F2",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall1_SelfDualK3_Picture"
+      },
+      {
+        "target": "G_W1_CARRIER",
+        "reachable": true,
+        "cost": [
+          1,
+          1,
+          1,
+          0,
+          10.5
+        ],
+        "obstructed": true,
+        "jump_degree": 1,
+        "missing_frontier": [
+          "F4_RAZOR_ORACLE_0PRIME"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W1_RAZOR_ORACLE",
+            "picture": "Wall1_RazorOracle_Picture",
+            "premises": [
+              "C_H32_TFP_INTERVAL",
+              "F4_RAZOR_ORACLE_0PRIME"
+            ],
+            "conclusion": "G_W1_CARRIER",
+            "mechanism": "Zero-fuzz (w=0) checkmate oracle readout on period integrals (exact 0' jump, blocked at max_jump=0)",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall1_RazorOracle_Picture"
+      }
+    ]
+  },
+  "target_reconstruction": {
+    "target": "T_BRIDGE_WANNERER_HC",
+    "reachable": true,
+    "cost": [
+      0,
+      0,
+      2,
+      0,
+      25.0
+    ],
+    "obstructed": false,
+    "jump_degree": 0,
+    "missing_frontier": [
+      "F1_COHOM_INST_PRYM",
+      "F3_WANNERER_TO_KAHLER"
+    ],
+    "residual_dim": 0,
+    "derivation_steps": [
+      {
+        "edge_id": "E_W_SPINE",
+        "picture": "Wannerer_Planar_Spine",
+        "premises": [
+          "C_H16_WANNERER",
+          "C_H30_WANNERER_IRRED",
+          "C_H40_ALLRANK_SPINE"
+        ],
+        "conclusion": "T_WANNERER_ALLRANK",
+        "mechanism": "Sturm-Liouville T*S=I -> M(k;2,2) -> All-Rank Spine_{m+2}(k;2,...,2) Master Identity",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      },
+      {
+        "edge_id": "E_W3_PRYM_BRIDGE",
+        "picture": "Wall3_Prym_Bridge_Picture",
+        "premises": [
+          "C_H19_RAT_W4",
+          "C_H26_QI_PRYM",
+          "C_H27_BRIDGES",
+          "F1_COHOM_INST_PRYM"
+        ],
+        "conclusion": "G_W3_CARRIER",
+        "mechanism": "Positive Abel-Prym pairing (hodge19/26) + WeilPrymCohomologyBridge (hodge27) + Cohomology stack F1",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      },
+      {
+        "edge_id": "E_CROSS_WANNERER_HC",
+        "picture": "Cross_Wannerer_HC_Picture",
+        "premises": [
+          "T_WANNERER_ALLRANK",
+          "G_W3_CARRIER",
+          "F3_WANNERER_TO_KAHLER"
+        ],
+        "conclusion": "T_BRIDGE_WANNERER_HC",
+        "mechanism": "All-rank Wannerer HR positivity + Wall 3 Prym HC + Bergman-to-Kahler correspondence F3",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      }
+    ]
+  },
+  "what_if_reconstruction": {
+    "target": "T_BRIDGE_WANNERER_HC",
+    "reachable": true,
+    "cost": [
+      0,
+      0,
+      0,
+      0,
+      5.0
+    ],
+    "obstructed": false,
+    "jump_degree": 0,
+    "missing_frontier": [],
+    "residual_dim": 0,
+    "derivation_steps": [
+      {
+        "edge_id": "E_W_SPINE",
+        "picture": "Wannerer_Planar_Spine",
+        "premises": [
+          "C_H16_WANNERER",
+          "C_H30_WANNERER_IRRED",
+          "C_H40_ALLRANK_SPINE"
+        ],
+        "conclusion": "T_WANNERER_ALLRANK",
+        "mechanism": "Sturm-Liouville T*S=I -> M(k;2,2) -> All-Rank Spine_{m+2}(k;2,...,2) Master Identity",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      },
+      {
+        "edge_id": "E_W3_PRYM_BRIDGE",
+        "picture": "Wall3_Prym_Bridge_Picture",
+        "premises": [
+          "C_H19_RAT_W4",
+          "C_H26_QI_PRYM",
+          "C_H27_BRIDGES",
+          "F1_COHOM_INST_PRYM"
+        ],
+        "conclusion": "G_W3_CARRIER",
+        "mechanism": "Positive Abel-Prym pairing (hodge19/26) + WeilPrymCohomologyBridge (hodge27) + Cohomology stack F1",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      },
+      {
+        "edge_id": "E_CROSS_WANNERER_HC",
+        "picture": "Cross_Wannerer_HC_Picture",
+        "premises": [
+          "T_WANNERER_ALLRANK",
+          "G_W3_CARRIER",
+          "F3_WANNERER_TO_KAHLER"
+        ],
+        "conclusion": "T_BRIDGE_WANNERER_HC",
+        "mechanism": "All-rank Wannerer HR positivity + Wall 3 Prym HC + Bergman-to-Kahler correspondence F3",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      }
+    ]
+  }
+}

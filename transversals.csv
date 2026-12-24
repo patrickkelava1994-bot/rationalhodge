@@ -1,0 +1,7 @@
+trans_id,equation,box_x,box_y,winding_W,transversality_gap,viewport_angle,status
+T_F52_R1,"f_{5,2}(z)=f1(z)","[-1/8,-1/16]","[-1/32,1/32]",1.0,75.3,0,interval_verified
+T_F52_C1,"f_{5,2}(z)=f1(z)","[3/16,1/4]","[3/32,5/32]",1.0,18.37,0,interval_verified
+T_F52_C2,"f_{5,2}(z)=f1(z)","[27/32,29/32]","[7/32,9/32]",1.0,46.79,0,interval_verified
+T_F52_R2,"f_{5,2}(z)=f1(z)","[9/8,19/16]","[-1/32,1/32]",1.0,75.2,0,interval_verified
+T_FP_REAL,z=f1(z),"[79/16,5]","[-1/32,1/32]",1.0,0.9727,0,interval_verified
+T_VORT_PI6,P_{pi/6}(z)=f1(z),"[-0.052,0.048]","[3.233,3.333]",1.0,226.72,pi/6,interval_verified
