@@ -1,0 +1,803 @@
+{
+  "dyadic_comparisons": [
+    {
+      "pair": [
+        "T_HYST_R1",
+        "T_HYST_R2"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 1.75,
+      "d_poincare_max": 1.9375,
+      "nat_widths": [
+        "1/16",
+        "1/8"
+      ],
+      "shade_widths": [
+        "1.20e-02",
+        "2.43e-01"
+      ],
+      "shade_compression_ratio": 0.0492,
+      "bottleneck": null,
+      "bisect_steps": 0
+    },
+    {
+      "pair": [
+        "T_HYST_R1",
+        "T_HYST_R3"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 3.75,
+      "d_poincare_max": 3.9375,
+      "nat_widths": [
+        "1/16",
+        "1/8"
+      ],
+      "shade_widths": [
+        "1.20e-02",
+        "2.06e-02"
+      ],
+      "shade_compression_ratio": 0.5813,
+      "bottleneck": null,
+      "bisect_steps": 0
+    },
+    {
+      "pair": [
+        "T_HYST_R2",
+        "T_HYST_R3"
+      ],
+      "verdict": "CERTIFIED_DISTINCT_SHARP",
+      "d_poincare_min": 1.875,
+      "d_poincare_max": 2.125,
+      "nat_widths": [
+        "1/8",
+        "1/8"
+      ],
+      "shade_widths": [
+        "2.43e-01",
+        "2.06e-02"
+      ],
+      "shade_compression_ratio": 11.8155,
+      "bottleneck": null,
+      "bisect_steps": 0
+    },
+    {
+      "pair": [
+        "T_FP_REAL",
+        "T_HYST_R3"
+      ],
+      "verdict": "AMBIGUOUS_BISECT_REQUIRED",
+      "d_poincare_min": 0.0,
+      "d_poincare_max": 0.12885,
+      "nat_widths": [
+        "1/16",
+        "1/8"
+      ],
+      "shade_widths": [
+        "1.71e-03",
+        "2.06e-02"
+      ],
+      "shade_compression_ratio": 0.0833,
+      "bottleneck": "T_HYST_R3",
+      "bisect_steps": 3
+    },
+    {
+      "pair": [
+        "T_FP_REAL",
+        "T_HYST_R3_REF"
+      ],
+      "verdict": "AMBIGUOUS_BISECT_REQUIRED",
+      "d_poincare_min": 0.0,
+      "d_poincare_max": 0.12885,
+      "nat_widths": [
+        "1/16",
+        "1/16"
+      ],
+      "shade_widths": [
+        "1.71e-03",
+        "1.09e-02"
+      ],
+      "shade_compression_ratio": 0.1579,
+      "bottleneck": "T_FP_REAL",
+      "bisect_steps": 2
+    },
+    {
+      "pair": [
+        "T_FP_G_QUART",
+        "T_HYST_R3_REF"
+      ],
+      "verdict": "AMBIGUOUS_BISECT_REQUIRED",
+      "d_poincare_min": 0.03125,
+      "d_poincare_max": 0.125,
+      "nat_widths": [
+        "1/32",
+        "1/16"
+      ],
+      "shade_widths": [
+        "8.47e-04",
+        "1.09e-02"
+      ],
+      "shade_compression_ratio": 0.078,
+      "bottleneck": "T_HYST_R3_REF",
+      "bisect_steps": 2
+    }
+  ],
+  "picture_pivots": {
+    "T_SIGMOID_ASYM_COMPLETE": [
+      {
+        "target": "T_SIGMOID_ASYM_COMPLETE",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL_PHASE",
+            "picture": "Core",
+            "premises": [
+              "C_H22_DARBOUX",
+              "C_H32_TFP_INTERVAL",
+              "C_H43_F52_INTERVAL",
+              "C_H44_VORT_PI6_INTERVAL",
+              "C_H54_SIG_QUARTER",
+              "C_H55_SIG_HALF",
+              "C_H65_SIG_HYST_SNAP"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete Lean-certified z<->w continuation: symmetric -> double pole -> split vortex -> 3-root hysteresis -> twig-snap",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Core"
+      }
+    ],
+    "T_WANNERER_ALLRANK": [
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_SPINE",
+            "picture": "Wannerer_Planar_Spine",
+            "premises": [
+              "C_H16_WANNERER",
+              "C_H30_WANNERER_IRRED",
+              "C_H40_ALLRANK_SPINE"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "Sturm-Liouville T*S=I -> M(k;2,2) -> All-Rank Spine_{m+2}(k;2,...,2) Master Identity",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wannerer_Planar_Spine"
+      },
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          2.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_3D_EUCLID",
+            "picture": "Wannerer_3D_Coxeter",
+            "premises": [
+              "C_H28_WANNERER3D",
+              "C_H29_WANNERER3D_U35",
+              "C_H34_COXETER_CONE",
+              "C_H38_COXETER_D4"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "Zonotope Hessian + Poly8 kernel + S2xS3 cone + Coxeter D4 triality ray",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wannerer_3D_Coxeter"
+      },
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_W_3D_NONEUCLID"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_3D_NONEUCLID",
+            "picture": "Wannerer_NonEuclidean_3D",
+            "premises": [
+              "C_H28_WANNERER3D",
+              "OBS_H28_NONEUCLID"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "Dropping Euclidean Plucker realizability fails at U_{3,5}+B1 (Q = -8 < 0)",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "Non-Euclidean counterexample Q=-8 in hodge28.lean"
+          }
+        ],
+        "picture": "Wannerer_NonEuclidean_3D"
+      }
+    ],
+    "G_W3_CARRIER": [
+      {
+        "target": "G_W3_CARRIER",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          11.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F1_COHOM_INST_PRYM"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W3_PRYM_BRIDGE",
+            "picture": "Wall3_Prym_Bridge_Picture",
+            "premises": [
+              "C_H19_RAT_W4",
+              "C_H26_QI_PRYM",
+              "C_H27_BRIDGES",
+              "F1_COHOM_INST_PRYM"
+            ],
+            "conclusion": "G_W3_CARRIER",
+            "mechanism": "Positive Abel-Prym pairing (hodge19/26) + WeilPrymCohomologyBridge (hodge27) + Cohomology stack F1",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall3_Prym_Bridge_Picture"
+      },
+      {
+        "target": "G_W3_CARRIER",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_W3_SPLIT_CM"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W3_SPLIT_CM",
+            "picture": "Wall3_SplitCM_Picture",
+            "premises": [
+              "C_H14_WEIL",
+              "OBS_H14_NORM"
+            ],
+            "conclusion": "G_W3_CARRIER",
+            "mechanism": "Direct-sum Lefschetz decomposition of Weil fourfold",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "Norm obstruction det(H) not in N(K^x) in hodge14.lean"
+          }
+        ],
+        "picture": "Wall3_SplitCM_Picture"
+      }
+    ],
+    "G_W1_CARRIER": [
+      {
+        "target": "G_W1_CARRIER",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          12.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F2_ZRED_TATE_CYCLE"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W1_ZRED_K3",
+            "picture": "Wall1_SelfDualK3_Picture",
+            "premises": [
+              "C_H21_REDCORE_PF",
+              "C_H24_K3_RED",
+              "C_H25_P4_DBL",
+              "C_H35_ZRED_SELFDUAL_K3",
+              "C_H42_SHIODA_INOSE",
+              "F2_ZRED_TATE_CYCLE"
+            ],
+            "conclusion": "G_W1_CARRIER",
+            "mechanism": "5D red-core PF (hodge21) + Z/2xZ/2 self-dual K3 Z_red (hodge35) + Shioda-Inose (hodge42) + 2-cycle F2",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall1_SelfDualK3_Picture"
+      },
+      {
+        "target": "G_W1_CARRIER",
+        "reachable": true,
+        "cost": [
+          1,
+          1,
+          1,
+          0,
+          10.5
+        ],
+        "obstructed": true,
+        "jump_degree": 1,
+        "missing_frontier": [
+          "F4_RAZOR_ORACLE_0PRIME"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_W1_RAZOR_ORACLE",
+            "picture": "Wall1_RazorOracle_Picture",
+            "premises": [
+              "C_H32_TFP_INTERVAL",
+              "F4_RAZOR_ORACLE_0PRIME"
+            ],
+            "conclusion": "G_W1_CARRIER",
+            "mechanism": "Zero-fuzz (w=0) checkmate oracle readout on period integrals (exact 0' jump, blocked at max_jump=0)",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall1_RazorOracle_Picture"
+      }
+    ],
+    "T_HODGE_PP_EXOTIC": [
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          2,
+          0,
+          22.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F1_COHOM_INST_PRYM",
+          "F7_NONSPLIT_PRYM_QSQRT2"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_NONSPLIT_PRYM",
+            "picture": "PP_NonSplit_Prym_Picture",
+            "premises": [
+              "C_H56_POHLMANN_PP",
+              "C_H57_H59_WEIL_CM",
+              "C_H58_WALL3_QSQRT2_7",
+              "C_H27_BRIDGES",
+              "F7_NONSPLIT_PRYM_QSQRT2",
+              "F1_COHOM_INST_PRYM"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Pohlmann/Weil CM atlas (hodge56-59) + non-split Q(sqrt(-2)) det=5 Prym F7 + cohomology stack F1",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "PP_NonSplit_Prym_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          2,
+          0,
+          25.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F1_COHOM_INST_PRYM",
+          "F6_PERIOD_SIGMOID_BRIDGE"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL_PHASE",
+            "picture": "Core",
+            "premises": [
+              "C_H22_DARBOUX",
+              "C_H32_TFP_INTERVAL",
+              "C_H43_F52_INTERVAL",
+              "C_H44_VORT_PI6_INTERVAL",
+              "C_H54_SIG_QUARTER",
+              "C_H55_SIG_HALF",
+              "C_H65_SIG_HYST_SNAP"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete Lean-certified z<->w continuation: symmetric -> double pole -> split vortex -> 3-root hysteresis -> twig-snap",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          },
+          {
+            "edge_id": "E_PP_SIGMOID_VIA_PF",
+            "picture": "PP_Sigmoid_PeriodBridge_Picture",
+            "premises": [
+              "T_SIGMOID_ASYM_COMPLETE",
+              "C_H21_REDCORE_PF",
+              "F6_PERIOD_SIGMOID_BRIDGE",
+              "F1_COHOM_INST_PRYM"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Map Picard-Fuchs normal functions (hodge21) onto f_{beta,gamma}(z) via F6 + cohomology stack F1",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "PP_Sigmoid_PeriodBridge_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_DIRECT_SIGMOID"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL_PHASE",
+            "picture": "Core",
+            "premises": [
+              "C_H22_DARBOUX",
+              "C_H32_TFP_INTERVAL",
+              "C_H43_F52_INTERVAL",
+              "C_H44_VORT_PI6_INTERVAL",
+              "C_H54_SIG_QUARTER",
+              "C_H55_SIG_HALF",
+              "C_H65_SIG_HYST_SNAP"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete Lean-certified z<->w continuation: symmetric -> double pole -> split vortex -> 3-root hysteresis -> twig-snap",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          },
+          {
+            "edge_id": "E_PP_DIRECT_SIGMOID",
+            "picture": "PP_Direct_Sigmoid_Picture",
+            "premises": [
+              "T_SIGMOID_ASYM_COMPLETE",
+              "OBS_SIG_TO_HODGE_CYCLE"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Attempt to deduce (p,p) algebraicity purely from 1D asymmetric sigmoid hysteresis/snap",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "No cycle-class map from 1D f_{beta,gamma}(z) to H^{2p}(X,Q)"
+          }
+        ],
+        "picture": "PP_Direct_Sigmoid_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_Z8_SUPERELLIPTIC"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_Z8_SUPERELLIPTIC",
+            "picture": "PP_Z8_Superelliptic_Picture",
+            "premises": [
+              "C_H58_WALL3_QSQRT2_7",
+              "OBS_H60_Z8_SPLIT"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Z/8Z curve family y^8=(x-t1)(x-t2)^4(x-t3)^4(x-t4)^7 for Q(sqrt(-2))",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "hodge60 proved det_K(H)=4=2^2 in N(K^x) (SPLIT)"
+          }
+        ],
+        "picture": "PP_Z8_Superelliptic_Picture"
+      }
+    ],
+    "T_HODGE_ZZ_INTEGRAL": [
+      {
+        "target": "T_HODGE_ZZ_INTEGRAL",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          12.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F8_INTEGRAL_TORSION_LIFT"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_ZZ_INTEGRAL_TORSION_LIFT",
+            "picture": "ZZ_Integral_Torsion_Lift_Picture",
+            "premises": [
+              "C_H50_H53_FERMAT_HC4",
+              "C_H60_H64_FERMAT_GHC3",
+              "F8_INTEGRAL_TORSION_LIFT"
+            ],
+            "conclusion": "T_HODGE_ZZ_INTEGRAL",
+            "mechanism": "Resolve 2-torsion Fermat walls (X_70^4, X_56^6, X_72^6 in hodge53) via explicit integral cycle / Brauer-Voisin test F8",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "ZZ_Integral_Torsion_Lift_Picture"
+      },
+      {
+        "target": "T_HODGE_ZZ_INTEGRAL",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_ZZ_PURE_COMBINATORIAL"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_ZZ_PURE_COMBINATORIAL",
+            "picture": "ZZ_Pure_Rational_Shioda_Picture",
+            "premises": [
+              "C_H50_H53_FERMAT_HC4",
+              "OBS_H53_2TORSION_ZZ"
+            ],
+            "conclusion": "T_HODGE_ZZ_INTEGRAL",
+            "mechanism": "Pure Q-linear Shioda-Aoki transfers fail integrality at 2-torsion denominator (hodge53)",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "2*[1,20,24,42,61,62] on X_70^4 & X_56^6/X_72^6 2-torsion walls (hodge53)"
+          }
+        ],
+        "picture": "ZZ_Pure_Rational_Shioda_Picture"
+      },
+      {
+        "target": "T_HODGE_ZZ_INTEGRAL",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_ZZ_DIRECT_SIGMOID"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL_PHASE",
+            "picture": "Core",
+            "premises": [
+              "C_H22_DARBOUX",
+              "C_H32_TFP_INTERVAL",
+              "C_H43_F52_INTERVAL",
+              "C_H44_VORT_PI6_INTERVAL",
+              "C_H54_SIG_QUARTER",
+              "C_H55_SIG_HALF",
+              "C_H65_SIG_HYST_SNAP"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete Lean-certified z<->w continuation: symmetric -> double pole -> split vortex -> 3-root hysteresis -> twig-snap",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          },
+          {
+            "edge_id": "E_ZZ_DIRECT_SIGMOID",
+            "picture": "ZZ_Direct_Sigmoid_Picture",
+            "premises": [
+              "T_SIGMOID_ASYM_COMPLETE",
+              "OBS_SIG_TO_HODGE_CYCLE"
+            ],
+            "conclusion": "T_HODGE_ZZ_INTEGRAL",
+            "mechanism": "Attempt to read off Z-integrality / torsion purely from 1D sigmoid pole snap",
+            "jump_cost": 0,
+            "obstructed": true,
+            "obstruction_reason": "1D sigmoid poles have no integral cohomology lattice H^{2p}(X,Z)"
+          }
+        ],
+        "picture": "ZZ_Direct_Sigmoid_Picture"
+      }
+    ],
+    "T_FERMAT_GHC3_UNCOND": [
+      {
+        "target": "T_FERMAT_GHC3_UNCOND",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          11.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F9_FERMAT3_DOMINANCE_COHOM"
+        ],
+        "residual_dim": 0,
+        "derivation_steps": [
+          {
+            "edge_id": "E_FERMAT3_UNCOND",
+            "picture": "Fermat3_6Tier_Picture",
+            "premises": [
+              "C_H60_H64_FERMAT_GHC3",
+              "F9_FERMAT3_DOMINANCE_COHOM"
+            ],
+            "conclusion": "T_FERMAT_GHC3_UNCOND",
+            "mechanism": "6-tier unirational/uniruled models (hodge60-64, m in [3,22]) + Lean dominance & Mathlib cohomology stack F9",
+            "jump_cost": 0,
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Fermat3_6Tier_Picture"
+      }
+    ]
+  },
+  "target_reconstruction": {
+    "target": "T_HODGE_ZZ_INTEGRAL",
+    "reachable": true,
+    "cost": [
+      0,
+      0,
+      1,
+      0,
+      12.5
+    ],
+    "obstructed": false,
+    "jump_degree": 0,
+    "missing_frontier": [
+      "F8_INTEGRAL_TORSION_LIFT"
+    ],
+    "residual_dim": 0,
+    "derivation_steps": [
+      {
+        "edge_id": "E_ZZ_INTEGRAL_TORSION_LIFT",
+        "picture": "ZZ_Integral_Torsion_Lift_Picture",
+        "premises": [
+          "C_H50_H53_FERMAT_HC4",
+          "C_H60_H64_FERMAT_GHC3",
+          "F8_INTEGRAL_TORSION_LIFT"
+        ],
+        "conclusion": "T_HODGE_ZZ_INTEGRAL",
+        "mechanism": "Resolve 2-torsion Fermat walls (X_70^4, X_56^6, X_72^6 in hodge53) via explicit integral cycle / Brauer-Voisin test F8",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      }
+    ]
+  },
+  "what_if_reconstruction": {
+    "target": "T_HODGE_ZZ_INTEGRAL",
+    "reachable": true,
+    "cost": [
+      0,
+      0,
+      0,
+      0,
+      2.5
+    ],
+    "obstructed": false,
+    "jump_degree": 0,
+    "missing_frontier": [],
+    "residual_dim": 0,
+    "derivation_steps": [
+      {
+        "edge_id": "E_ZZ_INTEGRAL_TORSION_LIFT",
+        "picture": "ZZ_Integral_Torsion_Lift_Picture",
+        "premises": [
+          "C_H50_H53_FERMAT_HC4",
+          "C_H60_H64_FERMAT_GHC3",
+          "F8_INTEGRAL_TORSION_LIFT"
+        ],
+        "conclusion": "T_HODGE_ZZ_INTEGRAL",
+        "mechanism": "Resolve 2-torsion Fermat walls (X_70^4, X_56^6, X_72^6 in hodge53) via explicit integral cycle / Brauer-Voisin test F8",
+        "jump_cost": 0,
+        "obstructed": false,
+        "obstruction_reason": ""
+      }
+    ]
+  }
+}

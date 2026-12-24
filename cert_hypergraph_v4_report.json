@@ -1,0 +1,418 @@
+{
+  "picture_pivots": {
+    "T_SIGMOID_ASYM_COMPLETE": [
+      {
+        "target": "T_SIGMOID_ASYM_COMPLETE",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL",
+            "picture": "Core",
+            "premises": [
+              "C_H22_DARBOUX",
+              "C_H32_H55_SIGMOID",
+              "C_H65_SIG_HYST_SNAP"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete z<->w phase diagram (hodge22..65)",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Core"
+      }
+    ],
+    "T_WANNERER_ALLRANK": [
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_ALL",
+            "picture": "Core",
+            "premises": [
+              "C_H16_WANNERER",
+              "C_H28_H40_WANNERER"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "All-rank Wannerer HR positivity (hodge16..40)",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Core"
+      }
+    ],
+    "G_W1_CARRIER": [
+      {
+        "target": "G_W1_CARRIER",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          12.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F2_ZRED_TATE_CYCLE"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_W1_K3",
+            "picture": "Wall1_SelfDualK3_Picture",
+            "premises": [
+              "C_H21_REDCORE_PF",
+              "C_H24_K3_RED",
+              "C_H25_P4_DBL",
+              "C_H35_H42_SHIODA_INOSE",
+              "F2_ZRED_TATE_CYCLE"
+            ],
+            "conclusion": "G_W1_CARRIER",
+            "mechanism": "Red-core PF + self-dual K3 Z_red + Shioda-Inose + 2-cycle F2",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall1_SelfDualK3_Picture"
+      }
+    ],
+    "T_HODGE_PP_EXOTIC": [
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          2,
+          0,
+          21.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F11_BREAK_Z8_CURVE_IN_P",
+          "F1_COHOM_INST_PRYM"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_BROKEN_Z8",
+            "picture": "PP_BrokenZ8_NonSplit_Picture",
+            "premises": [
+              "C_H56_H59_EXOTIC_PP",
+              "C_H67_NONSPLIT_F40_PRYM",
+              "C_H68_BARRIERS_ATLAS",
+              "C_H27_BRIDGES",
+              "F11_BREAK_Z8_CURVE_IN_P",
+              "F1_COHOM_INST_PRYM"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Non-split Q(sqrt(-2)) Weil 4-fold (det=5 Type-III B_{5,inf} or det=28 S_2^perp) + non-Z/8Z-invariant curve F11 + cohom stack F1",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "PP_BrokenZ8_NonSplit_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_SIGMOID"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL",
+            "picture": "Core",
+            "premises": [
+              "C_H22_DARBOUX",
+              "C_H32_H55_SIGMOID",
+              "C_H65_SIG_HYST_SNAP"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete z<->w phase diagram (hodge22..65)",
+            "obstructed": false,
+            "obstruction_reason": ""
+          },
+          {
+            "edge_id": "E_PP_SIGMOID",
+            "picture": "PP_Direct_Sigmoid_Picture",
+            "premises": [
+              "T_SIGMOID_ASYM_COMPLETE",
+              "OBS_SIG_TO_HODGE_CYCLE"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Direct 1D sigmoid attempt",
+            "obstructed": true,
+            "obstruction_reason": "No cycle-class map from 1D sigmoid to H^{2p}(X,Q)"
+          }
+        ],
+        "picture": "PP_Direct_Sigmoid_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_Z8_G4"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_Z8_G4",
+            "picture": "PP_Z8_Genus4_Picture",
+            "premises": [
+              "C_H56_H59_EXOTIC_PP",
+              "OBS_H60_Z8_SPLIT"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Genus-4 Z/8Z superelliptic Jacobian",
+            "obstructed": true,
+            "obstruction_reason": "hodge60: det_K(H) = 4 = 2^2 in N(K^x) (SPLIT)"
+          }
+        ],
+        "picture": "PP_Z8_Genus4_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_Z8_ETALE"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_Z8_ETALE",
+            "picture": "PP_Z8_CyclicEtale_Picture",
+            "premises": [
+              "C_H67_NONSPLIT_F40_PRYM",
+              "OBS_H67_CYCLOTOMIC_ETALE"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Cyclic deg-5/7 etale Z/8Z cover",
+            "obstructed": true,
+            "obstruction_reason": "hodge67: T^4+1 & T^2+2 have zero roots mod p==5,7 (mod 8)"
+          }
+        ],
+        "picture": "PP_Z8_CyclicEtale_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_Z8_EQUIV"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_Z8_EQUIV",
+            "picture": "PP_Z8_Equivariant_Prym_Picture",
+            "premises": [
+              "C_H67_NONSPLIT_F40_PRYM",
+              "C_H68_BARRIERS_ATLAS",
+              "OBS_H68_Z8_ABEL_PRYM_ZERO"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Z/8Z-equivariant Abel-Prym surface W_2(C) in P = S_2^perp (det=28)",
+            "obstructed": true,
+            "obstruction_reason": "hodge68: <W_2(C), Omega_+> == 0 identically for every Z/8Z-equivariant f: C -> P"
+          }
+        ],
+        "picture": "PP_Z8_Equivariant_Prym_Picture"
+      }
+    ],
+    "T_HODGE_ZZ_INTEGRAL": [
+      {
+        "target": "T_HODGE_ZZ_INTEGRAL",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          12.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F8_INTEGRAL_TORSION_LIFT"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_ZZ_LIFT",
+            "picture": "ZZ_Integral_Torsion_Lift_Picture",
+            "premises": [
+              "C_H50_H53_FERMAT_HC4",
+              "C_H60_H64_FERMAT_GHC3",
+              "F8_INTEGRAL_TORSION_LIFT"
+            ],
+            "conclusion": "T_HODGE_ZZ_INTEGRAL",
+            "mechanism": "Explicit integral cycle / Brauer-Voisin test F8",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "ZZ_Integral_Torsion_Lift_Picture"
+      },
+      {
+        "target": "T_HODGE_ZZ_INTEGRAL",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_ZZ_PURE"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_ZZ_PURE",
+            "picture": "ZZ_Pure_Rational_Picture",
+            "premises": [
+              "C_H50_H53_FERMAT_HC4",
+              "OBS_H53_2TORSION_ZZ"
+            ],
+            "conclusion": "T_HODGE_ZZ_INTEGRAL",
+            "mechanism": "Pure Q-linear Shioda transfers",
+            "obstructed": true,
+            "obstruction_reason": "hodge53: 2-torsion walls on X_70^4, X_56^6, X_72^6"
+          }
+        ],
+        "picture": "ZZ_Pure_Rational_Picture"
+      }
+    ],
+    "T_FERMAT_GHC3_UNCOND": [
+      {
+        "target": "T_FERMAT_GHC3_UNCOND",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          3,
+          0,
+          32.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F10_X25_PG1_QUARTIC_K3_WALL",
+          "F12_X23_16_ORBITS_LEAN",
+          "F9_FERMAT3_DOMINANCE_COHOM"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_GHC3_M25",
+            "picture": "Fermat3_M3To25_K3Wall_Picture",
+            "premises": [
+              "C_H60_H64_FERMAT_GHC3",
+              "C_H66_ALLK_K3_4F3",
+              "C_H68_BARRIERS_ATLAS",
+              "F12_X23_16_ORBITS_LEAN",
+              "F10_X25_PG1_QUARTIC_K3_WALL",
+              "F9_FERMAT3_DOMINANCE_COHOM"
+            ],
+            "conclusion": "T_FERMAT_GHC3_UNCOND",
+            "mechanism": "Consecutive m in [3,24] (hodge60-64 + X_22/X_24 Tier-5 + X_23 16 orbits F12) + X_25^3 sole p_g=1 K3 wall F10 + cohom stack F9",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Fermat3_M3To25_K3Wall_Picture"
+      }
+    ]
+  },
+  "target_reconstruction": {
+    "target": "T_HODGE_PP_EXOTIC",
+    "reachable": true,
+    "cost": [
+      0,
+      0,
+      2,
+      0,
+      21.5
+    ],
+    "obstructed": false,
+    "jump_degree": 0,
+    "missing_frontier": [
+      "F11_BREAK_Z8_CURVE_IN_P",
+      "F1_COHOM_INST_PRYM"
+    ],
+    "derivation_steps": [
+      {
+        "edge_id": "E_PP_BROKEN_Z8",
+        "picture": "PP_BrokenZ8_NonSplit_Picture",
+        "premises": [
+          "C_H56_H59_EXOTIC_PP",
+          "C_H67_NONSPLIT_F40_PRYM",
+          "C_H68_BARRIERS_ATLAS",
+          "C_H27_BRIDGES",
+          "F11_BREAK_Z8_CURVE_IN_P",
+          "F1_COHOM_INST_PRYM"
+        ],
+        "conclusion": "T_HODGE_PP_EXOTIC",
+        "mechanism": "Non-split Q(sqrt(-2)) Weil 4-fold (det=5 Type-III B_{5,inf} or det=28 S_2^perp) + non-Z/8Z-invariant curve F11 + cohom stack F1",
+        "obstructed": false,
+        "obstruction_reason": ""
+      }
+    ]
+  }
+}
