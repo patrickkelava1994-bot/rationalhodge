@@ -1,0 +1,17 @@
+name,family,g,real_dim,primitive_cm_types,degenerate_cm_types,exotic_p2,new_p3,new_p4,elapsed_sec
+Q(zeta_15),cyclotomic,4,8,1,0,0,0,0,0.0
+Q(zeta_16),cyclotomic,4,8,1,0,0,0,0,0.0
+Q(zeta_20),cyclotomic,4,8,1,0,0,0,0,0.0
+Q(zeta_24),cyclotomic,4,8,1,0,0,0,0,0.0
+MultiQuad_(Z/2)^3,multiquadratic,4,8,1,0,0,0,0,0.0
+Q(zeta_11),cyclotomic,5,10,3,0,0,0,0,0.0
+Q(zeta_13),cyclotomic,6,12,5,0,0,0,0,0.002
+Q(zeta_21),cyclotomic,6,12,4,2,0,4,0,0.002
+Q(zeta_28),cyclotomic,6,12,4,2,0,4,0,0.002
+Q(zeta_36),cyclotomic,6,12,4,2,0,4,0,0.001
+Q(zeta_17),cyclotomic,8,16,16,0,0,0,0,0.081
+Q(zeta_32),cyclotomic,8,16,14,6,8,0,8,0.068
+Q(zeta_40),cyclotomic,8,16,12,4,16,0,0,0.074
+Q(zeta_48),cyclotomic,8,16,12,4,16,0,0,0.072
+Q(zeta_60),cyclotomic,8,16,12,4,16,0,0,0.06
+MultiQuad_(Z/2)^4,multiquadratic,8,16,8,0,0,0,0,0.039

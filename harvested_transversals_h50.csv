@@ -1,0 +1,47 @@
+trans_id,equation,box_x,box_y,winding_W,transversality_gap,viewport_angle,status
+T_HC4_2PAIR_CRACK_M32_K1,"m=32 HC4_2PAIR_CRACK (1, 9, 17, 20, 24, 25)","[1/32,25/32]","[orb=4,phi=16]",3.0,0.30796,2pi/32,two_pair_surface
+T_HC4_LVLTRANS_CRACK_M33_K1,"m=33 HC4_LVLTRANS_CRACK (1, 4, 16, 22, 25, 31)","[1/33,31/33]","[orb=4,phi=20]",3.0,0.288675,2pi/33,level_transport
+T_HC6_STD7_BLOCK_M35_K1,"m=35 HC6_STD7_BLOCK (1, 6, 11, 16, 21, 26, 28, 31)","[1/35,31/35]","[orb=4,phi=24]",4.0,0.125,2pi/35,standard_7block_6
+T_HC6_GHC_COUPLED_M35_K1,"m=35 HC6_GHC_COUPLED (1, 2, 16, 17, 21, 22, 30, 31)","[1/35,31/35]","[orb=24,phi=24]",4.0,0.233985,2pi/35,sixfold_ghc_coupled_wall
+T_HC4_2PAIR_CRACK_M36_K1,"m=36 HC4_2PAIR_CRACK (1, 4, 13, 27, 29, 34)","[1/36,34/36]","[orb=12,phi=12]",3.0,0.414995,2pi/36,two_pair_surface
+T_HC4_2PAIR_CRACK_M36_K2,"m=36 HC4_2PAIR_CRACK (1, 5, 12, 27, 29, 34)","[1/36,34/36]","[orb=12,phi=12]",3.0,0.409313,2pi/36,two_pair_surface
+T_HC4_2PAIR_CRACK_M36_K3,"m=36 HC4_2PAIR_CRACK (1, 5, 12, 28, 29, 33)","[1/36,33/36]","[orb=12,phi=12]",3.0,0.430743,2pi/36,two_pair_surface
+T_HC4_2PAIR_CRACK_M36_K4,"m=36 HC4_2PAIR_CRACK (1, 5, 14, 26, 29, 33)","[1/36,33/36]","[orb=12,phi=12]",3.0,0.345753,2pi/36,two_pair_surface
+T_HC4_2PAIR_CRACK_M36_K5,"m=36 HC4_2PAIR_CRACK (1, 5, 14, 27, 29, 32)","[1/36,32/36]","[orb=12,phi=12]",3.0,0.368156,2pi/36,two_pair_surface
+T_HC4_2PAIR_CRACK_M36_K6,"m=36 HC4_2PAIR_CRACK (1, 5, 18, 25, 27, 32)","[1/36,32/36]","[orb=12,phi=12]",3.0,0.325092,2pi/36,two_pair_surface
+T_HC4_2PAIR_CRACK_M36_K7,"m=36 HC4_2PAIR_CRACK (1, 7, 19, 25, 26, 30)","[1/36,30/36]","[orb=6,phi=12]",3.0,0.313231,2pi/36,two_pair_surface
+T_HC4_2PAIR_CRACK_M36_K8,"m=36 HC4_2PAIR_CRACK (1, 14, 15, 19, 26, 33)","[1/36,33/36]","[orb=6,phi=12]",3.0,0.166667,2pi/36,two_pair_surface
+T_HC6_GHC_COUPLED_M40_K1,"m=40 HC6_GHC_COUPLED (1, 3, 10, 11, 32, 33, 35, 35)","[1/40,35/40]","[orb=16,phi=16]",4.0,0.494329,2pi/40,sixfold_ghc_coupled_wall
+T_HC4_2PAIR_CRACK_M42_K1,"m=42 HC4_2PAIR_CRACK (2, 10, 16, 27, 33, 38)","[2/42,38/42]","[orb=6,phi=12]",3.0,0.133656,2pi/42,two_pair_surface
+T_HC4_2PAIR_CRACK_M44_K1,"m=44 HC4_2PAIR_CRACK (1, 12, 23, 26, 34, 36)","[1/44,36/44]","[orb=10,phi=20]",3.0,0.251917,2pi/44,two_pair_surface
+T_HC6_PURE_WALL_M44_K1,"m=44 HC6_PURE_WALL (1, 5, 9, 24, 26, 33, 37, 41)","[1/44,41/44]","[orb=20,phi=20]",4.0,0.26694,2pi/44,sixfold_open_frontier
+T_HC6_PURE_WALL_M44_K2,"m=44 HC6_PURE_WALL (1, 5, 13, 22, 24, 33, 37, 41)","[1/44,41/44]","[orb=20,phi=20]",4.0,0.154232,2pi/44,sixfold_open_frontier
+T_HC6_GHC_COUPLED_M44_K1,"m=44 HC6_GHC_COUPLED (1, 4, 5, 13, 33, 37, 41, 42)","[1/44,42/44]","[orb=20,phi=20]",4.0,0.590127,2pi/44,sixfold_ghc_coupled_wall
+T_HC6_GHC_COUPLED_M44_K2,"m=44 HC6_GHC_COUPLED (1, 5, 8, 9, 33, 37, 41, 42)","[1/44,42/44]","[orb=20,phi=20]",4.0,0.606771,2pi/44,sixfold_ghc_coupled_wall
+T_HC6_GHC_COUPLED_M44_K3,"m=44 HC6_GHC_COUPLED (1, 5, 9, 16, 29, 33, 41, 42)","[1/44,42/44]","[orb=20,phi=20]",4.0,0.337631,2pi/44,sixfold_ghc_coupled_wall
+T_HC6_GHC_COUPLED_M44_K4,"m=44 HC6_GHC_COUPLED (1, 5, 12, 13, 33, 34, 37, 41)","[1/44,41/44]","[orb=20,phi=20]",4.0,0.369587,2pi/44,sixfold_ghc_coupled_wall
+T_HC4_2PAIR_CRACK_M45_K1,"m=45 HC4_2PAIR_CRACK (1, 19, 20, 28, 30, 37)","[1/45,37/45]","[orb=6,phi=24]",3.0,0.368156,2pi/45,two_pair_surface
+T_HC6_GHC_COUPLED_M45_K1,"m=45 HC6_GHC_COUPLED (1, 2, 11, 20, 32, 36, 37, 41)","[1/45,41/45]","[orb=24,phi=24]",4.0,0.360155,2pi/45,sixfold_ghc_coupled_wall
+T_HC4_2PAIR_CRACK_M48_K1,"m=48 HC4_2PAIR_CRACK (1, 6, 7, 39, 45, 46)","[1/48,46/48]","[orb=16,phi=16]",3.0,0.763379,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K2,"m=48 HC4_2PAIR_CRACK (1, 7, 18, 34, 39, 45)","[1/48,45/48]","[orb=16,phi=16]",3.0,0.340686,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K3,"m=48 HC4_2PAIR_CRACK (1, 13, 25, 28, 37, 40)","[1/48,40/48]","[orb=4,phi=16]",3.0,0.235702,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K4,"m=48 HC4_2PAIR_CRACK (1, 14, 17, 27, 39, 46)","[1/48,46/48]","[orb=8,phi=16]",3.0,0.106224,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K5,"m=48 HC4_2PAIR_CRACK (1, 16, 17, 27, 39, 44)","[1/48,44/48]","[orb=16,phi=16]",3.0,0.034697,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K6,"m=48 HC4_2PAIR_CRACK (1, 16, 19, 25, 40, 43)","[1/48,43/48]","[orb=4,phi=16]",3.0,0.0,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K7,"m=48 HC4_2PAIR_CRACK (1, 17, 18, 25, 41, 42)","[1/48,42/48]","[orb=4,phi=16]",3.0,0.0,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K8,"m=48 HC4_2PAIR_CRACK (1, 17, 18, 27, 39, 42)","[1/48,42/48]","[orb=8,phi=16]",3.0,0.069036,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K9,"m=48 HC4_2PAIR_CRACK (1, 17, 22, 27, 38, 39)","[1/48,39/48]","[orb=8,phi=16]",3.0,0.231957,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K10,"m=48 HC4_2PAIR_CRACK (1, 17, 24, 27, 36, 39)","[1/48,39/48]","[orb=8,phi=16]",3.0,0.300646,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K11,"m=48 HC4_2PAIR_CRACK (2, 9, 21, 33, 34, 45)","[2/48,45/48]","[orb=4,phi=16]",3.0,0.166667,2pi/48,two_pair_surface
+T_HC4_2PAIR_CRACK_M48_K12,"m=48 HC4_2PAIR_CRACK (3, 15, 16, 27, 39, 44)","[3/48,44/48]","[orb=4,phi=16]",3.0,0.086273,2pi/48,two_pair_surface
+T_HC6_STD7_BLOCK_M49_K1,"m=49 HC6_STD7_BLOCK (1, 8, 15, 22, 29, 36, 42, 43)","[1/49,43/49]","[orb=6,phi=42]",4.0,0.125,2pi/49,standard_7block_6
+T_HC4_2PAIR_CRACK_M50_K1,"m=50 HC4_2PAIR_CRACK (1, 13, 22, 32, 40, 42)","[1/50,42/50]","[orb=20,phi=20]",3.0,0.182361,2pi/50,two_pair_surface
+T_HC4_OPEN_WALL_M50_K1,"m=50 HC4_OPEN_WALL (1, 7, 27, 30, 41, 44)","[1/50,44/50]","[orb=20,phi=20]",3.0,0.305247,2pi/50,open_frontier
+T_HC4_2PAIR_CRACK_M52_K1,"m=52 HC4_2PAIR_CRACK (1, 14, 27, 30, 40, 44)","[1/52,44/52]","[orb=12,phi=24]",3.0,0.221041,2pi/52,two_pair_surface
+T_HC6_PURE_WALL_M52_K1,"m=52 HC6_PURE_WALL (1, 4, 17, 21, 29, 41, 45, 50)","[1/52,50/52]","[orb=24,phi=24]",4.0,0.194161,2pi/52,sixfold_open_frontier
+T_HC6_PURE_WALL_M52_K2,"m=52 HC6_PURE_WALL (1, 5, 9, 26, 33, 37, 48, 49)","[1/52,49/52]","[orb=24,phi=24]",4.0,0.300101,2pi/52,sixfold_open_frontier
+T_HC6_GHC_COUPLED_M52_K1,"m=52 HC6_GHC_COUPLED (1, 5, 9, 12, 37, 45, 49, 50)","[1/52,50/52]","[orb=24,phi=24]",4.0,0.592187,2pi/52,sixfold_ghc_coupled_wall
+T_HC6_GHC_COUPLED_M52_K2,"m=52 HC6_GHC_COUPLED (1, 5, 9, 14, 37, 45, 48, 49)","[1/52,49/52]","[orb=24,phi=24]",4.0,0.550531,2pi/52,sixfold_ghc_coupled_wall
+T_HC6_GHC_COUPLED_M52_K3,"m=52 HC6_GHC_COUPLED (1, 5, 9, 14, 41, 44, 45, 49)","[1/52,49/52]","[orb=24,phi=24]",4.0,0.572166,2pi/52,sixfold_ghc_coupled_wall
+T_HC6_GHC_COUPLED_M52_K4,"m=52 HC6_GHC_COUPLED (1, 5, 9, 22, 33, 41, 48, 49)","[1/52,49/52]","[orb=24,phi=24]",4.0,0.354506,2pi/52,sixfold_ghc_coupled_wall
+T_HC6_GHC_COUPLED_M52_K5,"m=52 HC6_GHC_COUPLED (1, 5, 9, 29, 32, 37, 45, 50)","[1/52,50/52]","[orb=24,phi=24]",4.0,0.304484,2pi/52,sixfold_ghc_coupled_wall

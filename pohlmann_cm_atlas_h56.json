@@ -1,0 +1,1747 @@
+[
+  {
+    "name": "Q(zeta_15)",
+    "family": "cyclotomic",
+    "g": 4,
+    "real_dim": 8,
+    "n": 8,
+    "rho": 7,
+    "primitive_cm_types": 1,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "Q(zeta_16)",
+    "family": "cyclotomic",
+    "g": 4,
+    "real_dim": 8,
+    "n": 8,
+    "rho": 7,
+    "primitive_cm_types": 1,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "Q(zeta_20)",
+    "family": "cyclotomic",
+    "g": 4,
+    "real_dim": 8,
+    "n": 8,
+    "rho": 7,
+    "primitive_cm_types": 1,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "Q(zeta_24)",
+    "family": "cyclotomic",
+    "g": 4,
+    "real_dim": 8,
+    "n": 8,
+    "rho": 7,
+    "primitive_cm_types": 1,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "MultiQuad_(Z/2)^3",
+    "family": "multiquadratic",
+    "g": 4,
+    "real_dim": 8,
+    "n": 8,
+    "rho": 1,
+    "primitive_cm_types": 1,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "Q(zeta_11)",
+    "family": "cyclotomic",
+    "g": 5,
+    "real_dim": 10,
+    "n": 10,
+    "rho": 9,
+    "primitive_cm_types": 3,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "Q(zeta_13)",
+    "family": "cyclotomic",
+    "g": 6,
+    "real_dim": 12,
+    "n": 12,
+    "rho": 11,
+    "primitive_cm_types": 5,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.002
+  },
+  {
+    "name": "Q(zeta_21)",
+    "family": "cyclotomic",
+    "g": 6,
+    "real_dim": 12,
+    "n": 12,
+    "rho": 11,
+    "primitive_cm_types": 4,
+    "degenerate_cm_types": 2,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 4
+    },
+    "new_p3_total": 4,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi_mask": 63,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [
+          {
+            "subset": [
+              0,
+              2,
+              5,
+              7,
+              8,
+              10
+            ],
+            "mask": 1445,
+            "stab_size": 6,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              3,
+              4,
+              6,
+              9,
+              11
+            ],
+            "mask": 2650,
+            "stab_size": 6,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p4": [],
+        "new_p3_count": 2,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 571,
+        "phi": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          9
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [
+          {
+            "subset": [
+              0,
+              1,
+              2,
+              4,
+              6,
+              8
+            ],
+            "mask": 343,
+            "stab_size": 6,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              3,
+              5,
+              7,
+              9,
+              10,
+              11
+            ],
+            "mask": 3752,
+            "stab_size": 6,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p4": [],
+        "new_p3_count": 2,
+        "new_p4_count": 0
+      }
+    ],
+    "elapsed_sec": 0.002
+  },
+  {
+    "name": "Q(zeta_28)",
+    "family": "cyclotomic",
+    "g": 6,
+    "real_dim": 12,
+    "n": 12,
+    "rho": 11,
+    "primitive_cm_types": 4,
+    "degenerate_cm_types": 2,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 4
+    },
+    "new_p3_total": 4,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi_mask": 95,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [
+          {
+            "subset": [
+              0,
+              2,
+              3,
+              5,
+              7,
+              10
+            ],
+            "mask": 1197,
+            "stab_size": 6,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              4,
+              6,
+              8,
+              9,
+              11
+            ],
+            "mask": 2898,
+            "stab_size": 6,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p4": [],
+        "new_p3_count": 2,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 207,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [
+          {
+            "subset": [
+              0,
+              3,
+              4,
+              6,
+              9,
+              10
+            ],
+            "mask": 1625,
+            "stab_size": 6,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              2,
+              5,
+              7,
+              8,
+              11
+            ],
+            "mask": 2470,
+            "stab_size": 6,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p4": [],
+        "new_p3_count": 2,
+        "new_p4_count": 0
+      }
+    ],
+    "elapsed_sec": 0.002
+  },
+  {
+    "name": "Q(zeta_36)",
+    "family": "cyclotomic",
+    "g": 6,
+    "real_dim": 12,
+    "n": 12,
+    "rho": 11,
+    "primitive_cm_types": 4,
+    "degenerate_cm_types": 2,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 4
+    },
+    "new_p3_total": 4,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi_mask": 95,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [
+          {
+            "subset": [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9
+            ],
+            "mask": 819,
+            "stab_size": 6,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11
+            ],
+            "mask": 3276,
+            "stab_size": 6,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p4": [],
+        "new_p3_count": 2,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 207,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [
+          {
+            "subset": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10
+            ],
+            "mask": 1365,
+            "stab_size": 6,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11
+            ],
+            "mask": 2730,
+            "stab_size": 6,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p4": [],
+        "new_p3_count": 2,
+        "new_p4_count": 0
+      }
+    ],
+    "elapsed_sec": 0.001
+  },
+  {
+    "name": "Q(zeta_17)",
+    "family": "cyclotomic",
+    "g": 8,
+    "real_dim": 16,
+    "n": 16,
+    "rho": 15,
+    "primitive_cm_types": 16,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.081
+  },
+  {
+    "name": "Q(zeta_32)",
+    "family": "cyclotomic",
+    "g": 8,
+    "real_dim": 16,
+    "n": 16,
+    "rho": 15,
+    "primitive_cm_types": 14,
+    "degenerate_cm_types": 6,
+    "total_exotic_by_p": {
+      "2": 8,
+      "3": 32,
+      "4": 64
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 8,
+    "degenerate_samples": [
+      {
+        "phi_mask": 831,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          {
+            "subset": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "mask": 21845,
+            "stab_size": 8,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15
+            ],
+            "mask": 43690,
+            "stab_size": 8,
+            "is_weil_like": true
+          }
+        ],
+        "new_p3_count": 0,
+        "new_p4_count": 2
+      },
+      {
+        "phi_mask": 1375,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          {
+            "subset": [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9,
+              12,
+              13
+            ],
+            "mask": 13107,
+            "stab_size": 8,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15
+            ],
+            "mask": 52428,
+            "stab_size": 8,
+            "is_weil_like": true
+          }
+        ],
+        "new_p3_count": 0,
+        "new_p4_count": 2
+      },
+      {
+        "phi_mask": 1695,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          10
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              4,
+              8,
+              12
+            ],
+            "mask": 4369,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "mask": 8738,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "mask": 17476,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "mask": 34952,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 3279,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          10,
+          11
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          {
+            "subset": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "mask": 21845,
+            "stab_size": 8,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11,
+              13,
+              15
+            ],
+            "mask": 43690,
+            "stab_size": 8,
+            "is_weil_like": true
+          }
+        ],
+        "new_p3_count": 0,
+        "new_p4_count": 2
+      },
+      {
+        "phi_mask": 4471,
+        "phi": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          12
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              3,
+              8,
+              11
+            ],
+            "mask": 2313,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              2,
+              9,
+              10
+            ],
+            "mask": 1542,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              4,
+              7,
+              12,
+              15
+            ],
+            "mask": 37008,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              5,
+              6,
+              13,
+              14
+            ],
+            "mask": 24672,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 7495,
+        "phi": [
+          0,
+          1,
+          2,
+          6,
+          8,
+          10,
+          11,
+          12
+        ],
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_exotic_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          {
+            "subset": [
+              0,
+              1,
+              4,
+              5,
+              8,
+              9,
+              12,
+              13
+            ],
+            "mask": 13107,
+            "stab_size": 8,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              14,
+              15
+            ],
+            "mask": 52428,
+            "stab_size": 8,
+            "is_weil_like": true
+          }
+        ],
+        "new_p3_count": 0,
+        "new_p4_count": 2
+      }
+    ],
+    "elapsed_sec": 0.068
+  },
+  {
+    "name": "Q(zeta_40)",
+    "family": "cyclotomic",
+    "g": 8,
+    "real_dim": 16,
+    "n": 16,
+    "rho": 15,
+    "primitive_cm_types": 12,
+    "degenerate_cm_types": 4,
+    "total_exotic_by_p": {
+      "2": 16,
+      "3": 64,
+      "4": 112
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi_mask": 831,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              3,
+              6,
+              13
+            ],
+            "mask": 8265,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              4,
+              7,
+              10
+            ],
+            "mask": 1170,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              9,
+              12,
+              15
+            ],
+            "mask": 37380,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              5,
+              8,
+              11,
+              14
+            ],
+            "mask": 18720,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 1375,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          10
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              3,
+              5,
+              14
+            ],
+            "mask": 16425,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              10,
+              12,
+              15
+            ],
+            "mask": 37890,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              4,
+              7,
+              9
+            ],
+            "mask": 660,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              6,
+              8,
+              11,
+              13
+            ],
+            "mask": 10560,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 4791,
+        "phi": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          9,
+          12
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              1,
+              3,
+              10
+            ],
+            "mask": 1035,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              8,
+              9,
+              11
+            ],
+            "mask": 2820,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              4,
+              6,
+              7,
+              13
+            ],
+            "mask": 8400,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              5,
+              12,
+              14,
+              15
+            ],
+            "mask": 53280,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 5335,
+        "phi": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          10,
+          12
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              2,
+              3,
+              9
+            ],
+            "mask": 525,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              8,
+              10,
+              11
+            ],
+            "mask": 3330,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              4,
+              5,
+              7,
+              14
+            ],
+            "mask": 16560,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              6,
+              12,
+              13,
+              15
+            ],
+            "mask": 45120,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      }
+    ],
+    "elapsed_sec": 0.074
+  },
+  {
+    "name": "Q(zeta_48)",
+    "family": "cyclotomic",
+    "g": 8,
+    "real_dim": 16,
+    "n": 16,
+    "rho": 15,
+    "primitive_cm_types": 12,
+    "degenerate_cm_types": 4,
+    "total_exotic_by_p": {
+      "2": 16,
+      "3": 64,
+      "4": 112
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi_mask": 831,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              6,
+              8,
+              14
+            ],
+            "mask": 16705,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              7,
+              9,
+              15
+            ],
+            "mask": 33410,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              4,
+              10,
+              12
+            ],
+            "mask": 5140,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              3,
+              5,
+              11,
+              13
+            ],
+            "mask": 10280,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 1695,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          10
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              4,
+              8,
+              12
+            ],
+            "mask": 4369,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              5,
+              9,
+              13
+            ],
+            "mask": 8738,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              6,
+              10,
+              14
+            ],
+            "mask": 17476,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              3,
+              7,
+              11,
+              15
+            ],
+            "mask": 34952,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 4471,
+        "phi": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          12
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              3,
+              8,
+              11
+            ],
+            "mask": 2313,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              2,
+              9,
+              10
+            ],
+            "mask": 1542,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              4,
+              7,
+              12,
+              15
+            ],
+            "mask": 37008,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              5,
+              6,
+              13,
+              14
+            ],
+            "mask": 24672,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 5335,
+        "phi": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          10,
+          12
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              1,
+              8,
+              9
+            ],
+            "mask": 771,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              3,
+              10,
+              11
+            ],
+            "mask": 3084,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              4,
+              5,
+              12,
+              13
+            ],
+            "mask": 12336,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              6,
+              7,
+              14,
+              15
+            ],
+            "mask": 49344,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      }
+    ],
+    "elapsed_sec": 0.072
+  },
+  {
+    "name": "Q(zeta_60)",
+    "family": "cyclotomic",
+    "g": 8,
+    "real_dim": 16,
+    "n": 16,
+    "rho": 15,
+    "primitive_cm_types": 12,
+    "degenerate_cm_types": 4,
+    "total_exotic_by_p": {
+      "2": 16,
+      "3": 64,
+      "4": 112
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi_mask": 831,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              4,
+              13,
+              14
+            ],
+            "mask": 24593,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              2,
+              11,
+              15
+            ],
+            "mask": 34822,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              3,
+              7,
+              9,
+              10
+            ],
+            "mask": 1672,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              5,
+              6,
+              8,
+              12
+            ],
+            "mask": 4448,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 1695,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          10
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              1,
+              11,
+              13
+            ],
+            "mask": 10243,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              4,
+              14,
+              15
+            ],
+            "mask": 49172,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              3,
+              5,
+              8,
+              9
+            ],
+            "mask": 808,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              6,
+              7,
+              10,
+              12
+            ],
+            "mask": 5312,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 2415,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          8,
+          11
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              6,
+              12,
+              13
+            ],
+            "mask": 12353,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              7,
+              10,
+              11
+            ],
+            "mask": 3202,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              3,
+              9,
+              15
+            ],
+            "mask": 33292,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              4,
+              5,
+              8,
+              14
+            ],
+            "mask": 16688,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      },
+      {
+        "phi_mask": 3279,
+        "phi": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          7,
+          10,
+          11
+        ],
+        "exotic_counts": {
+          "2": 4,
+          "3": 16,
+          "4": 28
+        },
+        "sample_exotic_p2": [
+          {
+            "subset": [
+              0,
+              3,
+              9,
+              13
+            ],
+            "mask": 8713,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              1,
+              5,
+              8,
+              11
+            ],
+            "mask": 2338,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              2,
+              6,
+              12,
+              15
+            ],
+            "mask": 36932,
+            "stab_size": 4,
+            "is_weil_like": true
+          },
+          {
+            "subset": [
+              4,
+              7,
+              10,
+              14
+            ],
+            "mask": 17552,
+            "stab_size": 4,
+            "is_weil_like": true
+          }
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": [],
+        "new_p3_count": 0,
+        "new_p4_count": 0
+      }
+    ],
+    "elapsed_sec": 0.06
+  },
+  {
+    "name": "MultiQuad_(Z/2)^4",
+    "family": "multiquadratic",
+    "g": 8,
+    "real_dim": 16,
+    "n": 16,
+    "rho": 1,
+    "primitive_cm_types": 8,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 0,
+      "4": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.039
+  }
+]

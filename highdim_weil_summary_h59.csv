@@ -1,0 +1,7 @@
+name,real_dim,g,weil_p,group_order,H_order,simple_balanced_weil_types,max_sep_word_len,elapsed_sec
+D_10xC_2,20,10,5,40,2,9,2,0.011
+A_5_10xC_2,20,10,5,120,6,4,2,0.018
+S_5_10xC_2,20,10,5,240,12,4,1,0.031
+PSL2_9xC_2,20,10,5,720,36,2,2,0.084
+D_12xC_2,24,12,6,48,2,27,2,0.023
+PSL2_11xC_2,24,12,6,1320,55,6,3,0.542

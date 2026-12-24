@@ -1,0 +1,909 @@
+[
+  {
+    "name": "Q_8",
+    "note": "Quaternion deg-8 Galois CM",
+    "g": 4,
+    "real_dim": 8,
+    "group_order": 8,
+    "H_order": 1,
+    "simple_cm_types": 2,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "D_4xC_2",
+    "note": "Dihedral quartic x Q(sqrt(-d))",
+    "g": 4,
+    "real_dim": 8,
+    "group_order": 16,
+    "H_order": 2,
+    "simple_cm_types": 1,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "E_even_rtimes_C_4",
+    "note": "Signed-even wreath C_4",
+    "g": 4,
+    "real_dim": 8,
+    "group_order": 32,
+    "H_order": 4,
+    "simple_cm_types": 2,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "A_4xC_2",
+    "note": "2-transitive A_4 Weil 4-fold",
+    "g": 4,
+    "real_dim": 8,
+    "group_order": 24,
+    "H_order": 3,
+    "simple_cm_types": 2,
+    "degenerate_cm_types": 1,
+    "total_exotic_by_p": {
+      "2": 2
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          4,
+          6
+        ],
+        "even_odd_sig": [
+          2,
+          2
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 6,
+        "exotic_counts": {
+          "2": 2
+        },
+        "sample_p2": [
+          [
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            1,
+            3,
+            5,
+            7
+          ]
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": []
+      }
+    ],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "S_4xC_2",
+    "note": "2-transitive S_4 Weil 4-fold",
+    "g": 4,
+    "real_dim": 8,
+    "group_order": 48,
+    "H_order": 6,
+    "simple_cm_types": 2,
+    "degenerate_cm_types": 1,
+    "total_exotic_by_p": {
+      "2": 2
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          4,
+          6
+        ],
+        "even_odd_sig": [
+          2,
+          2
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 6,
+        "exotic_counts": {
+          "2": 2
+        },
+        "sample_p2": [
+          [
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            1,
+            3,
+            5,
+            7
+          ]
+        ],
+        "sample_new_p3": [],
+        "sample_new_p4": []
+      }
+    ],
+    "elapsed_sec": 0.0
+  },
+  {
+    "name": "W_D4",
+    "note": "Weyl D_4 (order 192)",
+    "g": 4,
+    "real_dim": 8,
+    "group_order": 192,
+    "H_order": 24,
+    "simple_cm_types": 2,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.002
+  },
+  {
+    "name": "W_B4",
+    "note": "Full CM Weyl B_4 (order 384)",
+    "g": 4,
+    "real_dim": 8,
+    "group_order": 384,
+    "H_order": 48,
+    "simple_cm_types": 1,
+    "degenerate_cm_types": 0,
+    "total_exotic_by_p": {
+      "2": 0
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 0,
+    "degenerate_samples": [],
+    "elapsed_sec": 0.003
+  },
+  {
+    "name": "D_6xC_2",
+    "note": "Dihedral sextic x Q(sqrt(-d))",
+    "g": 6,
+    "real_dim": 12,
+    "group_order": 24,
+    "H_order": 2,
+    "simple_cm_types": 4,
+    "degenerate_cm_types": 2,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 4
+    },
+    "new_p3_total": 4,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          10
+        ],
+        "even_odd_sig": [
+          4,
+          2
+        ],
+        "is_split_weil_sig": false,
+        "num_shifts": 12,
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [
+          [
+            0,
+            3,
+            4,
+            7,
+            8,
+            11
+          ],
+          [
+            1,
+            2,
+            5,
+            6,
+            9,
+            10
+          ]
+        ],
+        "sample_new_p4": []
+      },
+      {
+        "phi": [
+          1,
+          3,
+          4,
+          7,
+          8,
+          10
+        ],
+        "even_odd_sig": [
+          3,
+          3
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 12,
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        ],
+        "sample_new_p4": []
+      }
+    ],
+    "elapsed_sec": 0.003
+  },
+  {
+    "name": "PSL2_5xC_2",
+    "note": "A_5 acting on P^1(F_5): Weil 6-fold",
+    "g": 6,
+    "real_dim": 12,
+    "group_order": 120,
+    "H_order": 10,
+    "simple_cm_types": 3,
+    "degenerate_cm_types": 1,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 2
+    },
+    "new_p3_total": 2,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          10
+        ],
+        "even_odd_sig": [
+          3,
+          3
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 20,
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        ],
+        "sample_new_p4": []
+      }
+    ],
+    "elapsed_sec": 0.005
+  },
+  {
+    "name": "PGL2_5xC_2",
+    "note": "S_5 acting on P^1(F_5): Weil 6-fold",
+    "g": 6,
+    "real_dim": 12,
+    "group_order": 240,
+    "H_order": 20,
+    "simple_cm_types": 3,
+    "degenerate_cm_types": 1,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 2
+    },
+    "new_p3_total": 2,
+    "new_p4_total": 0,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          10
+        ],
+        "even_odd_sig": [
+          3,
+          3
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 20,
+        "exotic_counts": {
+          "2": 0,
+          "3": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        ],
+        "sample_new_p4": []
+      }
+    ],
+    "elapsed_sec": 0.006
+  },
+  {
+    "name": "AGL1_8xC_2",
+    "note": "F_8 rtimes F_8* Weil 8-fold",
+    "g": 8,
+    "real_dim": 16,
+    "group_order": 112,
+    "H_order": 7,
+    "simple_cm_types": 5,
+    "degenerate_cm_types": 2,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 0,
+      "4": 4
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 4,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 14,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 56,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      }
+    ],
+    "elapsed_sec": 0.032
+  },
+  {
+    "name": "AGammaL1_8xC_2",
+    "note": "AGammaL_1(8) Weil 8-fold",
+    "g": 8,
+    "real_dim": 16,
+    "group_order": 336,
+    "H_order": 21,
+    "simple_cm_types": 5,
+    "degenerate_cm_types": 2,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 0,
+      "4": 4
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 4,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 14,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 56,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      }
+    ],
+    "elapsed_sec": 0.043
+  },
+  {
+    "name": "PSL2_7xC_2",
+    "note": "PSL_2(7) on P^1(F_7): Weil 8-fold",
+    "g": 8,
+    "real_dim": 16,
+    "group_order": 336,
+    "H_order": 21,
+    "simple_cm_types": 6,
+    "degenerate_cm_types": 3,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 0,
+      "4": 6
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 6,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 42,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 14,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "phi": [
+          1,
+          2,
+          5,
+          7,
+          9,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 14,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      }
+    ],
+    "elapsed_sec": 0.047
+  },
+  {
+    "name": "PGL2_7xC_2",
+    "note": "PGL_2(7) on P^1(F_7): Weil 8-fold",
+    "g": 8,
+    "real_dim": 16,
+    "group_order": 672,
+    "H_order": 42,
+    "simple_cm_types": 5,
+    "degenerate_cm_types": 2,
+    "total_exotic_by_p": {
+      "2": 0,
+      "3": 0,
+      "4": 4
+    },
+    "new_p3_total": 0,
+    "new_p4_total": 4,
+    "degenerate_samples": [
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 42,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      },
+      {
+        "phi": [
+          1,
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          14
+        ],
+        "even_odd_sig": [
+          4,
+          4
+        ],
+        "is_split_weil_sig": true,
+        "num_shifts": 28,
+        "exotic_counts": {
+          "2": 0,
+          "3": 0,
+          "4": 2
+        },
+        "sample_p2": [],
+        "sample_new_p3": [],
+        "sample_new_p4": [
+          [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10,
+            12,
+            14
+          ],
+          [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        ]
+      }
+    ],
+    "elapsed_sec": 0.057
+  }
+]
