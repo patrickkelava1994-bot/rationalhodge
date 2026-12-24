@@ -1,0 +1,132 @@
+{
+  "family_I": "(1, r, r+1, m-2, m-2r) for ALL r >= 2, ALL m >= 2r+2",
+  "family_II": "(2, r, r+1, m-1, m-2r-2) for ALL r >= 2, ALL m >= 2r+4",
+  "impact_m15_to_35": [
+    {
+      "m": 15,
+      "famI_orbits": 3,
+      "famII_orbits": 4,
+      "union_orbits": 7
+    },
+    {
+      "m": 16,
+      "famI_orbits": 4,
+      "famII_orbits": 4,
+      "union_orbits": 6
+    },
+    {
+      "m": 17,
+      "famI_orbits": 2,
+      "famII_orbits": 3,
+      "union_orbits": 4
+    },
+    {
+      "m": 18,
+      "famI_orbits": 5,
+      "famII_orbits": 6,
+      "union_orbits": 9
+    },
+    {
+      "m": 19,
+      "famI_orbits": 4,
+      "famII_orbits": 4,
+      "union_orbits": 5
+    },
+    {
+      "m": 20,
+      "famI_orbits": 4,
+      "famII_orbits": 6,
+      "union_orbits": 10
+    },
+    {
+      "m": 21,
+      "famI_orbits": 6,
+      "famII_orbits": 7,
+      "union_orbits": 11
+    },
+    {
+      "m": 22,
+      "famI_orbits": 6,
+      "famII_orbits": 6,
+      "union_orbits": 10
+    },
+    {
+      "m": 23,
+      "famI_orbits": 4,
+      "famII_orbits": 5,
+      "union_orbits": 7
+    },
+    {
+      "m": 24,
+      "famI_orbits": 8,
+      "famII_orbits": 9,
+      "union_orbits": 17
+    },
+    {
+      "m": 25,
+      "famI_orbits": 8,
+      "famII_orbits": 8,
+      "union_orbits": 10
+    },
+    {
+      "m": 26,
+      "famI_orbits": 7,
+      "famII_orbits": 9,
+      "union_orbits": 13
+    },
+    {
+      "m": 27,
+      "famI_orbits": 7,
+      "famII_orbits": 8,
+      "union_orbits": 13
+    },
+    {
+      "m": 28,
+      "famI_orbits": 10,
+      "famII_orbits": 10,
+      "union_orbits": 16
+    },
+    {
+      "m": 29,
+      "famI_orbits": 6,
+      "famII_orbits": 7,
+      "union_orbits": 10
+    },
+    {
+      "m": 30,
+      "famI_orbits": 10,
+      "famII_orbits": 11,
+      "union_orbits": 21
+    },
+    {
+      "m": 31,
+      "famI_orbits": 8,
+      "famII_orbits": 8,
+      "union_orbits": 11
+    },
+    {
+      "m": 32,
+      "famI_orbits": 9,
+      "famII_orbits": 11,
+      "union_orbits": 18
+    },
+    {
+      "m": 33,
+      "famI_orbits": 12,
+      "famII_orbits": 13,
+      "union_orbits": 19
+    },
+    {
+      "m": 34,
+      "famI_orbits": 12,
+      "famII_orbits": 12,
+      "union_orbits": 19
+    },
+    {
+      "m": 35,
+      "famI_orbits": 10,
+      "famII_orbits": 11,
+      "union_orbits": 19
+    }
+  ]
+}

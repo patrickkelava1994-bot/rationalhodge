@@ -1,0 +1,613 @@
+{
+  "k3_infinity_traversal_atlas": [
+    {
+      "surface_id": "K3_H69_X23_DP1",
+      "source": "hodge69.lean",
+      "kodaira_fibers": "O(1) Rational Elliptic Surface (Euler 12, p_g=0)",
+      "picard_rank": 10,
+      "trans_rank": 0,
+      "mw_rank_lb": 0,
+      "dual_fibrations": 1,
+      "infinity_mode": "Mode III (v_oo deg <= 12)",
+      "traversal_class": "Class I (Halting / Rational)",
+      "growth_law": "O(1) (birational to P^2)",
+      "entropy_lb": 0.0,
+      "conifold_or_jump": "p_g = 0 (unirational)"
+    },
+    {
+      "surface_id": "K3_H09_DWORK_E_STAR",
+      "source": "hodge8,9,12.lean",
+      "kodaira_fibers": "I_15 + I_3 + 6 I_1 (Tate 3-torsion)",
+      "picard_rank": 18,
+      "trans_rank": 4,
+      "mw_rank_lb": 0,
+      "dual_fibrations": 1,
+      "infinity_mode": "Mode III (v_oo + Fricke 3-iso)",
+      "traversal_class": "Class I/II (Torsion + Jumping CM)",
+      "growth_law": "O(1) torsion / CM rank-20 jump",
+      "entropy_lb": 0.0,
+      "conifold_or_jump": "psi^6 = -16/9 (CM jump)"
+    },
+    {
+      "surface_id": "K3_H24_WALL1_REDCORE",
+      "source": "hodge24.lean",
+      "kodaira_fibers": "I_8 (oo) + elliptic K3 + Nagell-Lutz section",
+      "picard_rank": 18,
+      "trans_rank": 4,
+      "mw_rank_lb": 1,
+      "dual_fibrations": 1,
+      "infinity_mode": "Mode III (O(2) v_oo = (0,0,8))",
+      "traversal_class": "Class II (Parabolic Fiber-Wrap)",
+      "growth_law": "O(n^2) quadratic (Shioda height)",
+      "entropy_lb": 0.0,
+      "conifold_or_jump": "Nagell-Lutz infinite order"
+    },
+    {
+      "surface_id": "K3_H35_H42_ZRED_SELFDUAL",
+      "source": "hodge35,42.lean",
+      "kodaira_fibers": "I_2* + 2 I_0* + 2 I_2 (Dual Velu-2 Self-Dual)",
+      "picard_rank": 18,
+      "trans_rank": 4,
+      "mw_rank_lb": 1,
+      "dual_fibrations": 2,
+      "infinity_mode": "Mode III (v_oo = (2,3,6),(2,3,8))",
+      "traversal_class": "Class III (Loxodromic Dual-Fib)",
+      "growth_law": "O(lambda^n) (dual fibration)",
+      "entropy_lb": 0.9624,
+      "conifold_or_jump": "Rank-19 collision & Rank-20 CM"
+    },
+    {
+      "surface_id": "K3_H66_ALLK_6K1_UNIV",
+      "source": "hodge66.lean",
+      "kodaira_fibers": "Dual: (I_10+III*+5I_1) <-> (I_15+I_3+6I_1) (4F3)",
+      "picard_rank": 18,
+      "trans_rank": 4,
+      "mw_rank_lb": 0,
+      "dual_fibrations": 2,
+      "infinity_mode": "Mode I (ALL k>=1) + Mode III (v_oo)",
+      "traversal_class": "Class II/III (Velu-2/3 Dual Tower)",
+      "growth_law": "O(n^2) / cyclic pullback tau=t^-m",
+      "entropy_lb": 0.0,
+      "conifold_or_jump": "tau = mu = 1728/3125 (rank 19)"
+    },
+    {
+      "surface_id": "K3_H73_4PARAM_HILBERT_CORE",
+      "source": "hodge73.lean",
+      "kodaira_fibers": "II* (E_8) + I_1* (D_5) + I_2 (A_1) + 5 I_1",
+      "picard_rank": 16,
+      "trans_rank": 6,
+      "mw_rank_lb": 0,
+      "dual_fibrations": 1,
+      "infinity_mode": "Mode II (4-param open moduli) + Mode III",
+      "traversal_class": "Class I/II (T(S)=U+U+<-2,-4>)",
+      "growth_law": "4D moduli; C_I similitude deg 2",
+      "entropy_lb": 0.9624,
+      "conifold_or_jump": "T(S) x sqrt(5) -> Q_6^F (hodge72)"
+    },
+    {
+      "surface_id": "K3_H74_ICOSIAN_RM_L12",
+      "source": "hodge74,80.lean",
+      "kodaira_fibers": "Single Q(sqrt(5))-RM K3: T(S) = G_4 (+) E_8(-1)",
+      "picard_rank": 10,
+      "trans_rank": 12,
+      "mw_rank_lb": 0,
+      "dual_fibrations": 1,
+      "infinity_mode": "Mode III (SO(2,4) x compact SO(0,6))",
+      "traversal_class": "OBSTRUCTED (Compact O(6): 16 > 6)",
+      "growth_law": "Cannot carry hyperbolic g1 (Tr^2=16)",
+      "entropy_lb": 0.0,
+      "conifold_or_jump": "PRUNED by hodge80"
+    },
+    {
+      "surface_id": "K3_H68_H80_X25_SOLE_WALL",
+      "source": "hodge68,70,73,80.lean",
+      "kodaira_fibers": "Triad: (IV+IV+I_8) <-> (I_0*+I_1*+11I_1) (F_i.F_j=2)",
+      "picard_rank": 14,
+      "trans_rank": 8,
+      "mw_rank_lb": 2,
+      "dual_fibrations": 3,
+      "infinity_mode": "Mode III (Order-8 PF + v_oo)",
+      "traversal_class": "Class III (Deg-4 Salem Triad, h_top>=2.12)",
+      "growth_law": "Salem lam^4-8lam^3-2lam^2-8lam+1 (lam~8.35)",
+      "entropy_lb": 2.1226,
+      "conifold_or_jump": "mu* = -2^20*3^3/7^7 (u=-7/8, v=-49/96)"
+    }
+  ],
+  "picture_pivots": {
+    "T_SIGMOID_ASYM_COMPLETE": [
+      {
+        "target": "T_SIGMOID_ASYM_COMPLETE",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL",
+            "picture": "Core",
+            "premises": [
+              "C_H22_H65_SIGMOID"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete z<->w phase diagram (hodge22..65)",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Core"
+      }
+    ],
+    "T_WANNERER_ALLRANK": [
+      {
+        "target": "T_WANNERER_ALLRANK",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          0,
+          0,
+          1.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [],
+        "derivation_steps": [
+          {
+            "edge_id": "E_W_ALL",
+            "picture": "Core",
+            "premises": [
+              "C_H16_H40_WANNERER"
+            ],
+            "conclusion": "T_WANNERER_ALLRANK",
+            "mechanism": "All-rank Wannerer HR positivity (hodge16..40)",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Core"
+      }
+    ],
+    "G_W1_CARRIER": [
+      {
+        "target": "G_W1_CARRIER",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          12.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F2_ZRED_TATE_CYCLE"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_W1_K3",
+            "picture": "Wall1_SelfDualK3_Picture",
+            "premises": [
+              "C_H21_H42_WALL1",
+              "F2_ZRED_TATE_CYCLE"
+            ],
+            "conclusion": "G_W1_CARRIER",
+            "mechanism": "Red-core PF + self-dual Z_red + Shioda-Inose + F2",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Wall1_SelfDualK3_Picture"
+      }
+    ],
+    "T_HODGE_PP_EXOTIC": [
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          2,
+          0,
+          21.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F15_DEG2_ISOGENOUS_K3_PAIR",
+          "F1_COHOM_INST_PRYM"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_K3_PAIR",
+            "picture": "PP_Deg2_Isogenous_K3Pair_Picture",
+            "premises": [
+              "C_H56_H59_EXOTIC_PP",
+              "C_H67_H79_ALL_DD_WEIL",
+              "C_H80_GALOIS_COMPACTNESS",
+              "C_H27_BRIDGES",
+              "F15_DEG2_ISOGENOUS_K3_PAIR",
+              "F1_COHOM_INST_PRYM"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Degree-2-isogenous K3 pair (S_1, S_2) (h^{2,0}=2) realizing C_I similitude -> split Om_tr on A_Z x A_Z -> i_1^* descent + F1",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "PP_Deg2_Isogenous_K3Pair_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_SIGMOID"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_SIG_FULL",
+            "picture": "Core",
+            "premises": [
+              "C_H22_H65_SIGMOID"
+            ],
+            "conclusion": "T_SIGMOID_ASYM_COMPLETE",
+            "mechanism": "Complete z<->w phase diagram (hodge22..65)",
+            "obstructed": false,
+            "obstruction_reason": ""
+          },
+          {
+            "edge_id": "E_PP_SIGMOID",
+            "picture": "PP_Direct_Sigmoid_Picture",
+            "premises": [
+              "T_SIGMOID_ASYM_COMPLETE",
+              "OBS_SIG_TO_HODGE_CYCLE"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Direct 1D sigmoid",
+            "obstructed": true,
+            "obstruction_reason": "No cycle-class map from 1D sigmoid"
+          }
+        ],
+        "picture": "PP_Direct_Sigmoid_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_Z8_G4"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_Z8_G4",
+            "picture": "PP_Z8_Genus4_Picture",
+            "premises": [
+              "C_H56_H59_EXOTIC_PP",
+              "OBS_H60_Z8_SPLIT"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Genus-4 Z/8Z superelliptic Jacobian",
+            "obstructed": true,
+            "obstruction_reason": "hodge60: det_K = 4 (SPLIT)"
+          }
+        ],
+        "picture": "PP_Z8_Genus4_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_Z8_ETALE"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_Z8_ETALE",
+            "picture": "PP_Z8_CyclicEtale_Picture",
+            "premises": [
+              "C_H67_H79_ALL_DD_WEIL",
+              "OBS_H67_CYCLOTOMIC_ETALE"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Cyclic deg-5/7 etale Z/8Z cover",
+            "obstructed": true,
+            "obstruction_reason": "hodge67: T^4+1 & T^2+2 rootless mod p==5,7 mod 8"
+          }
+        ],
+        "picture": "PP_Z8_CyclicEtale_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_CURVE_W2"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_CURVE_W2",
+            "picture": "PP_AnyCurve_W2_Picture",
+            "premises": [
+              "C_H67_H79_ALL_DD_WEIL",
+              "OBS_H68_H71_CURVE_W2_ZERO"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Any curve W_2(D) inside generic non-split A_Z",
+            "obstructed": true,
+            "obstruction_reason": "hodge68+71: rank NS=1 forces <W_2(D), Omega_+> == 0 for EVERY curve D"
+          }
+        ],
+        "picture": "PP_AnyCurve_W2_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_TYPEII"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_TYPEII",
+            "picture": "PP_Albert_TypeII_B25_Picture",
+            "premises": [
+              "C_H67_H79_ALL_DD_WEIL",
+              "OBS_H71_TYPEII_SPLIT"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Albert Type-II B_{2,5} extra RM divisors",
+            "obstructed": true,
+            "obstruction_reason": "hodge71: det_K(10 H_4) = (10 Q)^2 (FORCED SPLIT)"
+          }
+        ],
+        "picture": "PP_Albert_TypeII_B25_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_SINGLE_QK3"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_SINGLE_QK3",
+            "picture": "PP_Single_Q_K3_Picture",
+            "premises": [
+              "C_H67_H79_ALL_DD_WEIL",
+              "OBS_H72_H73_SINGLE_Q_K3"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Any single K3 over Q (untwisted OR Brauer-twisted)",
+            "obstructed": true,
+            "obstruction_reason": "hodge72+73: star_lam^2 = 1 iff det_K in N(K^x) (FORCED SPLIT)"
+          }
+        ],
+        "picture": "PP_Single_Q_K3_Picture"
+      },
+      {
+        "target": "T_HODGE_PP_EXOTIC",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_PP_SINGLE_RMK3"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_PP_SINGLE_RMK3",
+            "picture": "PP_Single_RM_K3_Picture",
+            "premises": [
+              "C_H80_GALOIS_COMPACTNESS",
+              "OBS_H80_SINGLE_RM_K3_COMPACT"
+            ],
+            "conclusion": "T_HODGE_PP_EXOTIC",
+            "mechanism": "Any single Q(sqrt(5))-RM K3 (h^{2,0}=1, SO(2,4)xSO(0,6))",
+            "obstructed": true,
+            "obstruction_reason": "hodge80: Tr(sigma(R_F(g1))^2) = 16 > 6 (COMPACT O(6) OBSTRUCTION)"
+          }
+        ],
+        "picture": "PP_Single_RM_K3_Picture"
+      }
+    ],
+    "T_HODGE_ZZ_INTEGRAL": [
+      {
+        "target": "T_HODGE_ZZ_INTEGRAL",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          1,
+          0,
+          12.5
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F8_INTEGRAL_TORSION_LIFT"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_ZZ_LIFT",
+            "picture": "ZZ_Integral_Torsion_Lift_Picture",
+            "premises": [
+              "C_H50_H53_FERMAT_HC4",
+              "C_H60_H79_FERMAT_GHC3_INF",
+              "F8_INTEGRAL_TORSION_LIFT"
+            ],
+            "conclusion": "T_HODGE_ZZ_INTEGRAL",
+            "mechanism": "Explicit integral cycle / Brauer-Voisin test F8",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "ZZ_Integral_Torsion_Lift_Picture"
+      },
+      {
+        "target": "T_HODGE_ZZ_INTEGRAL",
+        "reachable": true,
+        "cost": [
+          1,
+          99,
+          99,
+          0,
+          1000000.0
+        ],
+        "obstructed": true,
+        "jump_degree": 99,
+        "missing_frontier": [
+          "E_ZZ_PURE"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_ZZ_PURE",
+            "picture": "ZZ_Pure_Rational_Picture",
+            "premises": [
+              "C_H50_H53_FERMAT_HC4",
+              "OBS_H53_2TORSION_ZZ"
+            ],
+            "conclusion": "T_HODGE_ZZ_INTEGRAL",
+            "mechanism": "Pure Q-linear Shioda transfers",
+            "obstructed": true,
+            "obstruction_reason": "hodge53: 2-torsion walls on X_70^4, X_56^6, X_72^6"
+          }
+        ],
+        "picture": "ZZ_Pure_Rational_Picture"
+      }
+    ],
+    "T_FERMAT_GHC3_UNCOND": [
+      {
+        "target": "T_FERMAT_GHC3_UNCOND",
+        "reachable": true,
+        "cost": [
+          0,
+          0,
+          2,
+          0,
+          22.0
+        ],
+        "obstructed": false,
+        "jump_degree": 0,
+        "missing_frontier": [
+          "F10_X25_PG1_QUARTIC_K3_WALL",
+          "F9_FERMAT3_DOMINANCE_COHOM"
+        ],
+        "derivation_steps": [
+          {
+            "edge_id": "E_GHC3_M25",
+            "picture": "Fermat3_M3To25_LoxodromicWall_Picture",
+            "premises": [
+              "C_H60_H79_FERMAT_GHC3_INF",
+              "C_H70_H80_X25_WALL_TRIAD",
+              "F10_X25_PG1_QUARTIC_K3_WALL",
+              "F9_FERMAT3_DOMINANCE_COHOM"
+            ],
+            "conclusion": "T_FERMAT_GHC3_UNCOND",
+            "mechanism": "22/22 m in [3,24] + 3 ALL-m classes + X_25^3 loxodromic triad K3 wall F10 + cohom stack F9",
+            "obstructed": false,
+            "obstruction_reason": ""
+          }
+        ],
+        "picture": "Fermat3_M3To25_LoxodromicWall_Picture"
+      }
+    ]
+  },
+  "target_reconstruction": {
+    "target": "T_HODGE_PP_EXOTIC",
+    "reachable": true,
+    "cost": [
+      0,
+      0,
+      2,
+      0,
+      21.5
+    ],
+    "obstructed": false,
+    "jump_degree": 0,
+    "missing_frontier": [
+      "F15_DEG2_ISOGENOUS_K3_PAIR",
+      "F1_COHOM_INST_PRYM"
+    ],
+    "derivation_steps": [
+      {
+        "edge_id": "E_PP_K3_PAIR",
+        "picture": "PP_Deg2_Isogenous_K3Pair_Picture",
+        "premises": [
+          "C_H56_H59_EXOTIC_PP",
+          "C_H67_H79_ALL_DD_WEIL",
+          "C_H80_GALOIS_COMPACTNESS",
+          "C_H27_BRIDGES",
+          "F15_DEG2_ISOGENOUS_K3_PAIR",
+          "F1_COHOM_INST_PRYM"
+        ],
+        "conclusion": "T_HODGE_PP_EXOTIC",
+        "mechanism": "Degree-2-isogenous K3 pair (S_1, S_2) (h^{2,0}=2) realizing C_I similitude -> split Om_tr on A_Z x A_Z -> i_1^* descent + F1",
+        "obstructed": false,
+        "obstruction_reason": ""
+      }
+    ]
+  }
+}

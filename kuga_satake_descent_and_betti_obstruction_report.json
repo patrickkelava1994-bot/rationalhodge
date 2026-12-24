@@ -1,0 +1,96 @@
+{
+  "T_S1_Q_isometry": "T(S_1)_Q == U (+) U (+) <-2, -4> == Q_6^Q (zero-black-box congruence)",
+  "skolem_noether_u0": "(8 - e0123 - e0145 + e2345) / 16",
+  "U_0_matrix": [
+    [
+      "1/2",
+      "1/2",
+      "1/2",
+      "-1/2"
+    ],
+    [
+      "1/2",
+      "1/2",
+      "-1/2",
+      "1/2"
+    ],
+    [
+      "1/2",
+      "-1/2",
+      "1/2",
+      "1/2"
+    ],
+    [
+      "-1/2",
+      "1/2",
+      "1/2",
+      "1/2"
+    ]
+  ],
+  "H_Weil_matrix": [
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ]
+  ],
+  "H_desc_matrix": [
+    [
+      -20,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -4
+    ]
+  ],
+  "det_K_H_desc": 320,
+  "U_0_invariants": {
+    "U_0^2": "I_4",
+    "Tr_K": 2,
+    "det_K": -1,
+    "eigenvalues": [
+      1,
+      1,
+      1,
+      -1
+    ]
+  },
+  "F_galois_descent": "Res_{Q(sqrt(5))/Q}(A(S_1)) == A_Z x A_Z with H_A = 2*diag(5,1,-1,-1) (NON-SPLIT det_K=5)",
+  "Betti_rational_obstruction": "Over Q, P_{8,Q} splits into J_1 (+) J_1 with 2*diag(1,1,-1,-1) (BOTH SPLIT)"
+}

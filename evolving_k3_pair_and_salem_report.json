@@ -1,0 +1,25 @@
+{
+  "evolving_k3_pair_Qsqrt5": {
+    "S1_fibers": "I_1* (D_5, t=0) + I_2* (D_6, t=oo) + 3 I_2 + 3 I_1 (rho=16, det=32)",
+    "S2_fibers": "I_2* (D_6, t=0) + I_1* (D_5, t=oo) + 3 I_2 + 3 I_1 (SWAPPED!)",
+    "free_rational_params": [
+      "a2_0",
+      "b4_0",
+      "b3_0",
+      "b3_1"
+    ],
+    "Qsqrt5_fixed_locus_formulas": {
+      "a3": "s5 + 3",
+      "a2": "a2_0*s5/5 + a2_0",
+      "b5": "4*a2_0*s5/5 + 2*a2_0 - 3*b3_0*s5/2 - 7*b3_0/2 + 7*b3_1*s5/2 + 15*b3_1/2",
+      "b4": "-a2_0**2*s5/25 + 3*b4_0*s5/5 + b4_0 - 2*s5/5",
+      "b3": "b3_0 + b3_1*s5"
+    }
+  },
+  "parabolic_to_salem": {
+    "kappa": "d12^2 * h1 * h2 / 4",
+    "salem_poly": "lam^4 - (4+k)*lam^3 + (6-2k)*lam^2 - (4+k)*lam + 1",
+    "x25_k4_salem_root": 8.35241,
+    "x25_k6_salem_root": 10.65067
+  }
+}

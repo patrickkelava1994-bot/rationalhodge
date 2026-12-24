@@ -125,12 +125,14 @@ theorem universal_QsqrtD_doubling_and_rational_descent_all_dD
   · funext i j; fin_cases i <;> fin_cases j <;> simp [m4T, m4Scale]
   · funext i j; fin_cases i <;> fin_cases j <;> simp [m4Mul, m4Scale, m4Id]
   · funext i j; fin_cases i <;> fin_cases j <;> simp [m4Mul, m4Scale, m4Id]
-  · funext i j; fin_cases i <;> fin_cases j <;> simp [m4Mul] <;> ring
+  · funext i j; fin_cases i <;> fin_cases j <;> simp [m4Mul]; ring
   · funext i j; fin_cases i <;> fin_cases j <;> simp [m4Mul, m4T, m4Scale] <;> ring
   · funext i j; fin_cases i <;> fin_cases j <;> simp [m4Mul, m4T] <;> ring
   · rw [hsD]; ring
   · dsimp only; ring_nf; rw [hsD4, hsD]; ring
 
+set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 1200000 in
 /-- **Theorem 3 (Universal `B_{d, D} = (-d, +D)_ℚ` Hodge-Star Duality & `ℚ(√D)` Untwisting):**
     Over ANY `CommRing R` (`sD² = D`, `sc² = 1`), proves for EVERY `(d, D)` on each 4D block
     of `Λ²_K(K⁴)`:
@@ -175,14 +177,14 @@ theorem universal_B_dD_hodge_star_and_QsqrtD_untwisting
   have hGJ : m4Mul G4 J4 = fun i j => match i, j with
       | 0, 2 => sw * D | 1, 3 => -(sw * d * D) | 2, 0 => sw * D | 3, 1 => -(sw * d * D) | _, _ => 0 := by
     funext i j; fin_cases i <;> fin_cases j <;> simp [G4, J4, m4Mul] <;>
-      first | linear_combination (sw * D) * hsc | linear_combination -(sw * d * D) * hsc | ring
+      (ring_nf; try rw [hsc]; ring)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · funext i j; fin_cases i <;> fin_cases j <;> simp [I4, m4Mul, m4Scale, m4Id]
   · funext i j; fin_cases i <;> fin_cases j <;> simp [J4, m4Mul, m4Scale, m4Id] <;>
-      linear_combination D * hsc
+      (ring_nf; try rw [hsc]; ring)
   · rw [hIJ]; funext i j; fin_cases i <;> fin_cases j <;> simp [I4, J4, m4Add, m4Mul, m4Zero] <;> ring
   · rw [hIJ]; funext i j; fin_cases i <;> fin_cases j <;> simp [m4Mul, m4Scale, m4Id] <;>
-      linear_combination (d * D) * hsc
+      (ring_nf; try rw [hsc]; ring)
   · funext i j; fin_cases i <;> fin_cases j <;> simp [W4, J4, G4, m4Mul] <;> ring
   · rw [hGI]; funext i j; fin_cases i <;> fin_cases j <;> simp [I4, G4, m4Mul, m4T, m4Scale] <;> ring
   · rw [hGJ]; funext i j; fin_cases i <;> fin_cases j <;> simp [J4, G4, m4Mul, m4T, m4Scale] <;> ring
