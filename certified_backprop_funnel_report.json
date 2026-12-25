@@ -1,0 +1,27 @@
+{
+  "system": "4D Non-Fermat Coupled Poncelet-Cayley Sigmoid",
+  "vanilla_gd_45_steps_res": 3.750275771663425e-05,
+  "mirror_backprop_arrival_step": 3,
+  "theta_star": [
+    0.15294340006758375,
+    0.10049262473030637,
+    0.1920450211255987,
+    0.10296406871654476
+  ],
+  "theta_dyadic_512": [
+    78,
+    50,
+    98,
+    52
+  ],
+  "dyadic_banach_cert": {
+    "certified": true,
+    "K": 0.03563702600434178,
+    "A_inf": 0.4706497309434228,
+    "M2": 4.846002269471279,
+    "step_norm": 0.0028320252038229266,
+    "margin": 0.012236146264859232,
+    "res_norm": 0.007339740951734175,
+    "det_J": 45.52241119225964
+  }
+}
