@@ -1,0 +1,28 @@
+{
+  "track_A_universal_nogo": {
+    "theorem": "Every 3D E-Hermitian space (E = F(sqrt(-a)), N(a) non-square) has N(det_F(Q_6^F)) = N(r1*r2*r3*a)^2 * N(a) non-square",
+    "Q_zeta5_norm": 5,
+    "prunes": "ALL Z/5Z-invariant rank-12 Hodge structures on ANY smooth projective variety from biquadratic (d, 5) Weil fourfolds",
+    "symmetry_breaking_identity": "4*z5 = (-1 + s5) + 2*(z5 - z5^4)"
+  },
+  "track_B_X27_wall3_torelli": {
+    "det_B16_F3": 1,
+    "F1_dot_F3": 2,
+    "H2_F3": [
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "Phi_16_salem": "lam^4 - 196*lam^3 - 378*lam^2 - 196*lam + 1 (lam_max in (197, 198), h_top > 5.28)",
+    "Psi_16_salem": "lam^4 - 116*lam^3 - 90*lam^2 - 116*lam + 1 (lam_max in (116, 117), h_top > 4.75)",
+    "non_commuting_00": [
+      3413,
+      2637
+    ]
+  }
+}

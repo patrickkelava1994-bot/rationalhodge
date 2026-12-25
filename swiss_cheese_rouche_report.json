@@ -1,0 +1,30 @@
+{
+  "cayley_unit_disk_convergence": {
+    "radius_of_convergence": 2.23606797749979,
+    "N11_empirical_max_err_on_unit_disk": 0.0005542815761373819,
+    "N11_rigorous_bound_on_unit_disk": 0.0008284334022399458,
+    "N21_empirical_max_err_on_unit_disk": 1.2040252430621646e-07
+  },
+  "rouche_transfer_N5_at_9_64": {
+    "center": 0.140625,
+    "radius": 0.0625,
+    "N": 5,
+    "min_abs_P_minus_T5": 0.14480304284286483,
+    "max_abs_f_minus_T5_emp": 3.788519432390558e-06,
+    "max_abs_f_minus_T5_rigorous": 4.42247149557113e-06,
+    "safety_ratio_exact": 32742.561029025823,
+    "safety_ratio_transcendental_pert": 1450.9919573623777,
+    "winding_surrogate": 1,
+    "winding_exact_sigmoid": 1,
+    "winding_transcendental_pert": 1
+  },
+  "swiss_cheese_multi_island_census": {
+    "Active Target Ball |\u03be-9/64|=1/16": 1.0,
+    "Left Asymptote Skirt |\u03be+1|=1/2": -0.0,
+    "Skipped Middle Island 1": -0.0,
+    "Skipped Middle Island 2": 0.0,
+    "Vortex Pole + Ball |\u03be-(-1+2i)|": -1.0,
+    "Vortex Pole - Ball |\u03be-(-1-2i)|": -1.0,
+    "Outer Boundary |\u03be|=3.1": 2.0
+  }
+}
