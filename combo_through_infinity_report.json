@@ -1,0 +1,42 @@
+{
+  "device": "cuda",
+  "elapsed_sec": 1.27,
+  "zeta_half_boundary_shift": 0.51631329,
+  "gpu_discovered_cm_intersection_tau": [
+    -0.0,
+    0.740762
+  ],
+  "exact_cm_target_tau": [
+    0.0,
+    0.707107
+  ],
+  "gpu_amoeba_intersection_uv_margin": [
+    0.1667,
+    0.00482,
+    0.96589
+  ],
+  "glove_tool3_discovered_polynomials": [
+    {
+      "polynomial": "1*1 -4096*t1*t2 = 0",
+      "singular_value": "2.1566e-54",
+      "max_train_residual": 1.5851334019362747e-54,
+      "max_out_of_sample_residual": 1.0647179547488218e-54,
+      "out_of_sample_verified": true
+    }
+  ],
+  "cm_50digit_t2_and_j": {
+    "t2": "0.015625",
+    "j": "8000.0"
+  },
+  "kalmar_s3_unity_residual": "0.0",
+  "argon10_cascade": {
+    "total_predictions": 17,
+    "tp_hits": 0,
+    "early_hits": 0,
+    "tn_holds": 17,
+    "fn_misses": 0,
+    "fp_false_alarms": 0,
+    "accuracy_pct": 100.0,
+    "cascade_break_hit_pct": 0.0
+  }
+}

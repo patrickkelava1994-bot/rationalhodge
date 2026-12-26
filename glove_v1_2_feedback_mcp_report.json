@@ -1,0 +1,88 @@
+{
+  "tools": [
+    "glove_siegert_moe_lockin",
+    "glove_harvest_lean_vortex_cert",
+    "glove_extract_algebraic_relations",
+    "glove_derive_infinite_hodge_rules",
+    "glove_dual_k3_indep_backprop",
+    "glove_lean_cert_feedback_loop",
+    "glove_verify_lean4_theorem"
+  ],
+  "status": {
+    "mode": "status",
+    "registry_path": "/home/pat/workspace/math/glove_certified_registry.json",
+    "registry_totals": {
+      "certified_orbits": 72,
+      "certified_vortices": 59,
+      "batch_files_verified": 15,
+      "total_lean_compiles": 17,
+      "total_lean_failures": 2,
+      "last_updated": "2026-12-26 09:06:10"
+    },
+    "recent_batches": [
+      {
+        "file": "glove_auto_cert_72347_8dce7358.lean",
+        "elapsed_sec": 3.033,
+        "n_orbits": 0,
+        "n_vortices": 4
+      },
+      {
+        "file": "glove_auto_cert_72352_1f33d08d.lean",
+        "elapsed_sec": 2.872,
+        "n_orbits": 0,
+        "n_vortices": 4
+      },
+      {
+        "file": "glove_auto_cert_72357_c681b66e.lean",
+        "elapsed_sec": 3.041,
+        "n_orbits": 0,
+        "n_vortices": 4
+      },
+      {
+        "file": "glove_auto_cert_72362_a54b2707.lean",
+        "elapsed_sec": 2.902,
+        "n_orbits": 0,
+        "n_vortices": 4
+      },
+      {
+        "file": "glove_auto_cert_72367_2eb7998e.lean",
+        "elapsed_sec": 3.211,
+        "n_orbits": 0,
+        "n_vortices": 3
+      }
+    ]
+  },
+  "certify_custom": {
+    "mode": "certify_custom",
+    "verified": true,
+    "batch_file": "/home/pat/workspace/math/auto_certs/glove_auto_cert_mcp_76365_c107140b.lean",
+    "elapsed_sec": 2.93,
+    "newly_certified_orbits": [],
+    "newly_certified_vortices": [
+      {
+        "coeffs": [
+          "7",
+          "-5",
+          "11",
+          "-2",
+          "1"
+        ],
+        "dyadic_z0": [
+          "815/4096",
+          "3395/4096"
+        ],
+        "K_upper": 0.00569565
+      }
+    ],
+    "lean_axiom_audit": "'GloveAutoBatch_mcp_76365_c107140b.cert_vortex_poly_0_e5cda1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "registry_totals": {
+      "certified_orbits": 72,
+      "certified_vortices": 60,
+      "batch_files_verified": 16,
+      "total_lean_compiles": 18,
+      "total_lean_failures": 2,
+      "last_updated": "2026-12-26 10:12:48"
+    },
+    "daemon_hot_reload_ready": true
+  }
+}

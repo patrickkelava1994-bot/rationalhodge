@@ -1,0 +1,9 @@
+{
+  "H8_theta_collapse_err_2ac_eq_b2_plus_d2": "2.78302e-60",
+  "hudson_universal_syzygy_err": "7.57551e-59",
+  "kummer_quartic_K_X_err": "2.91578e-58",
+  "kummer_quartic_K_Phi_X_err": "1.50084e-57",
+  "phi_sqrt2_vs_theta_MT_z_err": "5.077e-59",
+  "phi_sqrt2_squared_vs_duplication_2z_err": "8.02745e-59",
+  "off_surface_master_factorization_err": "1.61687e-59"
+}
