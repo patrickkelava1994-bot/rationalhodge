@@ -49,9 +49,9 @@ This is only the cohomology carrier. It does not yet define the Hodge subspace,
 the algebraic-cycle image, or Shioda character eigenspaces.
 -/
 noncomputable def FermatBettiCohom (m n : Nat) : Type :=
-  TensorProduct ℤ
+  TensorProduct ℤ ℚ
     (Scheme.analyticCohomologyConstant (FermatScheme_toSpec m n)
-      (AddCommGrpCat.of ℤ) n) ℚ
+      (AddCommGrpCat.of ℤ) n)
 
 end AxiomMathBackend
 end FermatHodgeBridge
