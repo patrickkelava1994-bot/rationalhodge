@@ -134,3 +134,179 @@ Read each script's imports and command-line arguments before running it. Record 
 - The repository currently has no root `LICENSE`; reuse and redistribution terms remain unspecified until one is added.
 
 The source files, theorem statements, and their exact hypotheses remain authoritative over summaries in this README.
+
+## Mathematical guide: equations and pictures
+
+This section collects the central mathematical patterns in a more visual, equation-first form. The SVG schematics are conceptual; the PNG atlases are generated from project scripts and visualize sampled data or low-dimensional slices, not entire high-dimensional varieties.
+
+### 1. Fermat geometry and Hodge characters
+
+The Fermat \(n\)-fold of degree \(m\) is the projective hypersurface
+
+$$
+X_m^n=\{[x_0:\cdots:x_{n+1}]\in\mathbb P^{n+1}(\mathbb C):
+\sum_{j=0}^{n+1}x_j^m=0\}.
+$$
+
+For the fourfold case, there are six coordinates in \(\mathbb P^5\). Its character data are tuples \(\alpha=(a_0,\ldots,a_{n+1})\) with \(0<a_j<m\) and \(\sum_j a_j\equiv0\pmod m\). The formal Hodge test checks every unit \(t\) modulo \(m\):
+
+$$
+\operatorname{wt}_t(\alpha)=\sum_j(ta_j\bmod m)
+=\frac{|\alpha|}{2}m.
+$$
+
+In the fourfold \((2,2)\) case, \(|\alpha|=6\), so the right side is \(3m\). This is the finite arithmetic layer; it does not by itself construct an algebraic cycle.
+
+The classical Hodge-conjecture shape that motivates part of the work is
+
+$$
+H^{2p}(X,\mathbb Q)\cap H^{p,p}(X)
+\stackrel{?}{=}
+\operatorname{im}(
+\mathrm{cl}:\mathrm{CH}^{p}(X)\otimes_{\mathbb Z}\mathbb Q
+\longrightarrow H^{2p}(X,\mathbb Q)).
+$$
+
+In the Fermat development, an `IsAlgCert` is an inductive arithmetic certificate. The bridge file then proves a **conditional** implication of the form
+
+$$
+\text{character certificate}
+\xrightarrow{\ B\ }
+\text{algebraic-cycle subspace},
+$$
+
+where \(B\) must provide genuine geometric cycle and cohomology data. The theorem does not conjure that geometric bridge from arithmetic alone.
+
+### 2. Elliptic fibers, walls, and K3 surfaces
+
+An elliptic fibration can be studied fiber by fiber using a Weierstrass equation
+
+$$
+E_s:\quad y^2=x^3+A(s)x+B(s).
+$$
+
+Its singular fibers occur where the cubic discriminant expression vanishes:
+
+$$
+4A(s)^3+27B(s)^2=0.
+$$
+
+For the wall family in `hodge273.lean`, an exact factorization is
+
+$$
+4A^3+27B^2
+=27(s-2)^6(s+2)^2(s^2-s-1)^4
+\bigl(T_5(s)+2+k^3\bigr)^2,
+\qquad T_5(s)=s^5-5s^3+5s.
+$$
+
+The square factor records a collision pattern algebraically. The file also proves explicit section and doubling identities; for a point \(P=(x,y)\) on \(y^2=x^3+Ax+B\), the tangent formulas are
+
+$$
+\lambda=\frac{3x^2+A}{2y},\qquad
+x(2P)=\lambda^2-2x,\qquad
+y(2P)=\lambda\bigl(x-x(2P)\bigr)-y.
+$$
+
+These are exact algebraic formulas. Interpreting their factors as named geometric fibers requires the corresponding geometric model and fiber hypotheses.
+
+### 3. Complex analysis and certified roots
+
+Several files study intersections of a polynomial with the logistic sigmoid
+
+$$
+S(z)=1+\frac{4}{1+e^{-z}},\qquad
+S'(z)=\frac{4e^{-z}}{(1+e^{-z})^2}.
+$$
+
+For example, `hodge43.lean` uses
+
+$$
+P(z)=\frac{105}{8}z^2(1-z)^2(15-50z+39z^2)
+$$
+
+and proves uniqueness of an intersection \(P(z)=S(z)\) inside the complex disk
+
+$$
+D=\{z\in\mathbb C:
+|z-(\frac{29}{128}+\frac{7}{64}i)|
+\leq\frac{1}{128}\}.
+$$
+
+The method is a computer-checkable analytic argument: establish derivative bounds on a closed disk, construct a contraction \(T\), and prove
+
+$$
+T(D)\subseteq D,\qquad
+|T(z)-T(w)|\leq\frac13|z-w|.
+$$
+
+Banach's fixed-point theorem gives exactly one fixed point in \(D\); the construction connects that fixed point to the desired root. Related real certificates use endpoint sign changes and strict monotonicity on rational intervals. A nonzero derivative gap at the root certifies transversality: the two curves cross with distinct tangent slopes rather than merely touching.
+
+### 4. Bounded geometry from an unbounded space
+
+The conformal-cap map formalized in `hodge253.lean` is
+
+$$
+C_c(p)=\frac{p}{\|p\|^2+c},\qquad p\in\mathbb R^3,\ c>0.
+$$
+
+It sends arbitrarily distant points toward the origin, and its image has the sharp radial bound
+
+$$
+\|C_c(p)\|=\frac{r}{r^2+c}\leq\frac{1}{2\sqrt c},
+\qquad r=\|p\|.
+$$
+
+The maximum occurs at \(r=\sqrt c\). This is a simple geometric model of compactifying an open end into a bounded region.
+
+### 5. Pictures
+
+**Geometry:** the Fermat panel is a low-dimensional slice schematic; the elliptic-fiber panel depicts the factor-collision idea; the radial panel shows how the conformal cap bounds an unbounded direction.
+
+![Schematic of Fermat geometry, elliptic-fiber wall collisions, and conformal capping](./docs/geometry-and-fibration.svg)
+
+**Complex analysis:** the highlighted disk is the certified region for the example above. Its apparent size and location are schematic; the stated center and radius are exact.
+
+![Complex root isolation disk and contraction estimate](./docs/complex-root-certificate.svg)
+
+**Certification method:** discovery, exact statement, formal proof, and geometric interpretation are separate stages. In particular, a certificate validates the Lean proposition it proves, not every informal claim attached to it.
+
+![Workflow from mathematical candidate to Lean-checked certificate](./docs/certificate-workflow.svg)
+
+### 6. Plot-style PNG atlases
+
+These are actual repository-generated raster visualizations, rather than hand-drawn mathematical cartoons. They show sampled phase portraits, parameter spaces, curves, surfaces, approximation errors, and certified regions. Treat colored landscapes and sampled trajectories as visual aids: the Lean theorem and the script's exact assumptions remain the evidence.
+
+**Complex sigmoid and contraction atlas** — phase portraits, a Taylor-graft loop, a sigmoid root neighborhood, and dense-versus-sparse jet comparison. Generated by [`tensor_graft_sigmoid_vortex_lab.py`](./tensor_graft_sigmoid_vortex_lab.py).
+
+![Four-panel complex sigmoid and contraction atlas](./tensor_graft_sigmoid_vortex_atlas.png)
+
+**Meromorphic amoeba and phase atlas** — sampled noncompact/compact phase shadows, a three-dimensional slice, and a polynomial certificate landscape. Generated by [`tensor_graft_vortex_engine.py`](./tensor_graft_vortex_engine.py).
+
+![Meromorphic sigmoid amoeba atlas](./meromorphic_sigmoid_amoeba_pg2_atlas.png)
+
+**Complex analysis and Rouché atlas** — Taylor convergence, excluded disks, root-count transfer margins, and sigmoid approximations. Generated by [`swiss_cheese_rouche_hunter.py`](./swiss_cheese_rouche_hunter.py).
+
+![Rouché and root-isolation atlas](./swiss_cheese_rouche_atlas.png)
+
+**Algebraic geometry atlas** — Poncelet tangencies, a real slice of a genus-2 surface family, a complex discriminant portrait, and a pinching path. Generated by [`poncelet_humbert_surface_visualizer.py`](./poncelet_humbert_surface_visualizer.py).
+
+![Poncelet-Humbert surface atlas](./poncelet_humbert_surface_atlas.png)
+
+### 7. From candidate to theorem: certificate layers
+
+A typical formal proof separates the work into layers:
+
+$$
+\boxed{\text{candidate / data}}
+\longrightarrow
+\boxed{\text{exact definitions and hypotheses}}
+\longrightarrow
+\boxed{\text{algebraic or analytic lemmas}}
+\longrightarrow
+\boxed{\text{Lean kernel checks the theorem}}
+\longrightarrow
+\boxed{\text{geometric bridge, if claimed}}.
+$$
+
+`ring` proves polynomial identities, `norm_num` and `omega` settle many concrete arithmetic goals, `decide` checks finite decidable propositions, and analysis lemmas establish limits, derivative bounds, or contraction hypotheses. `#print axioms` audits the theorem's dependencies. None of these steps removes the need to inspect the theorem type and verify that it matches the intended geometry.

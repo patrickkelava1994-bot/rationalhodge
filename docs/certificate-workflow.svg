@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Mathematical certificate workflow</title>
+  <desc id="desc">Five linked stages distinguish candidate discovery, exact hypotheses, formal lemmas, Lean kernel verification, and geometric interpretation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .box{stroke-width:2}
+      .heading{font:700 17px sans-serif;fill:#0f172a}
+      .body{font:14px sans-serif;fill:#334155}
+      .arrow{stroke:#475569;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="#f8fafc"/>
+  <g transform="translate(22 60)">
+    <rect class="box" width="195" height="150" rx="16" fill="#fff7ed" stroke="#f97316"/>
+    <text x="18" y="36" class="heading">1. Candidate</text>
+    <text x="18" y="70" class="body">experiment, data,</text>
+    <text x="18" y="93" class="body">or geometric idea</text>
+    <text x="18" y="128" class="body">discovery ≠ proof</text>
+  </g>
+  <line class="arrow" x1="222" y1="135" x2="251" y2="135"/>
+  <g transform="translate(262 60)">
+    <rect class="box" width="195" height="150" rx="16" fill="#eff6ff" stroke="#3b82f6"/>
+    <text x="18" y="36" class="heading">2. Exact statement</text>
+    <text x="18" y="70" class="body">definitions, domains,</text>
+    <text x="18" y="93" class="body">assumptions, bounds</text>
+    <text x="18" y="128" class="body">state the real claim</text>
+  </g>
+  <line class="arrow" x1="462" y1="135" x2="491" y2="135"/>
+  <g transform="translate(502 60)">
+    <rect class="box" width="195" height="150" rx="16" fill="#f0fdf4" stroke="#22c55e"/>
+    <text x="18" y="36" class="heading">3. Proof layers</text>
+    <text x="18" y="70" class="body">algebra / analysis /</text>
+    <text x="18" y="93" class="body">finite certificate</text>
+    <text x="18" y="128" class="body">bridge lemmas explicit</text>
+  </g>
+  <line class="arrow" x1="702" y1="135" x2="731" y2="135"/>
+  <g transform="translate(742 60)">
+    <rect class="box" width="195" height="150" rx="16" fill="#f5f3ff" stroke="#8b5cf6"/>
+    <text x="18" y="36" class="heading">4. Lean checks</text>
+    <text x="18" y="70" class="body">kernel verifies proof</text>
+    <text x="18" y="93" class="body">term : theorem type</text>
+    <text x="18" y="128" class="body">audit with #print axioms</text>
+  </g>
+  <line class="arrow" x1="942" y1="135" x2="971" y2="135"/>
+  <g transform="translate(982 60)">
+    <rect class="box" width="195" height="150" rx="16" fill="#fdf2f8" stroke="#ec4899"/>
+    <text x="18" y="36" class="heading">5. Interpretation</text>
+    <text x="18" y="70" class="body">connect to variety,</text>
+    <text x="18" y="93" class="body">cycle, map, or root</text>
+    <text x="18" y="128" class="body">only what is proved</text>
+  </g>
+  <text x="28" y="255" class="body">A checked polynomial identity is exact; a claim about a geometric object additionally needs the object and the theorem linking it to that identity.</text>
+</svg>

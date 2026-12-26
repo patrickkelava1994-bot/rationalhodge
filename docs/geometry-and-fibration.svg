@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title desc">
+  <title id="title">Geometry and fibration schematics</title>
+  <desc id="desc">Three panels show a schematic Fermat hypersurface, singular elliptic fibers colliding along a parameter wall, and a radial conformal cap map.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#83c5be" stop-opacity=".82"/>
+      <stop offset="1" stop-color="#4361ee" stop-opacity=".56"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      .panel{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}
+      .title{font:700 20px sans-serif;fill:#0f172a}
+      .text{font:15px sans-serif;fill:#334155}
+      .small{font:13px sans-serif;fill:#475569}
+      .axis{stroke:#64748b;stroke-width:2}
+      .accent{stroke:#e11d48;fill:#e11d48}
+    </style>
+  </defs>
+  <rect width="1200" height="470" fill="#fff"/>
+  <g transform="translate(20 20)">
+    <rect class="panel" width="365" height="425" rx="18"/>
+    <text class="title" x="20" y="36">1. Fermat hypersurface</text>
+    <text class="small" x="20" y="60">A 2D slice of a high-dimensional zero-locus</text>
+    <path d="M76 286 C92 179 195 121 291 158 C341 178 329 236 284 267 C221 310 130 323 76 286Z" fill="url(#surface)" stroke="#2563eb" stroke-width="2"/>
+    <path d="M76 286 C137 260 235 247 329 226 M96 228 C161 238 245 273 298 292 M132 171 C173 221 197 274 203 309 M250 145 C231 202 225 259 235 296" fill="none" stroke="#ffffff" stroke-opacity=".78" stroke-width="1.5"/>
+    <circle cx="219" cy="225" r="6" fill="#f97316"/>
+    <line class="axis" x1="52" y1="344" x2="318" y2="344" marker-end="url(#arrow)"/>
+    <line class="axis" x1="58" y1="350" x2="58" y2="104" marker-end="url(#arrow)"/>
+    <text class="small" x="322" y="349">slice</text>
+    <text class="small" x="42" y="100">ambient</text>
+    <text class="text" x="28" y="384">Σ xⱼᵐ = 0 in ℙⁿ⁺¹(ℂ)</text>
+    <text class="small" x="28" y="407">The drawing is a real 2D projection, not Xₘⁿ.</text>
+  </g>
+  <g transform="translate(417 20)">
+    <rect class="panel" width="365" height="425" rx="18"/>
+    <text class="title" x="20" y="36">2. Elliptic-fiber wall</text>
+    <text class="small" x="20" y="60">Discriminant factors reveal collision loci</text>
+    <text class="text" x="30" y="107">generic parameter</text>
+    <line x1="42" y1="155" x2="323" y2="155" stroke="#94a3b8" stroke-width="3"/>
+    <g fill="#ef4444">
+      <circle cx="55" cy="155" r="5"/><circle cx="81" cy="155" r="5"/><circle cx="107" cy="155" r="5"/>
+      <circle cx="133" cy="155" r="5"/><circle cx="159" cy="155" r="5"/><circle cx="185" cy="155" r="5"/>
+      <circle cx="211" cy="155" r="5"/><circle cx="237" cy="155" r="5"/><circle cx="263" cy="155" r="5"/><circle cx="289" cy="155" r="5"/>
+    </g>
+    <text class="small" x="35" y="181">10 simple marked roots (schematic)</text>
+    <path d="M181 199 L181 237" stroke="#334155" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <text class="text" x="30" y="269">on the wall</text>
+    <line x1="42" y1="313" x2="323" y2="313" stroke="#94a3b8" stroke-width="3"/>
+    <g fill="#7c3aed">
+      <circle cx="75" cy="313" r="10"/><circle cx="126" cy="313" r="10"/><circle cx="177" cy="313" r="10"/>
+      <circle cx="228" cy="313" r="10"/><circle cx="279" cy="313" r="10"/>
+    </g>
+    <text class="small" x="35" y="345">5 double roots / collision pairs</text>
+    <text class="small" x="26" y="382">Exact factorization: (T₅(s)+2+k³)² × other factors</text>
+    <text class="small" x="26" y="405">Fiber types need geometric hypotheses beyond the factor.</text>
+  </g>
+  <g transform="translate(814 20)">
+    <rect class="panel" width="365" height="425" rx="18"/>
+    <text class="title" x="20" y="36">3. Conformal infinity cap</text>
+    <text class="small" x="20" y="60">An unbounded radial line maps into a bounded ball</text>
+    <line x1="44" y1="332" x2="319" y2="332" class="axis" marker-end="url(#arrow)"/>
+    <text class="small" x="296" y="355">r</text>
+    <path d="M55 320 C96 223 144 150 191 136 C236 123 275 205 315 320" fill="none" stroke="#2563eb" stroke-width="4"/>
+    <circle cx="185" cy="136" r="6" fill="#e11d48"/>
+    <line x1="185" y1="145" x2="185" y2="332" stroke="#cbd5e1" stroke-dasharray="5 5"/>
+    <text class="small" x="144" y="120">max at r=√c</text>
+    <text class="text" x="28" y="386">ρ = r/(r²+c) ≤ 1/(2√c)</text>
+    <text class="small" x="28" y="409">For C꜀(p)=p/(‖p‖²+c), c&gt;0.</text>
+  </g>
+</svg>
