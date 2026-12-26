@@ -62,8 +62,8 @@ theorem smooth_nonkummer_4param_witness_four_rational_curves
       (x0 ^ 2 + 6 * x1 ^ 2 + 2 * x2 ^ 2 + 3 * x3 ^ 2) -
       (7 * (x0 * x1) + 17 * (x2 * x3)) * (x0 * x1 - x2 * x3) := by ring
   rw [hfac]
-  rcases hQ with hq | hq <;> rcases hL with hl | hl <;>
-    simp [hq, hl]
+  rcases hQ with hq1 | hq2 <;> rcases hL with hl1 | hl2 <;>
+    simp [hq1, hq2, hl1, hl2]
 
 /-- **Theorem 3 (Exact Wall-2 `10 I₁ → 5 I₂` Collision on the Non-Split `p_g = 2` `O(3)` Surface `S(3, 1, 1)`):**
     Along the codimension-1 wall `c³ + 27 d₀ d₁ - 54 d₁² = 0` at `(c, d₁, d₀) = (3, 1, 1)`,
@@ -125,11 +125,7 @@ theorem index2_character_weil_atom_universal
             · exact absurd h2 (Finset.mem_filter.mp hx).2
         _ = ((Φ.filter (fun x => ¬χ (g + x) = -1)).card : ℤ) := by simp
     rw [hneg, hpos] at hsplit
-    have hcard : ((Φ.filter (fun x => χ (g + x) = -1)).card : ℤ) +
-        ((Φ.filter (fun x => ¬χ (g + x) = -1)).card : ℤ) = (Φ.card : ℤ) := by
-      have h1 := Finset.sum_filter_add_sum_filter_not Φ (fun x => χ (g + x) = -1) (fun _ => (1 : ℤ))
-      simp only [Finset.sum_const, nsmul_eq_mul, mul_one] at h1
-      exact h1
+    have hcard := Finset.filter_card_add_filter_neg_card_eq_card (s := Φ) (p := fun x => χ (g + x) = -1)
     omega
 
 end Full4ParamNonKummerK3AndIndex2CMWeilBridge

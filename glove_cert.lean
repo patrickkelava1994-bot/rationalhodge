@@ -1,5 +1,5 @@
 /-
-  GLoVE v2.0 - Lean-4-Zertifikatsvorlage          (generiert 2026-12-26 15:27:55)
+  GLoVE v2.0 - Lean-4-Zertifikatsvorlage          (generiert 2026-12-26 13:23:28)
   ---------------------------------------------------------------------
   Kandidat:      P(X) = (1/2) + (3/7)*X + (-5/11)*X^2 + (13/17)*X^3
 

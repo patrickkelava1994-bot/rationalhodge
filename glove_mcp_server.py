@@ -213,6 +213,28 @@ TOOLS_MANIFEST = [
         },
     },
     {
+        "name": "glove_taylor_transcendence_graft_reconstruct",
+        "description": (
+            "GLOVE v1.4 Taylor + Transcendence-Graft Reconstructor. "
+            "In mode='graft_strip', reconstructs P(x, y_obs, g_trans) = 0 from local Taylor series "
+            "and strips the transcendence graft. In mode='picard_fuchs_dfinite', recovers exact "
+            "global Picard-Fuchs ODEs L(u, theta) = 0 and exact singular discriminants Delta(u) "
+            "from pure Taylor coefficients of transcendental Non-Kummer K3 periods."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {"type": "string", "enum": ["picard_fuchs_dfinite", "graft_strip"], "default": "picard_fuchs_dfinite"},
+                "taylor_coeffs": {"type": "array", "items": {"type": "string"}},
+                "graft_coeffs": {"type": "array", "items": {"type": "string"}},
+                "max_order": {"type": "integer", "default": 4},
+                "max_deg_u": {"type": "integer", "default": 4},
+                "deg_x": {"type": "integer", "default": 1},
+                "deg_yg": {"type": "integer", "default": 2},
+            },
+        },
+    },
+    {
         "name": "glove_verify_lean4_theorem",
         "description": (
             "Compile a self-contained Lean 4 + Mathlib4 snippet against /home/pat/workspace/math "
@@ -319,6 +341,16 @@ def dispatch_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             auto_escalate_vortex=bool(args.get("auto_escalate_vortex", True)),
             register_in_registry=bool(args.get("register_in_registry", True)),
         )
+    if name == "glove_taylor_transcendence_graft_reconstruct":
+        return ge.taylor_transcendence_graft_reconstruct(
+            mode=str(args.get("mode", "picard_fuchs_dfinite")),
+            taylor_coeffs=args.get("taylor_coeffs"),
+            graft_coeffs=args.get("graft_coeffs"),
+            max_order=int(args.get("max_order", 4)),
+            max_deg_u=int(args.get("max_deg_u", 4)),
+            deg_x=int(args.get("deg_x", 1)),
+            deg_yg=int(args.get("deg_yg", 2)),
+        )
     if name == "glove_verify_lean4_theorem":
         return ge.verify_lean4_snippet(lean_code=args["lean_code"])
     if name == "glove_taylor_to_algebraic_poly":
@@ -354,7 +386,7 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 },
                 "serverInfo": {
                     "name": "glove",
-                    "version": "1.3.0",
+                    "version": "1.4.0",
                 },
             }
         elif method == "ping":
