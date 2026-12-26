@@ -1,0 +1,21 @@
+{
+  "heisenberg_pf": {
+    "mode": "picard_fuchs_dfinite",
+    "reconstructed": true,
+    "order": 4,
+    "deg_u": 4,
+    "n_fit_terms": 34,
+    "n_tail_verified": 14,
+    "exact_integer_tail_zero": true,
+    "picard_fuchs_operator": "1*u^0*theta^3 -1*u^0*theta^4 +2*u^1*theta^1 +12*u^1*theta^2 +90*u^1*theta^3 +4*u^1*theta^4 +216*u^2*theta^0 +1032*u^2*theta^1 +1788*u^2*theta^2 +1680*u^2*theta^3 +1008*u^2*theta^4 -3672*u^3*theta^0 -9576*u^3*theta^1 +432*u^3*theta^2 +12960*u^3*theta^3 +6336*u^3*theta^4 -77760*u^4*theta^0 -316224*u^4*theta^1 -425088*u^4*theta^2 -228096*u^4*theta^3 -41472*u^4*theta^4 = 0",
+    "discriminant_Delta_u": "-1*u^0 +4*u^1 +1008*u^2 +6336*u^3 -41472*u^4"
+  },
+  "graft_strip": {
+    "mode": "graft_strip",
+    "reconstructed": true,
+    "graft_polynomial": "8*x^0*y^0*g^0 +4*x^1*y^0*g^0 +10*x^0*y^0*g^1 +6*x^1*y^0*g^1 +2*x^0*y^0*g^2 +1*x^1*y^0*g^2 -20*x^0*y^1*g^0 -12*x^1*y^1*g^0 -8*x^0*y^1*g^1 -4*x^1*y^1*g^1 +8*x^0*y^2*g^0 +4*x^1*y^2*g^0 = 0",
+    "fit_residual": 6.223015277861142e-61,
+    "out_of_order_tail_residual": 3.874191640269998e-63,
+    "algebraic_through_graft_verified": true
+  }
+}

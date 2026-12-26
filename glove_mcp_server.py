@@ -159,6 +159,60 @@ TOOLS_MANIFEST = [
         },
     },
     {
+        "name": "glove_dual_k3_indep_backprop",
+        "description": (
+            "Run RTX 5070 CUDA Dual-Surface Algebraically Independent Backpropagation on S1 x S2 "
+            "using the existing argon10 SpikingCascadeInterruptionAndDeltaCodebook + argon_neural_checkpoint.pt, "
+            "with sharp 8/8 pole pruning, set-theoretic atlas ops, and 50-digit SVD gap."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "p1_int": {"type": "array", "items": {"type": "integer"}, "default": [19, -27, 11, -5]},
+                "p2_int": {"type": "array", "items": {"type": "integer"}, "default": [19, -27, 11, 9]},
+                "denom_D": {"type": "integer", "default": 16},
+                "n_experts": {"type": "integer", "default": 16},
+                "mode": {"type": "string", "enum": ["independent", "intersection"], "default": "independent"},
+                "steps": {"type": "integer", "default": 320},
+            },
+        },
+    },
+    {
+        "name": "glove_lean_cert_feedback_loop",
+        "description": (
+            "Closed-loop Lean 4 cert-generation & feedback compiler (GLOVE v1.2). "
+            "Drains uncertified sporadic Fermat orbits and vortical polynomials from "
+            "glove_infinite_stream.jsonl (mode='drain_stream'), certifies custom targets "
+            "(mode='certify_custom'), or reports registry totals (mode='status'), compiling "
+            "zero-sorry / zero-native_decide Lean 4 batches into auto_certs/ and updating "
+            "glove_certified_registry.json for live daemon hot-reload."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "mode": {
+                    "type": "string",
+                    "enum": ["auto_frontier", "drain_stream", "certify_custom", "status"],
+                    "default": "auto_frontier",
+                },
+                "max_orbits": {"type": "integer", "default": 12},
+                "max_vortices": {"type": "integer", "default": 4},
+                "orbits": {
+                    "type": "array",
+                    "items": {"type": "array", "items": {"type": "integer"}},
+                    "description": "Custom [m, a, b, c, d] sporadic Hodge quads (mode='certify_custom').",
+                },
+                "vortex_polys": {
+                    "type": "array",
+                    "items": {"type": "array", "items": {"type": "string"}},
+                    "description": "Custom rational coefficient lists ['c0','c1',...] (mode='certify_custom').",
+                },
+                "auto_escalate_vortex": {"type": "boolean", "default": True},
+                "register_in_registry": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
         "name": "glove_verify_lean4_theorem",
         "description": (
             "Compile a self-contained Lean 4 + Mathlib4 snippet against /home/pat/workspace/math "
@@ -173,6 +227,41 @@ TOOLS_MANIFEST = [
                 }
             },
             "required": ["lean_code"],
+        },
+    },
+    {
+        "name": "glove_taylor_to_algebraic_poly",
+        "description": (
+            "Reconstruct an exact global integer algebraic polynomial P(x, y) = 0 purely from local "
+            "truncated high-precision Taylor polynomial coefficients T_N(x) via 65-digit Hermite-Pade "
+            "SVD + PSLQ + out-of-order tail verification (separating < 10^-40 algebraic curves/cycles "
+            "from transcendental series), OR recover P'(x) from exp(P(x)), tanh(P(x)), sin(P(x)) via "
+            "differential-algebraic Riccati / log-derivative Taylor collapse."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "y_taylor_str": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "High-precision decimal Taylor coefficients [c_0, c_1, ..., c_N] of y(x).",
+                },
+                "x_taylor_str": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                    "description": "Optional Taylor coefficients of x(s) for parametric branches (x(s), y(s)).",
+                },
+                "deg_x": {"type": "integer", "default": 2},
+                "deg_y": {"type": "integer", "default": 2},
+                "n_fit": {"type": "integer"},
+                "mode": {
+                    "type": "string",
+                    "enum": ["algebraic_hermite_pade", "diff_exp", "diff_tanh", "diff_sin"],
+                    "default": "algebraic_hermite_pade",
+                },
+                "verify_in_lean": {"type": "boolean", "default": False},
+            },
+            "required": ["y_taylor_str"],
         },
     },
 ]
@@ -211,8 +300,37 @@ def dispatch_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             degrees=args.get("degrees", [3, 4, 5, 6, 8, 9, 10]),
             max_dim_n=int(args.get("max_dim_n", 4)),
         )
+    if name == "glove_dual_k3_indep_backprop":
+        return ge.dual_k3_indep_backprop(
+            p1_int=args.get("p1_int", [19, -27, 11, -5]),
+            p2_int=args.get("p2_int", [19, -27, 11, 9]),
+            denom_D=int(args.get("denom_D", 16)),
+            n_experts=int(args.get("n_experts", 16)),
+            mode=str(args.get("mode", "independent")),
+            steps=int(args.get("steps", 320)),
+        )
+    if name == "glove_lean_cert_feedback_loop":
+        return ge.lean_cert_feedback_loop(
+            mode=str(args.get("mode", "drain_stream")),
+            max_orbits=int(args.get("max_orbits", 12)),
+            max_vortices=int(args.get("max_vortices", 4)),
+            orbits=args.get("orbits"),
+            vortex_polys=args.get("vortex_polys"),
+            auto_escalate_vortex=bool(args.get("auto_escalate_vortex", True)),
+            register_in_registry=bool(args.get("register_in_registry", True)),
+        )
     if name == "glove_verify_lean4_theorem":
         return ge.verify_lean4_snippet(lean_code=args["lean_code"])
+    if name == "glove_taylor_to_algebraic_poly":
+        return ge.taylor_to_algebraic_poly(
+            y_taylor_str=args["y_taylor_str"],
+            x_taylor_str=args.get("x_taylor_str"),
+            deg_x=int(args.get("deg_x", 2)),
+            deg_y=int(args.get("deg_y", 2)),
+            n_fit=args.get("n_fit"),
+            mode=str(args.get("mode", "algebraic_hermite_pade")),
+            verify_in_lean=bool(args.get("verify_in_lean", False)),
+        )
     raise ValueError(f"Unknown GLOVE MCP tool: {name}")
 
 
@@ -236,7 +354,7 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
                 },
                 "serverInfo": {
                     "name": "glove",
-                    "version": "1.0.0",
+                    "version": "1.3.0",
                 },
             }
         elif method == "ping":
@@ -276,7 +394,7 @@ def handle_jsonrpc_message(msg: Dict[str, Any]) -> Optional[Dict[str, Any]]:
             uri = params.get("uri", "")
             payload = {
                 "uri": uri,
-                "engine": "GLOVE v1.0.0",
+                "engine": "GLOVE v1.2.0",
                 "math_workspace": str(ge.MATH_WS),
                 "neural_workspace": str(ge.NEURAL_WS),
                 "argon_checkpoint_present": ge.ARGON_CKPT.exists(),

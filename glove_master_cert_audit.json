@@ -1,0 +1,2727 @@
+{
+  "generated_at": "2026-12-26 12:15:18",
+  "toolchain": "leanprover/lean4:v4.34.0-rc2",
+  "all_gates_passed": true,
+  "total_files_audited": 160,
+  "total_files_passed": 160,
+  "total_files_failed": 0,
+  "pass_rate_pct": 100.0,
+  "total_theorems_verified": 594,
+  "all_zero_sorry": true,
+  "all_zero_native_decide": true,
+  "axiom_discipline": "[propext, Classical.choice, Quot.sound] ONLY",
+  "category_breakdown": {
+    "core_hodge": {
+      "files": 9,
+      "passed": 9,
+      "theorems": 62
+    },
+    "auto_certs": {
+      "files": 53,
+      "passed": 53,
+      "theorems": 401
+    },
+    "auto_certs_2time": {
+      "files": 29,
+      "passed": 29,
+      "theorems": 58
+    },
+    "auto_certs_spiral": {
+      "files": 43,
+      "passed": 43,
+      "theorems": 43
+    },
+    "auto_certs_all_angles": {
+      "files": 25,
+      "passed": 25,
+      "theorems": 25
+    },
+    "auto_certs_taylor": {
+      "files": 1,
+      "passed": 1,
+      "theorems": 5
+    }
+  },
+  "registry_cross_references": {
+    "glove_certified_registry.json": {
+      "certified_orbits": 72,
+      "certified_fourfolds": 144,
+      "certified_vortices": 133,
+      "batch_files": 53
+    },
+    "glove_2time_certified_registry.json": {
+      "total_verified": 28
+    },
+    "glove_spiral_loop_registry.json": {
+      "total_verified": 43
+    },
+    "glove_all_angle_certified_registry.json": {
+      "total_verified": 25,
+      "per_shape_counts": {
+        "1_NonKummer_K3": 5,
+        "4_SweepingDiv_F10": 5,
+        "5_Riemann_Branch": 5,
+        "2_KugaSatake_F17": 5,
+        "3_Griffiths_pg2": 5
+      }
+    }
+  },
+  "Code_Generated_Image7_provenance": {
+    "image_path": "/home/pat/workspace/math/Code_Generated_Image7.png",
+    "exact_generator_script": "/home/pat/Downloads/gemini-code-1798252561786.py",
+    "earlier_draft_script": "/home/pat/Downloads/gemini-code-1798252557798.py",
+    "subject": "X_27^3 Wall #3 Elliptic Surface E_z (IV + I_1 + I_1*, MW Rank 1) \u2014 Belyi j(w) = 16(w+27)^2/w, Lattes L_z(X), and Sigmoid-Bridged Mirror Map u_mir(q) = q + 120q^2 + 4140q^3 + 166720q^4 - 6012210q^5"
+  },
+  "failed_files": [],
+  "files": [
+    {
+      "category": "core_hodge",
+      "file": "hodge246.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 4,
+      "theorems": [
+        "kalmar_totient_global_unity_identity",
+        "kalmar_prime_power_law",
+        "kalmar_euler_basel_apery_unity",
+        "fricke_through_infinity_and_cm_j8000"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 7.111,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge247.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 3,
+      "theorems": [
+        "humbert_H8_qsqrt2_endomorphism_and_rosati_symmetry",
+        "siegel_through_infinity_involution_H8_to_dual",
+        "humbert_H8_and_dual_intersection_factorization"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 7.17,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge248.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 3,
+      "theorems": [
+        "richelot_bost_mestre_correspondence_polynomial_bridge",
+        "humbert_H8_richelot_self_isogeny_period_matrix",
+        "humbert_H5_golden_ratio_rm_and_siegel_dual"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 11.164,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge249.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 3,
+      "theorems": [
+        "odd_mul_half_mod",
+        "universal_all_dim_half_drop_double_functor",
+        "universal_all_2k_fourfold_hex_family"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 7.793,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72240_ce432f56.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 17,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_sporadic_m10_1_3_8_8",
+        "cert_sporadic_m12_1_4_9_10",
+        "cert_sporadic_m12_1_6_8_9",
+        "cert_sporadic_m12_1_7_8_8",
+        "cert_sporadic_m14_1_4_11_12",
+        "cert_sporadic_m14_1_7_9_11",
+        "cert_sporadic_m15_1_6_10_13",
+        "cert_sporadic_m16_1_9_10_12",
+        "cert_sporadic_m18_1_5_14_16",
+        "cert_sporadic_m18_1_6_14_15",
+        "cert_sporadic_m18_1_7_12_16",
+        "cert_sporadic_m18_1_9_12_14",
+        "cert_vortex_poly_0_c49391",
+        "cert_vortex_poly_1_093a61",
+        "cert_vortex_poly_2_5a6111",
+        "cert_vortex_poly_3_698cb9"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 6.67,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72300_cac60fda.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 17,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_sporadic_m20_1_4_17_18",
+        "cert_sporadic_m20_1_6_16_17",
+        "cert_sporadic_m20_1_9_13_17",
+        "cert_sporadic_m20_1_10_12_17",
+        "cert_sporadic_m20_1_11_12_16",
+        "cert_sporadic_m20_2_6_16_16",
+        "cert_sporadic_m21_1_4_18_19",
+        "cert_sporadic_m22_1_6_17_20",
+        "cert_sporadic_m24_1_6_19_22",
+        "cert_sporadic_m24_1_8_17_22",
+        "cert_sporadic_m24_1_8_19_20",
+        "cert_sporadic_m24_1_11_17_19",
+        "cert_vortex_poly_0_646d3a",
+        "cert_vortex_poly_1_1850dd",
+        "cert_vortex_poly_2_e9ea39",
+        "cert_vortex_poly_3_dafbe5"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.422,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72306_c766d4e7.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 17,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_sporadic_m24_1_12_16_19",
+        "cert_sporadic_m24_1_12_17_18",
+        "cert_sporadic_m24_1_13_14_20",
+        "cert_sporadic_m24_1_13_16_18",
+        "cert_sporadic_m26_1_7_20_24",
+        "cert_sporadic_m28_1_9_21_25",
+        "cert_sporadic_m28_1_15_16_24",
+        "cert_sporadic_m28_1_15_18_22",
+        "cert_sporadic_m28_2_8_22_24",
+        "cert_sporadic_m28_2_14_18_22",
+        "cert_sporadic_m30_1_4_27_28",
+        "cert_sporadic_m30_1_7_25_27",
+        "cert_vortex_poly_0_5753ca",
+        "cert_vortex_poly_1_37be2a",
+        "cert_vortex_poly_2_de0f41",
+        "cert_vortex_poly_3_d6740b"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.676,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72312_30b7d727.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 17,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_sporadic_m30_1_8_23_28",
+        "cert_sporadic_m30_1_8_25_26",
+        "cert_sporadic_m30_1_10_24_25",
+        "cert_sporadic_m30_1_11_24_24",
+        "cert_sporadic_m30_1_12_20_27",
+        "cert_sporadic_m30_1_12_23_24",
+        "cert_sporadic_m32_1_17_18_28",
+        "cert_sporadic_m32_2_18_20_24",
+        "cert_sporadic_m34_1_9_26_32",
+        "cert_sporadic_m36_1_19_20_32",
+        "cert_sporadic_m36_1_19_24_28",
+        "cert_sporadic_m36_2_9_28_33",
+        "cert_vortex_poly_0_a04957",
+        "cert_vortex_poly_1_797775",
+        "cert_vortex_poly_2_390349",
+        "cert_vortex_poly_3_2aff24"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.764,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72317_d8888e34.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 17,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_sporadic_m36_2_10_28_32",
+        "cert_sporadic_m36_2_12_28_30",
+        "cert_sporadic_m36_2_14_24_32",
+        "cert_sporadic_m36_2_18_24_28",
+        "cert_sporadic_m36_3_12_27_30",
+        "cert_sporadic_m24_2_8_18_20",
+        "cert_sporadic_m30_1_15_17_27",
+        "cert_sporadic_m36_3_18_24_27",
+        "cert_sporadic_m42_1_6_37_40",
+        "cert_sporadic_m42_1_6_38_39",
+        "cert_sporadic_m42_1_8_37_38",
+        "cert_sporadic_m42_1_12_33_38",
+        "cert_vortex_poly_0_eefee0",
+        "cert_vortex_poly_1_ad16fb",
+        "cert_vortex_poly_2_3ec545",
+        "cert_vortex_poly_3_dbabf8"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.627,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72322_49427cdb.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 17,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_sporadic_m42_1_13_32_38",
+        "cert_sporadic_m42_1_15_31_37",
+        "cert_sporadic_m42_1_15_32_36",
+        "cert_sporadic_m42_1_16_30_37",
+        "cert_sporadic_m60_1_12_49_58",
+        "cert_sporadic_m60_1_15_49_55",
+        "cert_sporadic_m60_1_17_49_53",
+        "cert_sporadic_m60_1_20_41_58",
+        "cert_sporadic_m60_1_20_49_50",
+        "cert_sporadic_m60_1_23_47_49",
+        "cert_sporadic_m60_1_24_41_54",
+        "cert_sporadic_m60_1_24_46_49",
+        "cert_vortex_poly_0_bf2e4e",
+        "cert_vortex_poly_1_6c13b7",
+        "cert_vortex_poly_2_db761a",
+        "cert_vortex_poly_3_a2bd60"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.512,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72327_fe0e76f6.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_29eed6",
+        "cert_vortex_poly_1_380163",
+        "cert_vortex_poly_2_0aecd2",
+        "cert_vortex_poly_3_fbbe6d"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.547,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72332_b29b0b69.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_47a8ef",
+        "cert_vortex_poly_1_792eed",
+        "cert_vortex_poly_2_adab93",
+        "cert_vortex_poly_3_d9e5fe"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.79,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72337_d3e0467e.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_892874",
+        "cert_vortex_poly_1_e3a991",
+        "cert_vortex_poly_2_59e3f7",
+        "cert_vortex_poly_3_d153e0"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.53,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72342_afcc8e2d.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_6b4200",
+        "cert_vortex_poly_1_106852",
+        "cert_vortex_poly_2_7101dd",
+        "cert_vortex_poly_3_f70b61"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.935,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72347_8dce7358.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_8d90fc",
+        "cert_vortex_poly_1_45da41",
+        "cert_vortex_poly_2_8689b4",
+        "cert_vortex_poly_3_6d3d28"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.499,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72352_1f33d08d.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_7d304b",
+        "cert_vortex_poly_1_4ab063",
+        "cert_vortex_poly_2_dbedf8",
+        "cert_vortex_poly_3_a894a0"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.318,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72357_c681b66e.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_e6a29b",
+        "cert_vortex_poly_1_15e91a",
+        "cert_vortex_poly_2_2b293b",
+        "cert_vortex_poly_3_a2ff59"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.507,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72362_a54b2707.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_89a832",
+        "cert_vortex_poly_1_fb16e2",
+        "cert_vortex_poly_2_a87fe9",
+        "cert_vortex_poly_3_d054c4"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.255,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_72367_2eb7998e.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 4,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_c6c71e",
+        "cert_vortex_poly_1_cff242",
+        "cert_vortex_poly_2_ea2f33"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.12,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76365_c107140b.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "checkHodgeQuad_sound",
+        "cert_vortex_poly_0_e5cda1"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.153,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76926_10f9b404.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m8_1_1_5_5_6_6",
+        "cert_fourfold_B4_m10_1_1_6_6_8_8",
+        "cert_fourfold_B4_m12_1_1_7_7_10_10",
+        "cert_fourfold_B4_m12_1_1_8_8_9_9",
+        "cert_vortex_poly_0_ef73b6",
+        "cert_vortex_poly_1_7ad7fc"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.11,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76933_9ea93418.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m14_1_1_8_8_12_12",
+        "cert_fourfold_B4_m14_1_1_9_9_11_11",
+        "cert_fourfold_B4_m16_1_1_9_9_14_14",
+        "cert_fourfold_B4_m16_2_2_10_10_12_12",
+        "cert_vortex_poly_0_ff353b",
+        "cert_vortex_poly_1_377e3d"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.092,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76938_41faf09f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m18_1_1_10_10_16_16",
+        "cert_fourfold_B4_m18_1_1_12_12_14_14",
+        "cert_fourfold_B4_m20_1_1_11_11_18_18",
+        "cert_fourfold_B4_m20_1_1_12_12_17_17",
+        "cert_vortex_poly_0_25001c",
+        "cert_vortex_poly_1_14998f"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.204,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76945_6de04755.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m20_2_2_12_12_16_16",
+        "cert_fourfold_B4_m22_1_1_12_12_20_20",
+        "cert_fourfold_B4_m24_1_1_13_13_22_22",
+        "cert_fourfold_B4_m24_1_1_16_16_19_19",
+        "cert_vortex_poly_0_d17da5",
+        "cert_vortex_poly_1_73f21e"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.894,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76952_ac08a9d7.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m24_1_1_17_17_18_18",
+        "cert_fourfold_B4_m24_2_2_14_14_20_20",
+        "cert_fourfold_B4_m24_2_2_16_16_18_18",
+        "cert_fourfold_B4_m24_3_3_15_15_18_18",
+        "cert_vortex_poly_0_97486b",
+        "cert_vortex_poly_1_da7d7a"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.096,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76958_c6e21ae1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m26_1_1_14_14_24_24",
+        "cert_fourfold_B4_m28_1_1_15_15_26_26",
+        "cert_fourfold_B4_m28_2_2_16_16_24_24",
+        "cert_fourfold_B4_m28_2_2_18_18_22_22",
+        "cert_vortex_poly_0_de2cda",
+        "cert_vortex_poly_1_aa3a5e"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.251,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76965_51ddf218.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m30_1_1_16_16_28_28",
+        "cert_fourfold_B4_m30_1_1_17_17_27_27",
+        "cert_fourfold_B4_m30_1_1_19_19_25_25",
+        "cert_fourfold_B4_m30_1_1_20_20_24_24",
+        "cert_vortex_poly_0_87e884",
+        "cert_vortex_poly_1_dc0fdc"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.266,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76972_ccba5234.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m30_2_2_21_21_22_22",
+        "cert_fourfold_B4_m30_3_3_18_18_24_24",
+        "cert_fourfold_B4_m32_1_1_17_17_30_30",
+        "cert_fourfold_B4_m32_2_2_18_18_28_28",
+        "cert_vortex_poly_0_e20961",
+        "cert_vortex_poly_1_fedbc7"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.324,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76978_4e2608e1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m32_4_4_20_20_24_24",
+        "cert_fourfold_B4_m34_1_1_18_18_32_32",
+        "cert_fourfold_B4_m36_1_1_19_19_34_34",
+        "cert_fourfold_B4_m36_2_2_20_20_32_32",
+        "cert_vortex_poly_0_d9b6c9",
+        "cert_vortex_poly_1_737da7"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.257,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76985_901998b1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m36_2_2_24_24_28_28",
+        "cert_fourfold_B4_m36_3_3_21_21_30_30",
+        "cert_fourfold_B4_m36_3_3_24_24_27_27",
+        "cert_fourfold_B4_m38_1_1_20_20_36_36",
+        "cert_vortex_poly_0_94c67a",
+        "cert_vortex_poly_1_3c4b26"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.197,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76991_d9bcbb0f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m40_1_1_21_21_38_38",
+        "cert_fourfold_B4_m40_2_2_22_22_36_36",
+        "cert_fourfold_B4_m40_2_2_24_24_34_34",
+        "cert_fourfold_B4_m40_4_4_24_24_32_32",
+        "cert_vortex_poly_0_213f39",
+        "cert_vortex_poly_1_c18a50"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.188,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_76998_268fa188.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m40_5_5_25_25_30_30",
+        "cert_fourfold_B4_m42_1_1_22_22_40_40",
+        "cert_fourfold_B4_m42_1_1_24_24_38_38",
+        "cert_fourfold_B4_m42_1_1_25_25_37_37",
+        "cert_vortex_poly_0_388a9d",
+        "cert_vortex_poly_1_ad463d"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.161,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77004_711575b4.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m42_1_1_29_29_33_33",
+        "cert_fourfold_B4_m42_1_1_30_30_32_32",
+        "cert_fourfold_B4_m42_3_3_24_24_36_36",
+        "cert_fourfold_B4_m42_3_3_27_27_33_33",
+        "cert_vortex_poly_0_1d0ef8",
+        "cert_vortex_poly_1_35dbca"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.084,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77010_d76f0ad1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m44_1_1_23_23_42_42",
+        "cert_fourfold_B4_m44_2_2_24_24_40_40",
+        "cert_fourfold_B4_m46_1_1_24_24_44_44",
+        "cert_fourfold_B4_m48_1_1_25_25_46_46",
+        "cert_vortex_poly_0_b4d8eb",
+        "cert_vortex_poly_1_e459f4"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.04,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77017_81bd9bb5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m48_2_2_26_26_44_44",
+        "cert_fourfold_B4_m48_2_2_32_32_38_38",
+        "cert_fourfold_B4_m48_2_2_34_34_36_36",
+        "cert_fourfold_B4_m48_3_3_27_27_42_42",
+        "cert_vortex_poly_0_69ebcf",
+        "cert_vortex_poly_1_392a44"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.313,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77023_aa3a048f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m48_4_4_28_28_40_40",
+        "cert_fourfold_B4_m48_4_4_32_32_36_36",
+        "cert_fourfold_B4_m48_6_6_30_30_36_36",
+        "cert_fourfold_B4_m50_1_1_26_26_48_48",
+        "cert_vortex_poly_0_95b12d",
+        "cert_vortex_poly_1_1c1cf4"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.014,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77029_5ea8ddf5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m50_5_5_30_30_40_40",
+        "cert_fourfold_B4_m52_1_1_27_27_50_50",
+        "cert_fourfold_B4_m52_2_2_28_28_48_48",
+        "cert_fourfold_B4_m54_1_1_28_28_52_52",
+        "cert_vortex_poly_0_bd22d8",
+        "cert_vortex_poly_1_d052f3"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.929,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77036_b5baee60.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m54_3_3_30_30_48_48",
+        "cert_fourfold_B4_m54_3_3_36_36_42_42",
+        "cert_fourfold_B4_m56_1_1_29_29_54_54",
+        "cert_fourfold_B4_m56_2_2_30_30_52_52",
+        "cert_vortex_poly_0_2e2953",
+        "cert_vortex_poly_1_5d48af"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.013,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77042_24cf2910.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m56_4_4_32_32_48_48",
+        "cert_fourfold_B4_m56_4_4_36_36_44_44",
+        "cert_fourfold_B4_m56_7_7_35_35_42_42",
+        "cert_fourfold_B4_m58_1_1_30_30_56_56",
+        "cert_vortex_poly_0_12d74a",
+        "cert_vortex_poly_1_f6031f"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.922,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77049_7bd85b39.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m60_1_1_31_31_58_58",
+        "cert_fourfold_B4_m60_1_1_40_40_49_49",
+        "cert_fourfold_B4_m60_1_1_41_41_48_48",
+        "cert_fourfold_B4_m60_2_2_32_32_56_56",
+        "cert_vortex_poly_0_0c28ad",
+        "cert_vortex_poly_1_9daffd"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.986,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77055_b88f74bb.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m60_2_2_34_34_54_54",
+        "cert_fourfold_B4_m60_2_2_38_38_50_50",
+        "cert_fourfold_B4_m60_2_2_40_40_48_48",
+        "cert_fourfold_B4_m60_3_3_33_33_54_54",
+        "cert_vortex_poly_0_7ed53c",
+        "cert_vortex_poly_1_8250e5"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.978,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77062_e105262e.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m60_3_3_36_36_51_51",
+        "cert_fourfold_B4_m60_4_4_42_42_44_44",
+        "cert_fourfold_B4_m60_5_5_35_35_50_50",
+        "cert_fourfold_B4_m60_5_5_40_40_45_45",
+        "cert_vortex_poly_0_05a442",
+        "cert_vortex_poly_1_bc3d20"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.864,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77068_4b6a3bb7.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m60_6_6_36_36_48_48",
+        "cert_fourfold_B4_m62_1_1_32_32_60_60",
+        "cert_fourfold_B4_m64_1_1_33_33_62_62",
+        "cert_fourfold_B4_m64_2_2_34_34_60_60",
+        "cert_vortex_poly_0_7f7b2f",
+        "cert_vortex_poly_1_87a376"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.934,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77074_80890437.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m64_4_4_36_36_56_56",
+        "cert_fourfold_B4_m64_8_8_40_40_48_48",
+        "cert_fourfold_B4_m66_1_1_34_34_64_64",
+        "cert_fourfold_B4_m66_3_3_36_36_60_60",
+        "cert_vortex_poly_0_2e570a",
+        "cert_vortex_poly_1_254981"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.31,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77081_9751004c.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m68_1_1_35_35_66_66",
+        "cert_fourfold_B4_m68_2_2_36_36_64_64",
+        "cert_fourfold_B4_m70_1_1_36_36_68_68",
+        "cert_fourfold_B4_m70_5_5_40_40_60_60",
+        "cert_vortex_poly_0_f17b76",
+        "cert_vortex_poly_1_aeb3bc"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.978,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77088_35594a13.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m70_5_5_45_45_55_55",
+        "cert_fourfold_B4_m70_7_7_42_42_56_56",
+        "cert_fourfold_B4_m72_1_1_37_37_70_70",
+        "cert_fourfold_B4_m72_2_2_38_38_68_68",
+        "cert_vortex_poly_0_4932d3",
+        "cert_vortex_poly_1_d41438"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.028,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77094_f37051ed.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m72_3_3_39_39_66_66",
+        "cert_fourfold_B4_m72_3_3_48_48_57_57",
+        "cert_fourfold_B4_m72_3_3_51_51_54_54",
+        "cert_fourfold_B4_m72_4_4_40_40_64_64",
+        "cert_vortex_poly_0_058bb2",
+        "cert_vortex_poly_1_e9b90b"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.03,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77101_4fa73ce1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m72_4_4_48_48_56_56",
+        "cert_fourfold_B4_m72_6_6_42_42_60_60",
+        "cert_fourfold_B4_m72_6_6_48_48_54_54",
+        "cert_fourfold_B4_m72_9_9_45_45_54_54",
+        "cert_vortex_poly_0_e5d135",
+        "cert_vortex_poly_1_5f5793"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.117,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77107_ce0827fa.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m74_1_1_38_38_72_72",
+        "cert_fourfold_B4_m76_1_1_39_39_74_74",
+        "cert_fourfold_B4_m76_2_2_40_40_72_72",
+        "cert_fourfold_B4_m78_1_1_40_40_76_76",
+        "cert_vortex_poly_0_4314b5",
+        "cert_vortex_poly_1_9455ad"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.157,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77113_42a963c6.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m78_1_1_55_55_61_61",
+        "cert_fourfold_B4_m78_3_3_42_42_72_72",
+        "cert_fourfold_B4_m80_1_1_41_41_78_78",
+        "cert_fourfold_B4_m80_2_2_42_42_76_76",
+        "cert_vortex_poly_0_738848",
+        "cert_vortex_poly_1_874416"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.997,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77120_f485a1e7.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m80_4_4_44_44_72_72",
+        "cert_fourfold_B4_m80_4_4_48_48_68_68",
+        "cert_fourfold_B4_m80_5_5_45_45_70_70",
+        "cert_fourfold_B4_m80_8_8_48_48_64_64",
+        "cert_vortex_poly_0_66416f",
+        "cert_vortex_poly_1_7ea413"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.318,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77126_156afc6e.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m80_10_10_50_50_60_60",
+        "cert_fourfold_B4_m82_1_1_42_42_80_80",
+        "cert_fourfold_B4_m84_1_1_43_43_82_82",
+        "cert_fourfold_B4_m84_2_2_44_44_80_80",
+        "cert_vortex_poly_0_5d59b5",
+        "cert_vortex_poly_1_7a7276"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.169,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77133_2f38cdb7.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m84_2_2_48_48_76_76",
+        "cert_fourfold_B4_m84_2_2_50_50_74_74",
+        "cert_fourfold_B4_m84_2_2_58_58_66_66",
+        "cert_fourfold_B4_m84_2_2_60_60_64_64",
+        "cert_vortex_poly_0_df674f",
+        "cert_vortex_poly_1_1d44fc"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.308,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77137_ca36b299.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_vortex_poly_0_b08fce"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.225,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77141_605770bb.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m84_3_3_45_45_78_78",
+        "cert_fourfold_B4_m84_6_6_48_48_72_72",
+        "cert_fourfold_B4_m84_6_6_54_54_66_66",
+        "cert_fourfold_B4_m84_7_7_49_49_70_70",
+        "cert_vortex_poly_0_1ad007",
+        "cert_vortex_poly_1_15e498"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.051,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77148_d93b1a4f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m84_7_7_56_56_63_63",
+        "cert_fourfold_B4_m86_1_1_44_44_84_84",
+        "cert_fourfold_B4_m88_1_1_45_45_86_86",
+        "cert_fourfold_B4_m88_2_2_46_46_84_84",
+        "cert_vortex_poly_0_d3e46e",
+        "cert_vortex_poly_1_830d2f"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.24,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs",
+      "file": "auto_certs/glove_auto_cert_mcp_77154_4007458f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 7,
+      "theorems": [
+        "checkHodgeHex_sound",
+        "cert_fourfold_B4_m88_4_4_48_48_80_80",
+        "cert_fourfold_B4_m88_11_11_55_55_66_66",
+        "cert_fourfold_B4_m90_1_1_46_46_88_88",
+        "cert_fourfold_B4_m90_3_3_48_48_84_84",
+        "cert_vortex_poly_0_0ce9c6",
+        "cert_vortex_poly_1_5c8df9"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.174,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00014_35850f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.006,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00042_132d87.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.047,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00072_65db30.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.852,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00100_d7de34.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.134,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00129_35a838.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.991,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00158_2c97d5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.03,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00188_809479.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.034,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00218_ad1f64.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.195,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00248_eeb196.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.973,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00277_fa27a0.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.062,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00307_ee95bf.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.206,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00337_7a992d.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.016,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00366_7eaefb.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.042,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00414_8e7b2b.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.898,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00445_3ab253.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.152,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00474_b1d806.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.079,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00505_48a8e2.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.852,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00536_221e82.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.998,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00566_bf3304.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.973,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00582_e42a45.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.056,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00596_63df8b.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.042,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00643_73f74d.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.955,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00673_6b4abd.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.983,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00703_1165ac.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.97,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00732_b566bf.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.045,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00762_d8d379.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.937,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00792_49ecce.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.836,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00822_e7cc4d.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.971,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_2time",
+      "file": "auto_certs_2time/cert_2time_s00852_d6cee5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 2,
+      "theorems": [
+        "cert_2time_bounds_and_plemelj",
+        "cert_nonkummer_obstruction_at_eps"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.846,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0019_t2_c2eff8.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.983,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0051_t2_9c86ac.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.046,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0082_t2_816f29.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.026,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0114_t2_c6b096.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.955,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0145_t2_a4b604.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.031,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0176_t2_1948ee.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.057,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0207_t2_b244b1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.008,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0239_t3_bb6c0d.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.124,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0259_t4_b825c5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.003,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0271_t4_a6008b.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.065,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0305_t4_007232.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.023,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0338_t4_ebb91d.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.973,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0369_t4_dcb455.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.07,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0400_t4_554786.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.926,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0431_t4_1edc13.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.991,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0463_t4_7d0580.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.831,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0495_t4_dcb064.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.002,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0527_t4_57b78a.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.939,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0558_t4_165b0f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.954,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0589_t4_811a8e.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.023,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0621_t4_7cf53a.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.804,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0651_t4_48e133.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.009,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0682_t4_3b44c7.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.056,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0712_t4_5728df.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.894,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0742_t4_8648a0.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.993,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0774_t4_e9132f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.896,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0806_t4_af3da9.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.028,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0836_t4_b66c07.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.888,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0866_t4_9717af.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.401,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0896_t4_2c32eb.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.169,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0927_t4_464bb4.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.304,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0957_t4_a41108.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.183,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c0989_t4_fe1b53.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.147,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1020_t4_4a252b.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.177,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1049_t4_4156bd.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.205,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1079_t4_e73c25.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.113,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1109_t4_be1047.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.148,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1139_t4_78f439.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.199,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1169_t4_6510b1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.95,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1199_t4_3af5b5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.022,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1229_t4_d8577b.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.0,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1260_t4_afc634.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.988,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_spiral",
+      "file": "auto_certs_spiral/cert_spiral_c1289_t4_b2e356.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_spiral_homogeneity_skip_and_loop_closure"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.915,
+      "cached_from_phase1": true
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_1_NonKummer_K3_c001_7ed9c1.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_1_NonKummer_K3_c002_db2d29.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_1_NonKummer_K3_c003_58a1ee.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_1_NonKummer_K3_c004_43e78f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_1_NonKummer_K3_c005_710be9.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_2_KugaSatake_F17_c001_bb7487.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_2_KugaSatake_F17_c002_6fa30e.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_2_KugaSatake_F17_c003_398073.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_2_KugaSatake_F17_c004_2b4095.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_2_KugaSatake_F17_c005_a5c047.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_3_Griffiths_pg2_c001_fb2f5f.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_3_Griffiths_pg2_c002_a59ff3.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_3_Griffiths_pg2_c003_fa1817.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_3_Griffiths_pg2_c004_74cf55.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_3_Griffiths_pg2_c005_edbfd9.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_4_SweepingDiv_F10_c001_99fec5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_4_SweepingDiv_F10_c002_caa82a.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_4_SweepingDiv_F10_c003_49f712.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_4_SweepingDiv_F10_c004_2654a5.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_4_SweepingDiv_F10_c005_7b127c.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_5_Riemann_Branch_c001_0c7d40.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_5_Riemann_Branch_c002_648740.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_5_Riemann_Branch_c003_775b90.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_5_Riemann_Branch_c004_2d2231.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "auto_certs_all_angles",
+      "file": "auto_certs_all_angles/cert_all_angle_5_Riemann_Branch_c005_5a6968.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 1,
+      "theorems": [
+        "cert_shape_all_angle_and_conformal_cap"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.8
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge232.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 33,
+      "theorems": [
+        "inB_iff_isHodge",
+        "weightSum_append",
+        "weightSum_perm",
+        "weightSum_one_eq_sum",
+        "inB_perm",
+        "isHodge_perm",
+        "inB_vp",
+        "shioda_semigroup_join_inB",
+        "shioda_glue_nonzero_inB",
+        "inB_right_of_perm_append",
+        "isAlgCert_isHodge",
+        "pm_join_propagation",
+        "bridge_B3_semigroup_all_even_dimensions_induction",
+        "bridge_B3_full_shioda_all_even_dimensions_induction",
+        "bridge_B3_shioda_totient_bound_all_dimensions",
+        "bridge_B3_cohomological_all_even_dimensions",
+        "inB_zero_isAlgCert",
+        "m3_semigroup_generated_N0_zero",
+        "fermat_m3_all_even_dimensions_certified",
+        "m4_semigroup_generated_N0_zero",
+        "fermat_m4_all_even_dimensions_certified",
+        "m5_semigroup_generated_N0_zero",
+        "fermat_m5_all_even_dimensions_certified",
+        "m6_semigroup_generated_N0_four",
+        "m6_full_shioda_generated_N0_two",
+        "fermat_m6_all_even_dimensions_certified",
+        "fermat_low_degrees_3_4_5_6_all_even_dimensions_certified",
+        "allTrue_iff",
+        "checkInB_sound",
+        "splitSublists_perm",
+        "isSemigroupDecompBool_sound",
+        "decidable_generator_and_cert_check_m_3_4_5_6",
+        "decidable_prime_power_generator_check_3_4_5_7_8_9"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 17.944,
+      "error_tail": ""
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge250.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 4,
+      "theorems": [
+        "hudson_kummer_universal_quartic_relation",
+        "humbert_H8_duplication_theta_nullwert_collapse",
+        "humbert_H8_phi_sqrt2_fixes_origin_node",
+        "humbert_H8_kummer_k3_self_correspondence_master"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 30.79,
+      "error_tail": ""
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge251.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 3,
+      "theorems": [
+        "non_kummer_smoothing_obstruction_curve",
+        "sokhotski_plemelj_secondary_time_splitting",
+        "two_time_lax_zero_curvature_gauge_invariance"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 3.642,
+      "error_tail": ""
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge252.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 4,
+      "theorems": [
+        "monodromy_algebraic_vs_unipotent_hierarchy",
+        "gradient_homogeneity_skip_certificate",
+        "spiral_chain_telescoping_bound",
+        "truncated_infinity_transseries_3scale_ring_and_inverse"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.264,
+      "error_tail": ""
+    },
+    {
+      "category": "core_hodge",
+      "file": "hodge253.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "sqNorm3_nonneg",
+        "conformal_infinity_cap_norm_bound",
+        "cos_ten_deg_lt_197_div_200",
+        "spherical_covering_net_threshold",
+        "all_angle_homogeneity_skip_and_loop_budget"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.718,
+      "error_tail": ""
+    },
+    {
+      "category": "auto_certs_taylor",
+      "file": "auto_certs_taylor/cert_taylor_hermite_pade_83129.lean",
+      "passed": true,
+      "exit_code": 0,
+      "n_theorems": 5,
+      "theorems": [
+        "recovered_degree22_correspondence_at_origin",
+        "recovered_H8_gopel_quadric_from_taylor",
+        "transcendental_wrapper_riccati_polynomial_cancellation",
+        "recovered_smoothed_nonkummer_k3_slice_polynomial",
+        "recovered_X27_wall3_belyi_modular_polynomial"
+      ],
+      "zero_sorry": true,
+      "zero_native_decide": true,
+      "elapsed_sec": 4.135,
+      "error_tail": ""
+    }
+  ]
+}

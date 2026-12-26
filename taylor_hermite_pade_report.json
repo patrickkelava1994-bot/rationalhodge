@@ -1,0 +1,79 @@
+{
+  "test_A_correspondence_poly": "3*x^0*y^0 +1*x^1*y^0 +4*x^2*y^0 -7*x^0*y^1 -5*x^1*y^1 +3*x^2*y^1 +2*x^0*y^2 +1*x^2*y^2 = 0",
+  "test_A_fit_and_tail": [
+    4.451047380824906e-65,
+    1.0306869053957516e-60
+  ],
+  "test_B_exp_fit_and_tail": [
+    3.728030499063874e-06,
+    5.649430728758856e-06
+  ],
+  "test_C_H8_taylor_recovered": [
+    [
+      "v0*v1",
+      4.0
+    ],
+    [
+      "v2*v2",
+      -1.0
+    ],
+    [
+      "v2*v3",
+      -2.0
+    ],
+    [
+      "v3*v3",
+      -1.0
+    ]
+  ],
+  "test_C_H8_fit_and_tail": [
+    2.608035574702093e-69,
+    7.111228456310088e-72
+  ],
+  "test_D_wrapper_of_poly": {
+    "P_x": "1 + 3*x - 2*x^2 + 5*x^3",
+    "dP_x": "3 - 4*x + 15*x^2",
+    "direct_algebraic_F_P_tanhP_fit_and_tail": [
+      0.0032064895172555035,
+      1673350.4660609479
+    ],
+    "expP_log_deriv_recovered_coeffs": [
+      3.0,
+      -4.0,
+      15.0,
+      0.0
+    ],
+    "expP_tail_max_x3_to_x19": 5.4955598328584835e-64,
+    "tanhP_riccati_recovered_coeffs": [
+      3.0,
+      -4.0,
+      15.0,
+      0.0
+    ],
+    "tanhP_tail_max_x3_to_x19": 4.667261458395856e-61,
+    "sinP_sq_recovered_coeffs": [
+      9.0,
+      -24.0,
+      106.0,
+      -120.0,
+      225.0,
+      -0.0
+    ],
+    "sinP_sq_tail_max_x5_to_x19": 2.3814725802883672e-54
+  },
+  "test_E_nonkummer_k3_spit_poly": {
+    "recovered_polynomial": "224*x^0*y^0 +260*x^2*y^0 -7*x^4*y^0 -1086*x^1*y^1 +260*x^0*y^2 +238*x^2*y^2 -7*x^0*y^4 = 0",
+    "fit_residual": 1.9683112596248774e-60,
+    "out_of_order_tail_residual": 1.1653412764716965e-61,
+    "is_global_algebraic": true
+  },
+  "test_F_X27_wall3_belyi_spit_poly": {
+    "recovered_polynomial": "11664*x^0*y^0 +864*x^0*y^1 -1*x^1*y^1 +16*x^0*y^2 = 0",
+    "fit_residual": 1.0032290613032471e-63,
+    "out_of_order_tail_residual": 6.722835869596595e-70,
+    "is_global_algebraic": true
+  },
+  "lean_cert_file": "/home/pat/workspace/math/auto_certs_taylor/cert_taylor_hermite_pade_83129.lean",
+  "lean_verified": true,
+  "lean_elapsed_sec": 4.35
+}
