@@ -11,6 +11,31 @@
         "k*w - k*y1 + 2*k + x1**2",
         "k*x1 + w - y1 + 2"
       ],
+      "steps": 6
+    },
+    "f17_wall_3d": {
+      "known_laws": [
+        "-4*A + C - 8",
+        "-16*B**2 + C**2 - 48"
+      ],
+      "groebner_basis": [
+        "16*B**2 - C**2 + 48",
+        "4*A - C + 8"
+      ],
+      "steps": 3
+    },
+    "twisted_cubic_4d": {
+      "known_laws": [
+        "-x - 2*y + z + 3",
+        "-w - 2*y**2 + y*z - y + 2*z + 6",
+        "-2*w - 2*y*z - 15*y + z**2 + 10*z + 20"
+      ],
+      "groebner_basis": [
+        "2*w*y - w*z - 3*w + y**2 + 3*y + 2",
+        "4*w*y - 2*w*z - 7*w + y*z + 5*y + 2*z + 10",
+        "8*w*y - 4*w*z - 16*w - 5*y + z**2 + 14*z + 40",
+        "x + 2*y - z - 3"
+      ],
       "steps": 4
     }
   }
