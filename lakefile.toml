@@ -318,3 +318,18 @@ name = "hodge117_siegert_pde_weights"
 
 [[lean_lib]]
 name = "hodge118_tower_hodge_bridges"
+
+[[lean_lib]]
+name = "hodge120"
+
+[[lean_lib]]
+name = "hodge121"
+
+[[lean_lib]]
+name = "hodge122"
+
+[[lean_lib]]
+name = "HodgeConjecture"
+srcDir = "oai_math/math-main/lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties"
+globs = ["HodgeConjecture.+"]
+
