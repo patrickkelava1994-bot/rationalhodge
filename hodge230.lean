@@ -70,17 +70,40 @@ theorem interlaced_bossfight_Qsqrt5_Qsqrtm3_biquadratic_CM_algebra
     (S5 * S5 = (5 : K) • 1) ∧
     (S15 * S15 = (-15 : K) • 1) := by
   intro S5 S15
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [OP_RM5, Matrix.mul_apply, sum_fin4] <;> field_simp [h2] <;> ring
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [OP_CM3, Matrix.mul_apply, sum_fin4] <;> ring
-  · ext i j; fin_cases i <;> fin_cases j <;>
+  have hRM5 : OP_RM5 (K := K) * OP_RM5 - OP_RM5 - 1 = 0 := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [OP_RM5] <;> field_simp [h2] <;> ring
+  have hCM3 : OP_CM3 (K := K) * OP_CM3 + (3 : K) • 1 = 0 := by
+    ext i j; fin_cases i <;> fin_cases j <;> simp [OP_CM3] <;> ring
+  have hComm : OP_RM5 (K := K) * OP_CM3 = OP_CM3 * OP_RM5 := by
+    ext i j; fin_cases i <;> fin_cases j <;>
       simp [OP_RM5, OP_CM3, Matrix.mul_apply, sum_fin4] <;> field_simp [h2] <;> ring
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S5, OP_RM5, Matrix.mul_apply, sum_fin4] <;> field_simp [h2] <;> ring
-  · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S15, S5, OP_RM5, OP_CM3, Matrix.mul_apply, sum_fin4] <;> field_simp [h2] <;> ring
+  have hRM5_sq : OP_RM5 (K := K) * OP_RM5 = OP_RM5 + 1 := by
+    calc OP_RM5 (K := K) * OP_RM5
+        = (OP_RM5 * OP_RM5 - OP_RM5 - 1) + OP_RM5 + 1 := by abel
+      _ = OP_RM5 + 1 := by rw [hRM5, zero_add]
+  have hCM3_sq : OP_CM3 (K := K) * OP_CM3 = (-3 : K) • 1 := by
+    have h := eq_neg_of_add_eq_zero_left hCM3
+    rw [h, ← neg_smul]
+  have hS5 : S5 * S5 = (5 : K) • 1 := by
+    dsimp only [S5]
+    rw [sub_mul, mul_sub, mul_sub, smul_mul_assoc, mul_smul_comm, smul_smul, hRM5_sq, smul_add]
+    simp only [one_mul, mul_one]
+    have h22 : ((2 : K) * 2) = 4 := by norm_num
+    rw [h22]
+    module
+  have hS5_comm : S5 * OP_CM3 = OP_CM3 * S5 := by
+    dsimp only [S5]
+    rw [sub_mul, mul_sub, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hComm]
+  have hS15 : S15 * S15 = (-15 : K) • 1 := by
+    dsimp only [S15]
+    calc (S5 * OP_CM3) * (S5 * OP_CM3)
+        = S5 * (OP_CM3 * S5) * OP_CM3 := by simp only [Matrix.mul_assoc]
+      _ = S5 * (S5 * OP_CM3) * OP_CM3 := by rw [← hS5_comm]
+      _ = (S5 * S5) * (OP_CM3 * OP_CM3) := by simp only [Matrix.mul_assoc]
+      _ = ((5 : K) • 1) * ((-3 : K) • 1) := by rw [hS5, hCM3_sq]
+      _ = (-15 : K) • 1 := by
+            rw [smul_mul_assoc, mul_smul_comm, mul_one, smul_smul]; congr 1; norm_num
+  exact ⟨hRM5, hCM3, hComm, hS5, hS15⟩
 
 /-! ============================================================================
     SECTION 2 — `H₆₀,₄ = [1, 17, 49, 53]` = `Gal(ℚ(ζ₆₀) / ℚ(i, √-15))`
