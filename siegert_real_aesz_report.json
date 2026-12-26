@@ -1,0 +1,39 @@
+{
+  "device": "cuda",
+  "siegert_gauge": {
+    "tau_r": 1.25,
+    "gamma": 0.5
+  },
+  "all_exact": true,
+  "elapsed_sec": 0.7856,
+  "results": {
+    "AESZ_1_Quintic_X5": {
+      "sf": "1/78125",
+      "fit_residual": 8.53657450894316e-15,
+      "recovered_Delta": "1 - 3125*t",
+      "factored_Delta": "1 - 3125*t",
+      "exact_match": true
+    },
+    "AESZ_3_X33_P5": {
+      "sf": "1/18225",
+      "fit_residual": 1.1494435309128735e-14,
+      "recovered_Delta": "1 - 729*t",
+      "factored_Delta": "1 - 729*t",
+      "exact_match": true
+    },
+    "AESZ_15_deg33_P2xP2": {
+      "sf": "1/5400",
+      "fit_residual": 1.200539215339647e-14,
+      "recovered_Delta": "-5832*t**2 - 189*t + 1",
+      "factored_Delta": "-(27*t + 1)*(216*t - 1)",
+      "exact_match": true
+    },
+    "AESZ_Mirror_X122_Qsqrt5": {
+      "sf": "1/4437",
+      "fit_residual": 1.3888275913345399e-14,
+      "recovered_Delta": "-256*t**2 - 176*t + 1",
+      "factored_Delta": "-256*t**2 - 176*t + 1",
+      "exact_match": true
+    }
+  }
+}

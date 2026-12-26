@@ -139,12 +139,29 @@ def build_lts_frontier_graph(scan: dict) -> dict:
             "source": "hodge270.lean (Cao-Zhu Sec. 7.3)",
             "summary": "Analytic sigmoids cannot replace Perelman's non-analytic surgery cutoff c*exp(-P/z) because S'' flips sign across inflection and lacks flat support on z<=0.",
         },
-        # --- KEY VERIFIED BRIDGES (hodge256..hodge273 milestone chain) ---
+        {
+            "id": "OBS_H274_H276_C15_NON_CM",
+            "kind": "CERTIFIED_DEAD_END",
+            "domain": "CM_NonAbelian",
+            "source": "hodge274.lean, hodge276.lean",
+            "summary": "Genus-15 (6,8,8) GL_2(F_3) Belyi curve C_15 splits over Q-bar as E_1^3 x E_{sqrt(-2)}^4 x E_{C15}^8 where E_{C15} is an integral-j (2,3,6) Q-curve with M(j) > 0 on all of R (zero real roots => strictly NON-CM); closes all rigid GL_2(F_3) Belyi curve routes.",
+        },
+        {
+            "id": "OBS_H280_WALL1_NON_ELLIPTIC_KS",
+            "kind": "CERTIFIED_DEAD_END",
+            "domain": "KugaSatake_pg2",
+            "source": "hodge279.lean, hodge280.lean",
+            "summary": "On Wall 1 S(c, d_1, 2d_1), 23/23 inert primes of L_d/F obey 2 S_2 - S_1^2 = 5 B^2 (strictly irrational Q(sqrt(5)) Asai traces), ruling out Weil-restricted elliptic curves Res_{L_d/Q}(E) (which force integer square 2 S_2 - S_1^2 = m^2).",
+        },
+        # --- KEY VERIFIED BRIDGES (hodge256..hodge280 milestone chain) ---
         {"id": "BRIDGE_H259_H269_ND_SIGMOID", "kind": "PROVED_BRIDGE", "domain": "Analytic_Sigmoid", "source": "hodge259.lean, hodge269.lean", "summary": "1D & n-D split-vortex sigmoid differential-algebraic lock, 2D genus-1 amoeba Schwarz symmetry, n-D hypercube contraction 640/841 < 1, 3D Horikawa p_g=2 interior points."},
         {"id": "BRIDGE_H262_H265_NONKUMMER_K3", "kind": "PROVED_BRIDGE", "domain": "NonKummer_K3", "source": "hodge262..hodge265.lean", "summary": "Rank-4 Heisenberg Non-Kummer K3 PF ODE, exact 2-param D_phys(u, alpha^2) blind 2D recovery, and 4-param Q-splitting Q_A*Q_B - L1*L2."},
         {"id": "BRIDGE_H266_H268_GL2F3_CM", "kind": "PROVED_BRIDGE", "domain": "CM_NonAbelian", "source": "hodge266..hodge268.lean", "summary": "Simple g=8 GL_2(F_3)/C_3 CM eightfold with 4 independent codim-2 atoms forming irreducible V_4 (sum Tr^2 = 48) + explicit Q-realization via disc=2777 unimodular Serre w_2=0 quartic."},
         {"id": "BRIDGE_H270_PERELMAN_CIGAR", "kind": "PROVED_BRIDGE", "domain": "Analytic_Sigmoid", "source": "hodge270.lean", "summary": "Exact identity f_{1,0}(z) = 1 + R_cigar(-z/2), split-vortex (1,1/2) branched double-cover cigar curvature > 0, Cao-Zhu p.265 Riccati fix v^2-v', Perelman surgery convexity."},
         {"id": "BRIDGE_H271_H273_PG2_WALL2", "kind": "PROVED_BRIDGE", "domain": "KugaSatake_pg2", "source": "hodge271.lean, hodge273.lean", "summary": "Blind 2D recovery of p_g=2 O(3) wall c^3(c^3+27d0-54)=0 + universal all-k infinite-order rational 2-sections P_1(k), 2*P_1(k) lifting Wall-2 NS rank 23 -> >=24."},
+        {"id": "BRIDGE_H275_SIEGERT_REAL_AESZ", "kind": "PROVED_BRIDGE", "domain": "Analytic_Sigmoid", "source": "hodge275.lean", "summary": "Blind Siegert logistic-gauge recovery at ~1e-14 of 4 real AESZ CY3 discriminants (Quintic, X_{3,3}, (3,3) P^2xP^2, Mirror X(1,2,2)) + universal c_w = -2 Wronskian law."},
+        {"id": "BRIDGE_H274_H276_C15_QCURVE", "kind": "PROVED_BRIDGE", "domain": "CM_NonAbelian", "source": "hodge274.lean, hodge276.lean", "summary": "Complete C_3-descent & splitting of genus-15 (6,8,8) GL_2(F_3) curve C_15 to integral-j (2,3,6) non-CM Q-curve E_{C15}."},
+        {"id": "BRIDGE_H277_H280_WALL1_PELL_CLIFFORD", "kind": "PROVED_BRIDGE", "domain": "KugaSatake_pg2", "source": "hodge277..hodge280.lean", "summary": "Wall-1 rank-26 NS / rank-8 T_8(S) classification, Cl^+(2,3) ≅ M_4 / Spin(2,3) ≅ Sp_4, universal cyclic C_4 Clifford center L_d = Q[x]/(x^4 - 5dx^2 + 5d^2) for d = c(c^3+27d_1^2), and infinite Pell tower u^2 - 27d_1^2 = 1 sharing Q(zeta_20)^+."},
         # --- OPEN REDUCTION FRONTIER TARGETS (Ranked by Downstream Fan-Out) ---
         {
             "id": "OPEN_CM_GL2F3_GEOMETRIC_REALIZATION",
@@ -162,7 +179,7 @@ def build_lts_frontier_graph(scan: dict) -> dict:
             "domain": "KugaSatake_pg2",
             "priority_fanout": 94,
             "depends_on": ["BRIDGE_H271_H273_PG2_WALL2"],
-            "blocked_approaches": ["OBS_H94_H96_CYCLIC_Z5", "OBS_SIG_TO_HODGE_CYCLE"],
+            "blocked_approaches": ["OBS_H94_H96_CYCLIC_Z5", "OBS_SIG_TO_HODGE_CYCLE", "OBS_H280_WALL1_NON_ELLIPTIC_KS"],
             "summary": "Lift the universal Wall-2 bisection P_1(k) on S(3k,1,2-k^3) to a Kuga-Satake algebraic correspondence realizing the Q(sqrt(5))-RM Hodge class on the 10-dim transcendental lattice.",
             "next_action": "Compute exact Shioda height pairing <P_1(k), P_1(k)> and transcendental lattice discriminant on Wall 2 via CEGIS deflation.",
         },
@@ -259,7 +276,7 @@ def render_html(report: dict) -> str:
 <div class="grid">
   <div>
     <div class="card"><h3>&#127919; Ranked Open Reduction Frontier (Next Targets)</h3><div id="openBox"></div></div>
-    <div class="card"><h3>&#9989; Verified Milestone Bridges (hodge259 &ndash; hodge273)</h3><div id="bridgeBox"></div></div>
+    <div class="card"><h3>&#9989; Verified Milestone Bridges (hodge259 &ndash; hodge280)</h3><div id="bridgeBox"></div></div>
   </div>
   <div>
     <div class="card"><h3>&#128683; Certified Dead-End Blocklist (Negative Feedback)</h3><div id="deadBox"></div></div>

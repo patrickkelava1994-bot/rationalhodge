@@ -332,3 +332,406 @@
 {"ts": "17:51:23", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,-2,2) verified=True (2.861s) -> cert_sigmoid_nn_bce53aa1.lean"}
 {"ts": "17:51:25", "level": "2D", "msg": "Cycle #051 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=9, s=3)..."}
 {"ts": "17:51:28", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=9,s=3) verified=True (3.405s) -> cert_sigmoid_nd_wall2_fiber_fe34e4bb.lean"}
+{"ts": "20:32:13", "level": "3D", "msg": "Cycle #001 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "20:32:13", "level": "INFO", "msg": "CLOSED-LOOP NON-REPEATING Observatory v3.3 LIVE -> http://127.0.0.1:8089 (Graph: /graph)"}
+{"ts": "20:32:18", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 4.842s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "20:32:26", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (7.543s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "20:32:28", "level": "1D", "msg": "Cycle #002 -> [STREAM A NOVEL] Blind K3 ODE (alpha=5/2)..."}
+{"ts": "20:32:31", "level": "OK", "msg": "NOVEL \u03b1=5/2 (cuda, 3.134s): ['1', '-91', '819', '-729'] | fit=5.73e-16 | EXACT=True"}
+{"ts": "20:32:37", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=5/2 verified=True (4.829s) -> cert_sigmoid_nn_4813d273.lean"}
+{"ts": "20:32:40", "level": "MCP", "msg": "Cycle #003 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,-2,3)..."}
+{"ts": "20:32:42", "level": "OK", "msg": "NOVEL F17 (-3,-2,3) (cuda, 2.185s): ['48/7', '24/7', '-16/21', '-8/21'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:33:06", "level": "3D", "msg": "Cycle #001 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "20:33:06", "level": "INFO", "msg": "CLOSED-LOOP NON-REPEATING Observatory v3.3 LIVE -> http://127.0.0.1:8089 (Graph: /graph)"}
+{"ts": "20:33:11", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 4.955s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "20:33:15", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (4.284s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "20:33:18", "level": "1D", "msg": "Cycle #002 -> [STREAM A NOVEL] Blind K3 ODE (alpha=6)..."}
+{"ts": "20:33:20", "level": "INFO", "msg": "NOVEL \u03b1=6 (cuda, 2.342s): ['1', '-448', '57344', '-17874026497/8523'] | fit=2.89e-15 | EXACT=False"}
+{"ts": "20:33:25", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=6 verified=True (3.649s) -> cert_sigmoid_nn_3a610b81.lean"}
+{"ts": "20:33:28", "level": "MCP", "msg": "Cycle #003 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,-2,3)..."}
+{"ts": "20:33:30", "level": "OK", "msg": "NOVEL F17 (-3,-2,3) (cuda, 2.46s): ['48/7', '24/7', '-16/21', '-8/21'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:33:34", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,-2,3) verified=True (3.164s) -> cert_sigmoid_nn_e13752b9.lean"}
+{"ts": "20:33:37", "level": "2D", "msg": "Cycle #004 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=1, s=8)..."}
+{"ts": "20:33:40", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=1,s=8) verified=True (3.165s) -> cert_sigmoid_nd_wall2_fiber_f47934c5.lean"}
+{"ts": "20:33:42", "level": "3D", "msg": "Cycle #005 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "20:33:47", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 4.844s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "20:33:53", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (5.526s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "20:33:55", "level": "1D", "msg": "Cycle #006 -> [STREAM A NOVEL] Blind K3 ODE (alpha=1/7)..."}
+{"ts": "20:33:58", "level": "INFO", "msg": "NOVEL \u03b1=1/7 (cuda, 2.468s): ['1', '-796/49', '-874559/3382', '18490139/4584'] | fit=3.29e-13 | EXACT=False"}
+{"ts": "20:34:03", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=1/7 verified=True (3.865s) -> cert_sigmoid_nn_aafab898.lean"}
+{"ts": "20:34:05", "level": "MCP", "msg": "Cycle #007 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,-1,0)..."}
+{"ts": "20:34:07", "level": "OK", "msg": "NOVEL F17 (-3,-1,0) (cuda, 1.953s): ['0', '-8/3', '-32/9', '-8/9'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:34:12", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,-1,0) verified=True (3.463s) -> cert_sigmoid_nn_11783d09.lean"}
+{"ts": "20:34:14", "level": "2D", "msg": "Cycle #008 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=3, s=7)..."}
+{"ts": "20:34:17", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=3,s=7) verified=True (2.802s) -> cert_sigmoid_nd_wall2_fiber_19349c8c.lean"}
+{"ts": "20:34:20", "level": "3D", "msg": "Cycle #009 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "20:34:22", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 2.353s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "20:34:25", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (2.594s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "20:34:27", "level": "1D", "msg": "Cycle #010 -> [STREAM A NOVEL] Blind K3 ODE (alpha=3/5)..."}
+{"ts": "20:34:29", "level": "INFO", "msg": "NOVEL \u03b1=3/5 (cuda, 2.001s): ['1', '-508/25', '-2876639/9723', '29270482/9483'] | fit=4.58e-13 | EXACT=False"}
+{"ts": "20:34:34", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=3/5 verified=True (3.599s) -> cert_sigmoid_nn_a392e73e.lean"}
+{"ts": "20:34:36", "level": "MCP", "msg": "Cycle #011 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,-1,1)..."}
+{"ts": "20:34:38", "level": "OK", "msg": "NOVEL F17 (-3,-1,1) (cuda, 2.011s): ['24/13', '8/13', '-24/13', '-8/13'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:34:42", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,-1,1) verified=True (2.822s) -> cert_sigmoid_nn_b0b99321.lean"}
+{"ts": "20:34:45", "level": "2D", "msg": "Cycle #012 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=5, s=6)..."}
+{"ts": "20:34:48", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=5,s=6) verified=True (3.053s) -> cert_sigmoid_nd_wall2_fiber_db624553.lean"}
+{"ts": "20:34:50", "level": "3D", "msg": "Cycle #013 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "20:34:56", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 5.803s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "20:35:00", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.533s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "20:35:02", "level": "1D", "msg": "Cycle #014 -> [STREAM A NOVEL] Blind K3 ODE (alpha=5/3)..."}
+{"ts": "20:35:04", "level": "INFO", "msg": "NOVEL \u03b1=5/3 (cuda, 2.091s): ['1', '-148/3', '-6512/27', '182871/1565'] | fit=7.18e-15 | EXACT=False"}
+{"ts": "20:35:09", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=5/3 verified=True (3.666s) -> cert_sigmoid_nn_1b3c9fe2.lean"}
+{"ts": "20:35:12", "level": "MCP", "msg": "Cycle #015 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,-1,2)..."}
+{"ts": "20:35:14", "level": "OK", "msg": "NOVEL F17 (-3,-1,2) (cuda, 2.21s): ['48/17', '40/17', '-16/17', '-8/17'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:35:19", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,-1,2) verified=True (3.801s) -> cert_sigmoid_nn_26f23fa4.lean"}
+{"ts": "20:35:21", "level": "2D", "msg": "Cycle #016 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=7, s=5)..."}
+{"ts": "20:35:25", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=7,s=5) verified=True (3.749s) -> cert_sigmoid_nd_wall2_fiber_c30455fd.lean"}
+{"ts": "20:35:28", "level": "3D", "msg": "Cycle #017 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "20:35:33", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 4.951s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "20:35:36", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.395s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "20:35:39", "level": "1D", "msg": "Cycle #018 -> [STREAM A NOVEL] Blind K3 ODE (alpha=7)..."}
+{"ts": "20:35:41", "level": "INFO", "msg": "NOVEL \u03b1=7 (cuda, 2.134s): ['1', '-604', '108720', '-42404472003/7271'] | fit=3.03e-15 | EXACT=False"}
+{"ts": "20:35:45", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=7 verified=True (2.762s) -> cert_sigmoid_nn_1dbf49ab.lean"}
+{"ts": "20:35:47", "level": "MCP", "msg": "Cycle #019 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,-1,3)..."}
+{"ts": "20:35:49", "level": "OK", "msg": "NOVEL F17 (-3,-1,3) (cuda, 2.142s): ['24/7', '24/7', '-8/21', '-8/21'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:35:53", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,-1,3) verified=True (2.747s) -> cert_sigmoid_nn_8136523e.lean"}
+{"ts": "20:35:56", "level": "2D", "msg": "Cycle #020 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=9, s=4)..."}
+{"ts": "20:35:59", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=9,s=4) verified=True (3.381s) -> cert_sigmoid_nd_wall2_fiber_98787c90.lean"}
+{"ts": "20:36:02", "level": "3D", "msg": "Cycle #021 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "20:36:07", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 5.066s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "20:36:10", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (2.987s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "20:36:12", "level": "1D", "msg": "Cycle #022 -> [STREAM A NOVEL] Blind K3 ODE (alpha=1/8)..."}
+{"ts": "20:36:14", "level": "INFO", "msg": "NOVEL \u03b1=1/8 (cuda, 1.978s): ['1', '-259/16', '-66045/256', '37012576/9143'] | fit=3.28e-13 | EXACT=False"}
+{"ts": "20:36:18", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=1/8 verified=True (2.989s) -> cert_sigmoid_nn_636c34a8.lean"}
+{"ts": "20:36:21", "level": "MCP", "msg": "Cycle #023 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,0,1)..."}
+{"ts": "20:36:23", "level": "OK", "msg": "NOVEL F17 (-3,0,1) (cuda, 2.148s): ['0', '8/5', '-16/15', '-8/15'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:36:27", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,0,1) verified=True (3.02s) -> cert_sigmoid_nn_0def6b1c.lean"}
+{"ts": "20:36:29", "level": "2D", "msg": "Cycle #024 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=11, s=3)..."}
+{"ts": "20:36:32", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=11,s=3) verified=True (2.91s) -> cert_sigmoid_nd_wall2_fiber_11b328bb.lean"}
+{"ts": "20:36:35", "level": "3D", "msg": "Cycle #025 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "20:36:40", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 5.468s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "20:36:44", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.359s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "20:36:46", "level": "1D", "msg": "Cycle #026 -> [STREAM A NOVEL] Blind K3 ODE (alpha=2/7)..."}
+{"ts": "20:36:48", "level": "INFO", "msg": "NOVEL \u03b1=2/7 (cuda, 1.956s): ['1', '-832/49', '-1706686/6413', '31487815/8178'] | fit=3.53e-13 | EXACT=False"}
+{"ts": "20:36:53", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=2/7 verified=True (3.249s) -> cert_sigmoid_nn_630dcc4b.lean"}
+{"ts": "20:36:55", "level": "MCP", "msg": "Cycle #027 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,0,2)..."}
+{"ts": "20:36:57", "level": "OK", "msg": "NOVEL F17 (-3,0,2) (cuda, 2.344s): ['0', '8/3', '-4/9', '-4/9'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:37:02", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,0,2) verified=True (3.057s) -> cert_sigmoid_nn_62ba0a63.lean"}
+{"ts": "20:37:04", "level": "2D", "msg": "Cycle #028 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=1, s=9)..."}
+{"ts": "20:37:08", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=1,s=9) verified=True (3.649s) -> cert_sigmoid_nd_wall2_fiber_28825c5d.lean"}
+{"ts": "20:37:10", "level": "3D", "msg": "Cycle #029 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "20:37:15", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 5.048s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "20:37:19", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.621s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "20:37:22", "level": "1D", "msg": "Cycle #030 -> [STREAM A NOVEL] Blind K3 ODE (alpha=4/5)..."}
+{"ts": "20:37:24", "level": "INFO", "msg": "NOVEL \u03b1=4/5 (cuda, 1.956s): ['1', '-592/25', '-2179439/6848', '17855848/7355'] | fit=6.07e-13 | EXACT=False"}
+{"ts": "20:37:28", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=4/5 verified=True (3.461s) -> cert_sigmoid_nn_0310fecf.lean"}
+{"ts": "20:37:31", "level": "MCP", "msg": "Cycle #031 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,0,3)..."}
+{"ts": "20:37:33", "level": "OK", "msg": "NOVEL F17 (-3,0,3) (cuda, 2.208s): ['0', '24/7', '0', '-8/21'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:37:37", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,0,3) verified=True (3.423s) -> cert_sigmoid_nn_9634265b.lean"}
+{"ts": "20:37:40", "level": "2D", "msg": "Cycle #032 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=3, s=8)..."}
+{"ts": "20:37:43", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=3,s=8) verified=True (3.296s) -> cert_sigmoid_nd_wall2_fiber_7b130b33.lean"}
+{"ts": "20:37:46", "level": "3D", "msg": "Cycle #033 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "20:37:49", "level": "3D", "msg": "Cycle #034 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (ALL)..."}
+{"ts": "20:37:51", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 5.033s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "20:37:53", "level": "OK", "msg": "Siegert ALL (cuda, 2.517s): fit=1.39e-14 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t', '3_X33_P5': '1 - 729*t', '15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)', 'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "20:37:55", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.808s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "20:37:57", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.615s) -> cert_sigmoid_nd_siegert_aesz_ee35109f.lean"}
+{"ts": "20:37:57", "level": "MCP", "msg": "Cycle #035 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,1,2)..."}
+{"ts": "20:37:59", "level": "OK", "msg": "NOVEL F17 (-3,1,2) (cuda, 2.0s): ['-48/19', '56/19', '0', '-8/19'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:38:04", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,1,2) verified=True (3.806s) -> cert_sigmoid_nn_f32c7120.lean"}
+{"ts": "20:38:07", "level": "2D", "msg": "Cycle #036 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=5, s=7)..."}
+{"ts": "20:38:10", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=5,s=7) verified=True (3.553s) -> cert_sigmoid_nd_wall2_fiber_06e39269.lean"}
+{"ts": "20:38:13", "level": "3D", "msg": "Cycle #037 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "20:38:18", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 4.933s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "20:38:21", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.519s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "20:38:24", "level": "1D", "msg": "Cycle #038 -> [STREAM A NOVEL] Blind K3 ODE (alpha=5/4)..."}
+{"ts": "20:38:26", "level": "OK", "msg": "NOVEL \u03b1=5/4 (cuda, 2.111s): ['1', '-139/4', '-5421/16', '59319/64'] | fit=3.96e-15 | EXACT=True"}
+{"ts": "20:38:30", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=5/4 verified=True (3.455s) -> cert_sigmoid_nn_98a7770c.lean"}
+{"ts": "20:38:33", "level": "MCP", "msg": "Cycle #039 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,1,3)..."}
+{"ts": "20:38:35", "level": "OK", "msg": "NOVEL F17 (-3,1,3) (cuda, 2.057s): ['-24/7', '24/7', '8/21', '-8/21'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:38:39", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,1,3) verified=True (2.807s) -> cert_sigmoid_nn_feab5ad0.lean"}
+{"ts": "20:38:41", "level": "2D", "msg": "Cycle #040 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=7, s=6)..."}
+{"ts": "20:38:44", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=7,s=6) verified=True (3.251s) -> cert_sigmoid_nd_wall2_fiber_5674a608.lean"}
+{"ts": "20:38:47", "level": "3D", "msg": "Cycle #041 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "20:38:52", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 4.956s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "20:38:55", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.33s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "20:38:58", "level": "1D", "msg": "Cycle #042 -> [STREAM A NOVEL] Blind K3 ODE (alpha=7/2)..."}
+{"ts": "20:39:00", "level": "OK", "msg": "NOVEL \u03b1=7/2 (cuda, 2.009s): ['1', '-163', '5379', '-35937'] | fit=1.05e-15 | EXACT=True"}
+{"ts": "20:39:04", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=7/2 verified=True (3.583s) -> cert_sigmoid_nn_fee30b6d.lean"}
+{"ts": "20:39:07", "level": "MCP", "msg": "Cycle #043 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-3,2,3)..."}
+{"ts": "20:39:09", "level": "OK", "msg": "NOVEL F17 (-3,2,3) (cuda, 2.147s): ['-48/7', '24/7', '16/21', '-8/21'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:39:14", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-3,2,3) verified=True (3.848s) -> cert_sigmoid_nn_038f86bb.lean"}
+{"ts": "20:39:16", "level": "2D", "msg": "Cycle #044 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=9, s=5)..."}
+{"ts": "20:39:20", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=9,s=5) verified=True (3.742s) -> cert_sigmoid_nd_wall2_fiber_cbd424ca.lean"}
+{"ts": "20:39:23", "level": "3D", "msg": "Cycle #045 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "20:39:28", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 4.968s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "20:39:32", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.835s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "20:39:34", "level": "1D", "msg": "Cycle #046 -> [STREAM A NOVEL] Blind K3 ODE (alpha=8)..."}
+{"ts": "20:39:36", "level": "INFO", "msg": "NOVEL \u03b1=8 (cuda, 2.024s): ['1', '-784', '188160', '-79031808007/5717'] | fit=2.89e-15 | EXACT=False"}
+{"ts": "20:39:40", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=8 verified=True (2.9s) -> cert_sigmoid_nn_ce59ebb9.lean"}
+{"ts": "20:39:43", "level": "MCP", "msg": "Cycle #047 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-2,-1,3)..."}
+{"ts": "20:39:45", "level": "OK", "msg": "NOVEL F17 (-2,-1,3) (cuda, 2.157s): ['48/19', '56/19', '0', '-8/19'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:39:49", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-2,-1,3) verified=True (3.272s) -> cert_sigmoid_nn_e8bf34f9.lean"}
+{"ts": "20:39:52", "level": "2D", "msg": "Cycle #048 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=11, s=4)..."}
+{"ts": "20:39:55", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=11,s=4) verified=True (3.303s) -> cert_sigmoid_nd_wall2_fiber_849aac36.lean"}
+{"ts": "20:39:58", "level": "3D", "msg": "Cycle #049 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "20:40:03", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 4.954s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "20:40:06", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.415s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "20:40:08", "level": "1D", "msg": "Cycle #050 -> [STREAM A NOVEL] Blind K3 ODE (alpha=1/9)..."}
+{"ts": "20:40:11", "level": "INFO", "msg": "NOVEL \u03b1=1/9 (cuda, 2.079s): ['1', '-436/27', '-2081962/8083', '20652134/5089'] | fit=3.27e-13 | EXACT=False"}
+{"ts": "20:40:15", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=1/9 verified=True (3.238s) -> cert_sigmoid_nn_495094a0.lean"}
+{"ts": "20:40:17", "level": "MCP", "msg": "Cycle #051 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-2,0,3)..."}
+{"ts": "20:40:20", "level": "OK", "msg": "NOVEL F17 (-2,0,3) (cuda, 2.122s): ['0', '8/3', '4/9', '-4/9'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:40:24", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-2,0,3) verified=True (3.496s) -> cert_sigmoid_nn_8e4006ea.lean"}
+{"ts": "20:40:27", "level": "2D", "msg": "Cycle #052 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=13, s=3)..."}
+{"ts": "20:40:29", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=13,s=3) verified=True (2.718s) -> cert_sigmoid_nd_wall2_fiber_2fd72c75.lean"}
+{"ts": "20:40:32", "level": "3D", "msg": "Cycle #053 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "20:40:37", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 4.995s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "20:40:40", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.314s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "20:40:43", "level": "1D", "msg": "Cycle #054 -> [STREAM A NOVEL] Blind K3 ODE (alpha=3/7)..."}
+{"ts": "20:40:45", "level": "INFO", "msg": "NOVEL \u03b1=3/7 (cuda, 2.02s): ['1', '-892/49', '-1660398/5975', '15200205/4273'] | fit=3.88e-13 | EXACT=False"}
+{"ts": "20:40:49", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=3/7 verified=True (2.866s) -> cert_sigmoid_nn_e6f05e5c.lean"}
+{"ts": "20:40:51", "level": "MCP", "msg": "Cycle #055 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-2,1,3)..."}
+{"ts": "20:40:53", "level": "OK", "msg": "NOVEL F17 (-2,1,3) (cuda, 1.984s): ['-48/17', '40/17', '16/17', '-8/17'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:40:58", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-2,1,3) verified=True (3.423s) -> cert_sigmoid_nn_153fd346.lean"}
+{"ts": "20:41:00", "level": "2D", "msg": "Cycle #056 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=1, s=10)..."}
+{"ts": "20:41:04", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=1,s=10) verified=True (3.57s) -> cert_sigmoid_nd_wall2_fiber_a3b2bf77.lean"}
+{"ts": "20:41:06", "level": "3D", "msg": "Cycle #057 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "20:41:11", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 4.961s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "20:41:15", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.889s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "20:41:18", "level": "1D", "msg": "Cycle #058 -> [STREAM A NOVEL] Blind K3 ODE (alpha=7/3)..."}
+{"ts": "20:41:20", "level": "OK", "msg": "NOVEL \u03b1=7/3 (cuda, 1.947s): ['1', '-244/3', '12688/27', '-140608/729'] | fit=4.05e-16 | EXACT=True"}
+{"ts": "20:41:24", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=7/3 verified=True (3.488s) -> cert_sigmoid_nn_a6fbbfb6.lean"}
+{"ts": "20:41:27", "level": "MCP", "msg": "Cycle #059 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-2,2,3)..."}
+{"ts": "20:41:29", "level": "OK", "msg": "NOVEL F17 (-2,2,3) (cuda, 2.197s): ['-6', '2', '3/2', '-1/2'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:41:33", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-2,2,3) verified=True (3.443s) -> cert_sigmoid_nn_0d58b819.lean"}
+{"ts": "20:41:36", "level": "2D", "msg": "Cycle #060 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=3, s=9)..."}
+{"ts": "20:41:39", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=3,s=9) verified=True (3.286s) -> cert_sigmoid_nd_wall2_fiber_4fc1f1d5.lean"}
+{"ts": "20:41:42", "level": "3D", "msg": "Cycle #061 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "20:41:47", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 4.967s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "20:41:51", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.914s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "20:41:53", "level": "1D", "msg": "Cycle #062 -> [STREAM A NOVEL] Blind K3 ODE (alpha=9)..."}
+{"ts": "20:41:55", "level": "INFO", "msg": "NOVEL \u03b1=9 (cuda, 2.242s): ['1', '-988', '304304', '-156141590545/5344'] | fit=2.71e-15 | EXACT=False"}
+{"ts": "20:42:00", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=9 verified=True (3.433s) -> cert_sigmoid_nn_4147169c.lean"}
+{"ts": "20:42:03", "level": "MCP", "msg": "Cycle #063 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-1,0,3)..."}
+{"ts": "20:42:05", "level": "OK", "msg": "NOVEL F17 (-1,0,3) (cuda, 2.067s): ['0', '8/5', '16/15', '-8/15'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:42:09", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-1,0,3) verified=True (3.553s) -> cert_sigmoid_nn_3f297545.lean"}
+{"ts": "20:42:12", "level": "2D", "msg": "Cycle #064 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=5, s=8)..."}
+{"ts": "20:42:15", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=5,s=8) verified=True (3.435s) -> cert_sigmoid_nd_wall2_fiber_dbab5fd5.lean"}
+{"ts": "20:42:18", "level": "3D", "msg": "Cycle #065 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "20:42:23", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 4.767s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "20:42:26", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.728s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "20:42:29", "level": "1D", "msg": "Cycle #066 -> [STREAM A NOVEL] Blind K3 ODE (alpha=1/10)..."}
+{"ts": "20:42:31", "level": "INFO", "msg": "NOVEL \u03b1=1/10 (cuda, 2.071s): ['1', '-403/25', '-2478332/9633', '34234369/8421'] | fit=3.26e-13 | EXACT=False"}
+{"ts": "20:42:35", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=1/10 verified=True (3.135s) -> cert_sigmoid_nn_63020d23.lean"}
+{"ts": "20:42:38", "level": "MCP", "msg": "Cycle #067 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-1,1,3)..."}
+{"ts": "20:42:40", "level": "OK", "msg": "NOVEL F17 (-1,1,3) (cuda, 2.153s): ['-24/13', '8/13', '24/13', '-8/13'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:42:44", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-1,1,3) verified=True (3.355s) -> cert_sigmoid_nn_b017d205.lean"}
+{"ts": "20:42:47", "level": "2D", "msg": "Cycle #068 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=7, s=7)..."}
+{"ts": "20:42:50", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=7,s=7) verified=True (3.442s) -> cert_sigmoid_nd_wall2_fiber_4be22239.lean"}
+{"ts": "20:42:53", "level": "3D", "msg": "Cycle #069 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "20:42:58", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 5.081s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "20:43:01", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.531s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "20:43:04", "level": "1D", "msg": "Cycle #070 -> [STREAM A NOVEL] Blind K3 ODE (alpha=2/9)..."}
+{"ts": "20:43:06", "level": "INFO", "msg": "NOVEL \u03b1=2/9 (cuda, 1.993s): ['1', '-448/27', '-1933754/7375', '27690215/7017'] | fit=3.40e-13 | EXACT=False"}
+{"ts": "20:43:10", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=2/9 verified=True (3.222s) -> cert_sigmoid_nn_16150d61.lean"}
+{"ts": "20:43:13", "level": "MCP", "msg": "Cycle #071 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-1,2,3)..."}
+{"ts": "20:43:15", "level": "OK", "msg": "NOVEL F17 (-1,2,3) (cuda, 2.185s): ['-48/11', '-8/11', '32/11', '-8/11'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:43:19", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-1,2,3) verified=True (3.143s) -> cert_sigmoid_nn_219e7d96.lean"}
+{"ts": "20:43:22", "level": "2D", "msg": "Cycle #072 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=9, s=6)..."}
+{"ts": "20:43:25", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=9,s=6) verified=True (3.52s) -> cert_sigmoid_nd_wall2_fiber_00aaf2e2.lean"}
+{"ts": "20:43:28", "level": "3D", "msg": "Cycle #073 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "20:43:33", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 4.927s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "20:43:36", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.435s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "20:43:39", "level": "1D", "msg": "Cycle #074 -> [STREAM A NOVEL] Blind K3 ODE (alpha=3/8)..."}
+{"ts": "20:43:41", "level": "INFO", "msg": "NOVEL \u03b1=3/8 (cuda, 1.97s): ['1', '-283/16', '-69901/256', '36742268/9987'] | fit=3.70e-13 | EXACT=False"}
+{"ts": "20:43:45", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=3/8 verified=True (3.237s) -> cert_sigmoid_nn_fe7cf5d3.lean"}
+{"ts": "20:43:48", "level": "MCP", "msg": "Cycle #075 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(0,1,3)..."}
+{"ts": "20:43:50", "level": "OK", "msg": "NOVEL F17 (0,1,3) (cuda, 2.262s): ['0', '-8/3', '32/9', '-8/9'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "20:43:55", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (0,1,3) verified=True (3.534s) -> cert_sigmoid_nn_270251c6.lean"}
+{"ts": "20:43:57", "level": "2D", "msg": "Cycle #076 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=11, s=5)..."}
+{"ts": "20:44:00", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=11,s=5) verified=True (3.39s) -> cert_sigmoid_nd_wall2_fiber_b235ae51.lean"}
+{"ts": "20:44:03", "level": "3D", "msg": "Cycle #077 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "20:44:08", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 4.897s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "22:36:28", "level": "3D", "msg": "Cycle #001 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "22:36:28", "level": "INFO", "msg": "CLOSED-LOOP NON-REPEATING Observatory v3.3 LIVE -> http://127.0.0.1:8089 (Graph: /graph)"}
+{"ts": "22:36:34", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 6.031s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "22:36:37", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.301s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "22:36:40", "level": "1D", "msg": "Cycle #002 -> [STREAM A NOVEL] Blind K3 ODE (alpha=4/7)..."}
+{"ts": "22:36:42", "level": "INFO", "msg": "NOVEL \u03b1=4/7 (cuda, 1.981s): ['1', '-976/49', '-762719/2606', '20155246/6353'] | fit=4.42e-13 | EXACT=False"}
+{"ts": "22:36:46", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=4/7 verified=True (3.328s) -> cert_sigmoid_nn_0d15c83b.lean"}
+{"ts": "22:36:48", "level": "MCP", "msg": "Cycle #003 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(0,2,3)..."}
+{"ts": "22:36:51", "level": "OK", "msg": "NOVEL F17 (0,2,3) (cuda, 2.021s): ['0', '-8', '20/3', '-4/3'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:36:55", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (0,2,3) verified=True (2.98s) -> cert_sigmoid_nn_a8dab4bc.lean"}
+{"ts": "22:36:57", "level": "2D", "msg": "Cycle #004 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=13, s=4)..."}
+{"ts": "22:37:00", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=13,s=4) verified=True (3.07s) -> cert_sigmoid_nd_wall2_fiber_15dadffe.lean"}
+{"ts": "22:37:03", "level": "3D", "msg": "Cycle #005 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "22:37:08", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 4.882s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "22:37:11", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.625s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "22:37:14", "level": "1D", "msg": "Cycle #006 -> [STREAM A NOVEL] Blind K3 ODE (alpha=5/6)..."}
+{"ts": "22:37:16", "level": "INFO", "msg": "NOVEL \u03b1=5/6 (cuda, 1.968s): ['1', '-73/3', '-8687/27', '15247337/6596'] | fit=6.41e-13 | EXACT=False"}
+{"ts": "22:37:20", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=5/6 verified=True (3.278s) -> cert_sigmoid_nn_08ff0128.lean"}
+{"ts": "22:37:23", "level": "MCP", "msg": "Cycle #007 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(1,2,3)..."}
+{"ts": "22:37:25", "level": "OK", "msg": "NOVEL F17 (1,2,3) (cuda, 2.073s): ['48', '-88', '48', '-8'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:37:29", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (1,2,3) verified=True (3.602s) -> cert_sigmoid_nn_1005d442.lean"}
+{"ts": "22:37:32", "level": "2D", "msg": "Cycle #008 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=15, s=3)..."}
+{"ts": "22:37:36", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=15,s=3) verified=True (3.717s) -> cert_sigmoid_nd_wall2_fiber_05465733.lean"}
+{"ts": "22:37:38", "level": "3D", "msg": "Cycle #009 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "22:37:43", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 4.923s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "22:37:46", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.391s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "22:37:49", "level": "1D", "msg": "Cycle #010 -> [STREAM A NOVEL] Blind K3 ODE (alpha=6/5)..."}
+{"ts": "22:37:51", "level": "INFO", "msg": "NOVEL \u03b1=6/5 (cuda, 1.896s): ['1', '-832/25', '-212992/625', '8995809/8378'] | fit=3.80e-15 | EXACT=False"}
+{"ts": "22:37:55", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=6/5 verified=True (3.218s) -> cert_sigmoid_nn_ed18ced8.lean"}
+{"ts": "22:37:58", "level": "MCP", "msg": "Cycle #011 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-3,-2)..."}
+{"ts": "22:38:00", "level": "OK", "msg": "NOVEL F17 (-4,-3,-2) (cuda, 2.066s): ['96/7', '104/7', '36/7', '4/7'] | R1+R3=True | fit=2.69e-08"}
+{"ts": "22:38:04", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-3,-2) verified=True (3.217s) -> cert_sigmoid_nn_1434cba6.lean"}
+{"ts": "22:38:07", "level": "2D", "msg": "Cycle #012 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=1, s=11)..."}
+{"ts": "22:38:10", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=1,s=11) verified=True (3.228s) -> cert_sigmoid_nd_wall2_fiber_782bfd3e.lean"}
+{"ts": "22:38:12", "level": "3D", "msg": "Cycle #013 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "22:38:17", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 4.969s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "22:38:21", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.557s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "22:38:57", "level": "3D", "msg": "Cycle #001 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "22:38:57", "level": "INFO", "msg": "CLOSED-LOOP NON-REPEATING Observatory v3.3 LIVE -> http://127.0.0.1:8089 (Graph: /graph)"}
+{"ts": "22:39:02", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 4.787s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "22:39:06", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.568s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "22:39:08", "level": "1D", "msg": "Cycle #002 -> [STREAM A NOVEL] Blind K3 ODE (alpha=7/4)..."}
+{"ts": "22:39:10", "level": "INFO", "msg": "NOVEL \u03b1=7/4 (cuda, 2.008s): ['1', '-211/4', '-3165/16', '527291/9999'] | fit=7.65e-15 | EXACT=False"}
+{"ts": "22:39:15", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=7/4 verified=True (3.619s) -> cert_sigmoid_nn_a65b4cee.lean"}
+{"ts": "22:39:18", "level": "MCP", "msg": "Cycle #003 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-3,-1)..."}
+{"ts": "22:39:20", "level": "OK", "msg": "NOVEL F17 (-4,-3,-1) (cuda, 2.132s): ['96/7', '152/7', '64/7', '8/7'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:39:24", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-3,-1) verified=True (3.565s) -> cert_sigmoid_nn_817f5e46.lean"}
+{"ts": "22:39:27", "level": "2D", "msg": "Cycle #004 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=3, s=10)..."}
+{"ts": "22:39:30", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=3,s=10) verified=True (3.295s) -> cert_sigmoid_nd_wall2_fiber_855277c7.lean"}
+{"ts": "22:39:33", "level": "3D", "msg": "Cycle #005 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "22:39:37", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 4.769s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "22:39:41", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.402s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "22:39:43", "level": "1D", "msg": "Cycle #006 -> [STREAM A NOVEL] Blind K3 ODE (alpha=8/3)..."}
+{"ts": "22:39:45", "level": "INFO", "msg": "NOVEL \u03b1=8/3 (cuda, 1.944s): ['1', '-304/3', '34048/27', '-17915241/9296'] | fit=9.35e-16 | EXACT=False"}
+{"ts": "22:39:50", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=8/3 verified=True (3.272s) -> cert_sigmoid_nn_635bc135.lean"}
+{"ts": "22:39:52", "level": "MCP", "msg": "Cycle #007 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-3,1)..."}
+{"ts": "22:39:54", "level": "OK", "msg": "NOVEL F17 (-4,-3,1) (cuda, 2.123s): ['96/7', '-40/7', '-48/7', '-8/7'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:39:59", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-3,1) verified=True (3.572s) -> cert_sigmoid_nn_4a45e46a.lean"}
+{"ts": "22:40:01", "level": "2D", "msg": "Cycle #008 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=5, s=9)..."}
+{"ts": "22:40:05", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=5,s=9) verified=True (3.37s) -> cert_sigmoid_nd_wall2_fiber_a6ec004b.lean"}
+{"ts": "22:40:07", "level": "3D", "msg": "Cycle #009 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "22:40:12", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 4.893s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "22:40:16", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.726s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "22:40:18", "level": "1D", "msg": "Cycle #010 -> [STREAM A NOVEL] Blind K3 ODE (alpha=9/2)..."}
+{"ts": "22:40:20", "level": "OK", "msg": "NOVEL \u03b1=9/2 (cuda, 1.866s): ['1', '-259', '16835', '-274625'] | fit=1.72e-15 | EXACT=True"}
+{"ts": "22:40:25", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=9/2 verified=True (3.247s) -> cert_sigmoid_nn_ba334f46.lean"}
+{"ts": "22:40:27", "level": "MCP", "msg": "Cycle #011 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-3,2)..."}
+{"ts": "22:40:29", "level": "OK", "msg": "NOVEL F17 (-4,-3,2) (cuda, 2.028s): ['96/7', '8/7', '-20/7', '-4/7'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:40:34", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-3,2) verified=True (3.324s) -> cert_sigmoid_nn_93300b34.lean"}
+{"ts": "22:40:36", "level": "2D", "msg": "Cycle #012 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=7, s=8)..."}
+{"ts": "22:40:40", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=7,s=8) verified=True (3.537s) -> cert_sigmoid_nd_wall2_fiber_b7581d1b.lean"}
+{"ts": "22:40:42", "level": "3D", "msg": "Cycle #013 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "22:40:47", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 4.968s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "22:40:51", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.445s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "22:40:53", "level": "1D", "msg": "Cycle #014 -> [STREAM A NOVEL] Blind K3 ODE (alpha=10)..."}
+{"ts": "22:40:55", "level": "INFO", "msg": "NOVEL \u03b1=10 (cuda, 1.91s): ['1', '-1216', '4669440001/10000', '-487581548608/8611'] | fit=2.68e-15 | EXACT=False"}
+{"ts": "22:40:59", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=10 verified=True (2.948s) -> cert_sigmoid_nn_db3828d5.lean"}
+{"ts": "22:41:01", "level": "MCP", "msg": "Cycle #015 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-3,3)..."}
+{"ts": "22:41:03", "level": "OK", "msg": "NOVEL F17 (-4,-3,3) (cuda, 1.916s): ['96/7', '24/7', '-32/21', '-8/21'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:41:08", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-3,3) verified=True (3.299s) -> cert_sigmoid_nn_11a9cf8a.lean"}
+{"ts": "22:41:10", "level": "2D", "msg": "Cycle #016 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=9, s=7)..."}
+{"ts": "22:41:14", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=9,s=7) verified=True (3.471s) -> cert_sigmoid_nd_wall2_fiber_5dc0b898.lean"}
+{"ts": "22:41:16", "level": "3D", "msg": "Cycle #017 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "22:41:21", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 5.032s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "22:41:25", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.605s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "22:41:27", "level": "1D", "msg": "Cycle #018 -> [STREAM A NOVEL] Blind K3 ODE (alpha=1/11)..."}
+{"ts": "22:41:29", "level": "INFO", "msg": "NOVEL \u03b1=1/11 (cuda, 2.007s): ['1', '-1948/121', '-1031560/4013', '23744183/5833'] | fit=3.25e-13 | EXACT=False"}
+{"ts": "22:41:34", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=1/11 verified=True (3.457s) -> cert_sigmoid_nn_733c75e1.lean"}
+{"ts": "22:41:36", "level": "MCP", "msg": "Cycle #019 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-3,4)..."}
+{"ts": "22:41:39", "level": "OK", "msg": "NOVEL F17 (-4,-3,4) (cuda, 2.174s): ['96/7', '32/7', '-6/7', '-2/7'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:41:43", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-3,4) verified=True (3.067s) -> cert_sigmoid_nn_d0c60340.lean"}
+{"ts": "22:41:45", "level": "2D", "msg": "Cycle #020 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=11, s=6)..."}
+{"ts": "22:41:49", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=11,s=6) verified=True (3.432s) -> cert_sigmoid_nd_wall2_fiber_e7a289fd.lean"}
+{"ts": "22:41:51", "level": "3D", "msg": "Cycle #021 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "22:41:57", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 5.258s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "22:42:01", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.901s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "22:42:03", "level": "1D", "msg": "Cycle #022 -> [STREAM A NOVEL] Blind K3 ODE (alpha=5/7)..."}
+{"ts": "22:42:05", "level": "INFO", "msg": "NOVEL \u03b1=5/7 (cuda, 2.08s): ['1', '-1084/49', '-757823/2454', '10741556/3949'] | fit=5.29e-13 | EXACT=False"}
+{"ts": "22:42:10", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=5/7 verified=True (3.479s) -> cert_sigmoid_nn_16f1706b.lean"}
+{"ts": "22:42:12", "level": "MCP", "msg": "Cycle #023 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-2,-1)..."}
+{"ts": "22:42:14", "level": "OK", "msg": "NOVEL F17 (-4,-2,-1) (cuda, 2.288s): ['32', '56', '28', '4'] | R1+R3=True | fit=2.77e-08"}
+{"ts": "22:42:19", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-2,-1) verified=True (3.754s) -> cert_sigmoid_nn_a6161703.lean"}
+{"ts": "22:42:22", "level": "2D", "msg": "Cycle #024 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=13, s=5)..."}
+{"ts": "22:42:25", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=13,s=5) verified=True (3.366s) -> cert_sigmoid_nd_wall2_fiber_7884a786.lean"}
+{"ts": "22:42:28", "level": "3D", "msg": "Cycle #025 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "22:42:33", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 4.914s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "22:42:36", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.279s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "22:42:38", "level": "1D", "msg": "Cycle #026 -> [STREAM A NOVEL] Blind K3 ODE (alpha=7/5)..."}
+{"ts": "22:42:40", "level": "INFO", "msg": "NOVEL \u03b1=7/5 (cuda, 2.008s): ['1', '-988/25', '-201552/625', '245589/452'] | fit=5.20e-15 | EXACT=False"}
+{"ts": "22:42:45", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=7/5 verified=True (3.303s) -> cert_sigmoid_nn_15e81c30.lean"}
+{"ts": "22:42:47", "level": "MCP", "msg": "Cycle #027 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-2,0)..."}
+{"ts": "22:42:49", "level": "OK", "msg": "NOVEL F17 (-4,-2,0) (cuda, 2.171s): ['0', '-16', '-12', '-2'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:42:54", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-2,0) verified=True (3.251s) -> cert_sigmoid_nn_f73be5d4.lean"}
+{"ts": "22:42:56", "level": "2D", "msg": "Cycle #028 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=15, s=4)..."}
+{"ts": "22:43:00", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=15,s=4) verified=True (3.57s) -> cert_sigmoid_nd_wall2_fiber_81f44b88.lean"}
+{"ts": "22:43:02", "level": "3D", "msg": "Cycle #029 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "22:43:07", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 5.001s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "22:43:10", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (2.763s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "22:43:13", "level": "1D", "msg": "Cycle #030 -> [STREAM A NOVEL] Blind K3 ODE (alpha=11)..."}
+{"ts": "22:43:15", "level": "INFO", "msg": "NOVEL \u03b1=11 (cuda, 2.051s): ['1', '-1468', '6789858193/9883', '-825561030657/8054'] | fit=2.62e-15 | EXACT=False"}
+{"ts": "22:43:19", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=11 verified=True (3.373s) -> cert_sigmoid_nn_fd64fc8e.lean"}
+{"ts": "22:43:22", "level": "MCP", "msg": "Cycle #031 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-2,1)..."}
+{"ts": "22:43:24", "level": "OK", "msg": "NOVEL F17 (-4,-2,1) (cuda, 1.956s): ['32/5', '-8/5', '-4', '-4/5'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:43:28", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-2,1) verified=True (3.049s) -> cert_sigmoid_nn_070d1ebb.lean"}
+{"ts": "22:43:30", "level": "2D", "msg": "Cycle #032 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=17, s=3)..."}
+{"ts": "22:43:34", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=17,s=3) verified=True (3.916s) -> cert_sigmoid_nd_wall2_fiber_ee51040d.lean"}
+{"ts": "22:43:37", "level": "3D", "msg": "Cycle #033 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "22:43:42", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 4.99s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "22:43:45", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.628s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "22:43:48", "level": "1D", "msg": "Cycle #034 -> [STREAM A NOVEL] Blind K3 ODE (alpha=1/12)..."}
+{"ts": "22:43:50", "level": "INFO", "msg": "NOVEL \u03b1=1/12 (cuda, 1.984s): ['1', '-193/12', '-2527507/9839', '40042113/9827'] | fit=3.24e-13 | EXACT=False"}
+{"ts": "22:43:56", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=1/12 verified=True (4.542s) -> cert_sigmoid_nn_e5ae46e9.lean"}
+{"ts": "22:43:58", "level": "MCP", "msg": "Cycle #035 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-2,2)..."}
+{"ts": "22:44:00", "level": "OK", "msg": "NOVEL F17 (-4,-2,2) (cuda, 2.307s): ['8', '2', '-2', '-1/2'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:44:05", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-2,2) verified=True (3.463s) -> cert_sigmoid_nn_014479f5.lean"}
+{"ts": "22:44:08", "level": "2D", "msg": "Cycle #036 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=1, s=12)..."}
+{"ts": "22:44:12", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=1,s=12) verified=True (3.937s) -> cert_sigmoid_nd_wall2_fiber_9ae108ec.lean"}
+{"ts": "22:44:14", "level": "3D", "msg": "Cycle #037 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}
+{"ts": "22:44:17", "level": "OK", "msg": "Siegert AESZ_3_X33_P5 (cuda, 2.708s): fit=1.15e-14 | EXACT=True | {'3_X33_P5': '1 - 729*t'}"}
+{"ts": "22:44:20", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.594s) -> cert_sigmoid_nd_siegert_aesz_c2b25dc0.lean"}
+{"ts": "22:44:23", "level": "1D", "msg": "Cycle #038 -> [STREAM A NOVEL] Blind K3 ODE (alpha=2/11)..."}
+{"ts": "22:44:25", "level": "INFO", "msg": "NOVEL \u03b1=2/11 (cuda, 2.178s): ['1', '-1984/121', '-1352150/5197', '37703488/9437'] | fit=3.34e-13 | EXACT=False"}
+{"ts": "22:44:30", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=2/11 verified=True (3.547s) -> cert_sigmoid_nn_f23b78cf.lean"}
+{"ts": "22:44:32", "level": "MCP", "msg": "Cycle #039 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-2,3)..."}
+{"ts": "22:44:35", "level": "OK", "msg": "NOVEL F17 (-4,-2,3) (cuda, 2.093s): ['96/11', '40/11', '-12/11', '-4/11'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:44:39", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-2,3) verified=True (3.773s) -> cert_sigmoid_nn_467d3c19.lean"}
+{"ts": "22:44:42", "level": "2D", "msg": "Cycle #040 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=3, s=11)..."}
+{"ts": "22:44:45", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=3,s=11) verified=True (3.107s) -> cert_sigmoid_nd_wall2_fiber_06b35e7c.lean"}
+{"ts": "22:44:48", "level": "3D", "msg": "Cycle #041 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_15_deg33_P2xP2)..."}
+{"ts": "22:44:52", "level": "OK", "msg": "Siegert AESZ_15_deg33_P2xP2 (cuda, 4.891s): fit=1.20e-14 | EXACT=True | {'15_deg33_P2xP2': '-(27*t + 1)*(216*t - 1)'}"}
+{"ts": "22:44:56", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.139s) -> cert_sigmoid_nd_siegert_aesz_9a5903fe.lean"}
+{"ts": "22:44:58", "level": "1D", "msg": "Cycle #042 -> [STREAM A NOVEL] Blind K3 ODE (alpha=3/10)..."}
+{"ts": "22:45:00", "level": "INFO", "msg": "NOVEL \u03b1=3/10 (cuda, 1.923s): ['1', '-427/25', '-2595981/9718', '16109998/4211'] | fit=3.56e-13 | EXACT=False"}
+{"ts": "22:45:04", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=3/10 verified=True (2.867s) -> cert_sigmoid_nn_d0a108f7.lean"}
+{"ts": "22:45:07", "level": "MCP", "msg": "Cycle #043 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-2,4)..."}
+{"ts": "22:45:09", "level": "OK", "msg": "NOVEL F17 (-4,-2,4) (cuda, 2.155s): ['64/7', '32/7', '-4/7', '-2/7'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:45:13", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-2,4) verified=True (2.707s) -> cert_sigmoid_nn_3352002c.lean"}
+{"ts": "22:45:15", "level": "2D", "msg": "Cycle #044 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=5, s=10)..."}
+{"ts": "22:45:18", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=5,s=10) verified=True (3.122s) -> cert_sigmoid_nd_wall2_fiber_13528c9c.lean"}
+{"ts": "22:45:21", "level": "3D", "msg": "Cycle #045 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_Mirror_X122_Qsqrt5)..."}
+{"ts": "22:45:26", "level": "OK", "msg": "Siegert AESZ_Mirror_X122_Qsqrt5 (cuda, 5.564s): fit=1.39e-14 | EXACT=True | {'Mirror_X122_Qsqrt5': '-256*t**2 - 176*t + 1'}"}
+{"ts": "22:45:29", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.178s) -> cert_sigmoid_nd_siegert_aesz_7cb76ef9.lean"}
+{"ts": "22:45:32", "level": "1D", "msg": "Cycle #046 -> [STREAM A NOVEL] Blind K3 ODE (alpha=4/9)..."}
+{"ts": "22:45:34", "level": "INFO", "msg": "NOVEL \u03b1=4/9 (cuda, 2.294s): ['1', '-496/27', '-1691834/6055', '24964879/7095'] | fit=3.93e-13 | EXACT=False"}
+{"ts": "22:45:39", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=4/9 verified=True (3.365s) -> cert_sigmoid_nn_5e39699c.lean"}
+{"ts": "22:45:41", "level": "MCP", "msg": "Cycle #047 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-1,0)..."}
+{"ts": "22:45:44", "level": "OK", "msg": "NOVEL F17 (-4,-1,0) (cuda, 2.271s): ['0', '-4', '-5', '-1'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:45:48", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-1,0) verified=True (3.637s) -> cert_sigmoid_nn_526fbf14.lean"}
+{"ts": "22:45:51", "level": "2D", "msg": "Cycle #048 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=7, s=9)..."}
+{"ts": "22:45:55", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=7,s=9) verified=True (3.557s) -> cert_sigmoid_nd_wall2_fiber_2567861d.lean"}
+{"ts": "22:45:57", "level": "3D", "msg": "Cycle #049 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_1_Quintic_X5)..."}
+{"ts": "22:46:02", "level": "OK", "msg": "Siegert AESZ_1_Quintic_X5 (cuda, 5.097s): fit=8.54e-15 | EXACT=True | {'1_Quintic_X5': '1 - 3125*t'}"}
+{"ts": "22:46:06", "level": "LEAN", "msg": "Lean 4 Siegert AESZ verified=True (3.398s) -> cert_sigmoid_nd_siegert_aesz_a66f9eee.lean"}
+{"ts": "22:46:08", "level": "1D", "msg": "Cycle #050 -> [STREAM A NOVEL] Blind K3 ODE (alpha=5/8)..."}
+{"ts": "22:46:10", "level": "INFO", "msg": "NOVEL \u03b1=5/8 (cuda, 2.052s): ['1', '-331/16', '-76461/256', '27276955/9064'] | fit=4.64e-13 | EXACT=False"}
+{"ts": "22:46:14", "level": "LEAN", "msg": "Lean 4 NOVEL \u03b1=5/8 verified=True (3.19s) -> cert_sigmoid_nn_963dddaf.lean"}
+{"ts": "22:46:17", "level": "MCP", "msg": "Cycle #051 -> [STREAM B NOVEL] F17 Joint R1+R2+R3 roots=(-4,-1,1)..."}
+{"ts": "22:46:19", "level": "OK", "msg": "NOVEL F17 (-4,-1,1) (cuda, 2.227s): ['32/13', '8/13', '-32/13', '-8/13'] | R1+R3=True | fit=2.68e-08"}
+{"ts": "22:46:24", "level": "LEAN", "msg": "Lean 4 NOVEL F17 (-4,-1,1) verified=True (3.389s) -> cert_sigmoid_nn_1c401947.lean"}
+{"ts": "22:46:26", "level": "2D", "msg": "Cycle #052 -> [STREAM C NOVEL] Wall-2 p_g=2 O(3) Lutz-Nagell Fiber (k=9, s=8)..."}
+{"ts": "22:46:29", "level": "LEAN", "msg": "Lean 4 NOVEL Wall-2 (k=9,s=8) verified=True (2.982s) -> cert_sigmoid_nd_wall2_fiber_cef42259.lean"}
+{"ts": "22:46:32", "level": "3D", "msg": "Cycle #053 -> [SIEGERT REAL AESZ] tools/call siegert_real_aesz_blind_recover (AESZ_3_X33_P5)..."}

@@ -1,3 +1,540 @@
+name = "cohom_run"
+version = "0.1.0"
+
+[[require]]
+name = "Stacks"
+path = "/home/pat/workspace/weather9_balanced_depth_fork/pint/certified_manifolds_lean/Stacks-012108"
+
+[[require]]
+name = "Weil"
+path = "/home/pat/workspace/weather9_balanced_depth_fork/pint/certified_manifolds_lean/Weil-main"
+
+[[lean_lib]]
+name = "cohom"
+
+[[lean_lib]]
+name = "hodge2"
+[[lean_lib]]
+name = "hodge4"
+
+[[lean_lib]]
+name = "hodge5"
+
+[[lean_lib]]
+name = "hodge7"
+
+[[lean_lib]]
+name = "hodge8"
+
+[[lean_lib]]
+name = "hodge9"
+
+[[lean_lib]]
+name = "hodge11"
+
+[[lean_lib]]
+name = "hodge12"
+
+[[lean_lib]]
+name = "hodge13"
+
+[[lean_lib]]
+name = "hodge14"
+
+[[lean_lib]]
+name = "hodge15"
+
+[[lean_lib]]
+name = "hodge16"
+
+[[lean_lib]]
+name = "hodge18"
+
+[[lean_lib]]
+name = "hodge19"
+
+[[lean_lib]]
+name = "hodge20"
+
+[[lean_lib]]
+name = "hodge21"
+
+[[lean_lib]]
+name = "hodge22"
+
+[[lean_lib]]
+name = "mono"
+
+[[lean_lib]]
+name = "hodge23"
+
+[[lean_lib]]
+name = "hodge24"
+
+[[lean_lib]]
+name = "hodge25"
+
+[[lean_lib]]
+name = "hodge26"
+[[lean_lib]]
+name = "hodge27"
+[[lean_lib]]
+name = "hodge28"
+[[lean_lib]]
+name = "hodge29"
+[[lean_lib]]
+name = "hodge30"
+[[lean_lib]]
+name = "hodge31"
+[[lean_lib]]
+name = "hodge32"
+[[lean_lib]]
+name = "hodge34"
+[[lean_lib]]
+name = "hodge33"
+[[lean_lib]]
+name = "hodge35"
+
+[[lean_lib]]
+name = "hodge37"
+[[lean_lib]]
+name = "hodge38"
+[[lean_lib]]
+name = "hodge40"
+
+[[lean_lib]]
+name = "hodge42"
+
+
+[[lean_lib]]
+name = "hodge43"
+[[lean_lib]]
+name = "hodge44"
+
+
+[[lean_lib]]
+name = "hodge45"
+
+[[lean_lib]]
+name = "hodge46"
+
+[[lean_lib]]
+name = "hodge47"
+[[lean_lib]]
+name = "hodge48"
+
+[[lean_lib]]
+name = "hodge49"
+[[lean_lib]]
+name = "hodge50"
+[[lean_lib]]
+name = "hodge51"
+[[lean_lib]]
+name = "hodge52"
+
+[[lean_lib]]
+name = "hodge53"
+
+[[lean_lib]]
+name = "hodge54"
+
+[[lean_lib]]
+name = "hodge55"
+[[lean_lib]]
+name = "hodge56"
+[[lean_lib]]
+name = "hodge57"
+[[lean_lib]]
+name = "hodge58"
+[[lean_lib]]
+name = "hodge59"
+[[lean_lib]]
+name = "hodge60"
+
+[[lean_lib]]
+name = "hodge61"
+
+[[lean_lib]]
+name = "hodge62"
+
+[[lean_lib]]
+name = "hodge63"
+
+[[lean_lib]]
+name = "hodge64"
+
+[[lean_lib]]
+name = "hodge65"
+
+
+[[lean_lib]]
+name = "hodge66"
+
+[[lean_lib]]
+name = "hodge67"
+
+[[lean_lib]]
+name = "hodge68"
+
+[[lean_lib]]
+name = "hodge69"
+
+[[lean_lib]]
+name = "hodge70"
+
+[[lean_lib]]
+name = "hodge71"
+
+[[lean_lib]]
+name = "hodge72"
+
+[[lean_lib]]
+name = "hodge73"
+
+[[lean_lib]]
+name = "hodge74"
+
+[[lean_lib]]
+name = "hodge79"
+
+[[lean_lib]]
+name = "hodge80"
+
+[[lean_lib]]
+name = "hodge81"
+
+[[lean_lib]]
+name = "hodge82"
+
+[[lean_lib]]
+name = "hodge83"
+
+[[lean_lib]]
+name = "hodge84"
+
+[[lean_lib]]
+name = "hodge85"
+
+[[lean_lib]]
+name = "hodge86"
+
+[[lean_lib]]
+name = "hodge87"
+
+[[lean_lib]]
+name = "hodge88"
+
+[[lean_lib]]
+name = "hodge89"
+
+[[lean_lib]]
+name = "hodge90"
+
+[[lean_lib]]
+name = "hodge91"
+
+[[lean_lib]]
+name = "hodge92"
+
+[[lean_lib]]
+name = "hodge93"
+
+[[lean_lib]]
+name = "hodge94"
+
+[[lean_lib]]
+name = "hodge95"
+
+[[lean_lib]]
+name = "hodge96"
+
+[[lean_lib]]
+name = "hodge97"
+
+[[lean_lib]]
+name = "hodge98"
+
+[[lean_lib]]
+name = "hodge100_graft"
+
+
+
+[[lean_lib]]
+name = "hodge100"
+
+[[lean_lib]]
+name = "hodge101_recon"
+
+[[lean_lib]]
+name = "hodge102_swiss_rouche"
+
+
+[[lean_lib]]
+name = "hodge103"
+
+[[lean_lib]]
+name = "hodge104"
+
+[[lean_lib]]
+name = "hodge105"
+
+[[lean_lib]]
+name = "hodge106"
+
+[[lean_lib]]
+name = "hodge107"
+
+[[lean_lib]]
+name = "hodge108"
+
+[[lean_lib]]
+name = "hodge109"
+
+[[lean_lib]]
+name = "hodge110"
+
+[[lean_lib]]
+name = "hodge111"
+
+[[lean_lib]]
+name = "hodge112"
+
+[[lean_lib]]
+name = "hodge113"
+
+[[lean_lib]]
+name = "hodge114"
+
+[[lean_lib]]
+name = "hodge115"
+
+[[lean_lib]]
+name = "hodge116"
+
+[[lean_lib]]
+name = "hodge117_siegert_pde_weights"
+
+[[lean_lib]]
+name = "hodge118_tower_hodge_bridges"
+
+[[lean_lib]]
+name = "hodge120"
+
+[[lean_lib]]
+name = "hodge121"
+
+[[lean_lib]]
+name = "hodge122"
+
+[[lean_lib]]
+name = "HodgeConjecture"
+srcDir = "oai_math/math-main/lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties"
+globs = ["HodgeConjecture.+"]
+
+
+[[lean_lib]]
+name = "hodge123"
+
+[[lean_lib]]
+name = "hodge124"
+
+[[lean_lib]]
+name = "hodge125"
+[[lean_lib]]
+name = "hodge226"
+
+[[lean_lib]]
+name = "hodge227"
+
+[[lean_lib]]
+name = "hodge228"
+
+
+[[lean_lib]]
+name = "hodge229"
+
+[[lean_lib]]
+name = "hodge230"
+
+[[lean_lib]]
+name = "hodge231"
+
+[[lean_lib]]
+name = "hodge232"
+
+[[lean_lib]]
+name = "hodge233"
+
+[[lean_lib]]
+name = "hodge234"
+
+[[lean_lib]]
+name = "hodge235"
+
+[[lean_lib]]
+name = "hodge236"
+
+[[lean_lib]]
+name = "hodge238"
+
+[[lean_lib]]
+name = "hodge239"
+
+[[lean_lib]]
+name = "hodge240"
+
+[[lean_lib]]
+name = "hodge241"
+
+[[lean_lib]]
+name = "hodge242"
+
+[[lean_lib]]
+name = "hodge243"
+
+[[lean_lib]]
+name = "hodge244"
+
+[[lean_lib]]
+name = "hodge245"
+
+[[lean_lib]]
+name = "hodge246"
+
+[[lean_lib]]
+name = "hodge247"
+
+[[lean_lib]]
+name = "hodge248"
+
+[[lean_lib]]
+name = "hodge249"
+
+[[lean_lib]]
+name = "hodge250"
+
+[[lean_lib]]
+name = "hodge251"
+
+[[lean_lib]]
+name = "hodge252"
+
+[[lean_lib]]
+name = "hodge253"
+
+[[lean_lib]]
+name = "hodge254"
+
+[[lean_lib]]
+name = "hodge255"
+
+[[lean_lib]]
+name = "hodge256"
+
+[[lean_lib]]
+name = "hodge257"
+
+[[lean_lib]]
+name = "hodge258"
+
+[[lean_lib]]
+name = "hodge259"
+
+[[lean_lib]]
+name = "hodge260"
+
+[[lean_lib]]
+name = "hodge261"
+
+[[lean_lib]]
+name = "hodge262"
+
+[[lean_lib]]
+name = "hodge263"
+
+[[lean_lib]]
+name = "hodge264"
 
 [[lean_lib]]
 name = "hodge265"
+
+[[lean_lib]]
+name = "hodge266"
+
+[[lean_lib]]
+name = "hodge267"
+
+[[lean_lib]]
+name = "hodge268"
+
+[[lean_lib]]
+name = "hodge269"
+
+[[lean_lib]]
+name = "hodge270"
+
+[[lean_lib]]
+name = "hodge271"
+
+[[lean_lib]]
+name = "hodge272"
+
+[[lean_lib]]
+name = "hodge273"
+
+[[lean_lib]]
+name = "hodge274"
+
+[[lean_lib]]
+name = "bridge_lemmas"
+
+[[lean_lib]]
+name = "FermatFourfoldHodge"
+
+[[lean_lib]]
+name = "FermatHodgeBridgeCore"
+
+[[lean_lib]]
+name = "hodge275"
+
+[[lean_lib]]
+name = "hodge276"
+
+[[lean_lib]]
+name = "hodge277"
+
+[[lean_lib]]
+name = "hodge278"
+
+[[lean_lib]]
+name = "hodge279"
+
+[[lean_lib]]
+name = "hodge280"
+
+[[lean_lib]]
+name = "hodge282"
+
+[[lean_lib]]
+name = "hodge283"
+
+[[lean_lib]]
+name = "hodge284"
+
+[[lean_lib]]
+name = "hodge285"
+
+[[lean_lib]]
+name = "hodge286"
+
+[[lean_lib]]
+name = "hodge287"
+
+[[lean_lib]]
+name = "hodge288"
+
+[[lean_lib]]
+name = "hodge289"
+
+[[lean_lib]]
+name = "hodge290"
