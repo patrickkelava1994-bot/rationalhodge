@@ -1,0 +1,108 @@
+{
+  "lean": {
+    "hodge235.lean": {
+      "verified": true,
+      "elapsed_sec": 9.688
+    },
+    "hodge236.lean": {
+      "verified": true,
+      "elapsed_sec": 3.321
+    },
+    "hodge238.lean": {
+      "verified": true,
+      "elapsed_sec": 3.238
+    },
+    "hodge239.lean": {
+      "verified": true,
+      "elapsed_sec": 3.699
+    }
+  },
+  "gate5": {
+    "argon_siegert_soma": {
+      "source": "/home/pat/workspace/weather9_balanced_depth_fork/argon_neural_checkpoint.pt",
+      "d_scale": 1024,
+      "n_channels": 64,
+      "dendritic_dim": 134,
+      "top4_gain_int": [
+        375,
+        229,
+        720,
+        1100
+      ],
+      "mean_t_ref_ms": 27.497,
+      "mean_theta": 0.4238
+    },
+    "denom_D": 16,
+    "lockin_threshold_1_over_D": 0.0625,
+    "n_experts_total": 16,
+    "n_poisoned_charts": 8,
+    "active_window_count": 16,
+    "active_expert_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "pruned_poisoned_charts": 0,
+    "learned_offsets": [
+      -1.8352,
+      -1.8027,
+      -1.7912,
+      -1.7723,
+      -1.7321,
+      -1.6698,
+      -1.5837,
+      -1.4664,
+      -1.7457,
+      1.7407,
+      -1.7301,
+      1.8127,
+      -1.6762,
+      1.8397,
+      -0.9746,
+      1.8476
+    ],
+    "learned_lengths": [
+      0.3798,
+      0.5527,
+      0.7995,
+      1.0196,
+      1.1246,
+      1.1469,
+      1.1611,
+      1.164,
+      1.3553,
+      1.2378,
+      1.4029,
+      1.2914,
+      1.4066,
+      1.3616,
+      1.2101,
+      1.4222
+    ],
+    "best_single_chart_width": 0.011403,
+    "hard_conjunctive_max_width": 0.003758,
+    "sound_containment": true,
+    "certified_integer_lockin": true,
+    "recovered_integers": [
+      19,
+      -27,
+      11,
+      -5
+    ],
+    "knowability_wall_detected": false,
+    "knowability_gap_over_threshold": 0.0
+  }
+}
