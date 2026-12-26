@@ -293,7 +293,49 @@ These are actual repository-generated raster visualizations, rather than hand-dr
 
 ![Poncelet-Humbert surface atlas](./poncelet_humbert_surface_atlas.png)
 
-### 7. From candidate to theorem: certificate layers
+### 7. Overlapping chart regions and the conjunctive certificate
+
+The overlapping shapes in a chart sketch can be modeled as admissible coefficient regions. For example, if chart \(e\) gives an interval for each of \(N+1\) coefficients, its box is
+
+$$
+A_e=\prod_{j=0}^{N}[L_{e,j},U_{e,j}]\subseteq\mathbb R^{N+1}.
+$$
+
+For a nonempty set of active charts \(E\), the hard intersection is coordinatewise:
+
+$$
+A_{\cap}=\bigcap_{e\in E}A_e
+=\prod_{j=0}^{N}
+[\max_{e\in E}L_{e,j},\ \min_{e\in E}U_{e,j}].
+$$
+
+This is the precise sense in which the Lean bracket theorem relates to overlapping regions: each region must first be encoded by coefficient bounds. It does **not** formalize arbitrary overlapping manifolds or shapes just because they appear in a drawing.
+
+If a coefficient is known to be an integer multiple \(p_j/D\), and two candidates \(p_j/D\) and \(q_j/D\) both lie in the common interval of width less than \(1/D\), then
+
+$$
+|\frac{p_j}{D}-\frac{q_j}{D}|<\frac1D
+\quad\Longrightarrow\quad
+|p_j-q_j|<1
+\quad\Longrightarrow\quad
+p_j=q_j,
+\qquad D\in\mathbb N,\ D>0.
+$$
+
+![Overlapping chart regions become coefficient intervals and an integer lock-in condition](./docs/conjunctive-chart-certificate.svg)
+
+| Source | Exact connection |
+| --- | --- |
+| [`hodge259.lean`](./hodge259.lean) | `hasDerivAt_splitSigmoidC` and `hasDerivAt_exp_cubic_sigmoid` prove the complex derivative route for \(S_{\beta,\gamma}(z)\) and \(E(z)=\exp(P(S(z)))\). `phase_log_deriv_uniquely_determines_cubic_Pprime` recovers the three coefficients of \(P'\) from three distinct sigmoid values with nonzero slopes. Its rational-map theorems prove a real trapping interval and contraction bound; they do not certify plotted pixels or prove a general complex Julia-set portrait. |
+| [`hodge269.lean`](./hodge269.lean) | Extends the sigmoid calculations to a coupled two-variable map, proves bivariate quadratic uniqueness on a \(3\times3\) grid, and gives a coordinatewise \(n\)-dimensional trapping/contraction result. It is not a theorem about arbitrary chart overlaps. |
+| [`hodge116.lean`](./hodge116.lean) | `conjunctive_fuzzy_bracket_discrete_separation_lock_in` proves finite interval intersection and unique integer lock-in when the shared interval is narrower than \(1/D\). |
+| [`hodge118_tower_hodge_bridges.lean`](./hodge118_tower_hodge_bridges.lean) | `wiggling_taylor_chain_inverse_recenter_and_conjunctive_poly_lock_in` combines exact arbitrary-order Taylor recentering with coefficientwise lock-in across \(M+1\) segments. It includes \(P(z)=(19-27z+11z^2-5z^3)/16\), the same coefficient vector used by the Python MoE demo. |
+| [`hodge100_graft.lean`](./hodge100_graft.lean) | `taylor_graft_recenter_exact` is a standalone arbitrary-order exact recentering identity, useful background for shifted charts. |
+| [`hodge238.lean`](./hodge238.lean) | `duotronics_cigar_gate_exclusion_and_glove_uniqueness_lockin` uses a conjunctive unique-integer lock-in as one gate in a larger witness contract; it is an adjacent application, not the MoE training proof. |
+
+The learnable offsets, lengths, and expert gates live in [`learnable_window_conjunctive_moe.py`](./learnable_window_conjunctive_moe.py), not in these Lean files. Its smooth LogSumExp intersection is an optimization surrogate; the script then thresholds gates and computes hard max/min bounds. The experiment constructs its local brackets using the supplied `true_coeffs`, and the implementation uses floating-point tensors, so it is a demonstration—not a Lean proof of learning, blind recovery, or exact arithmetic. The Lean lock-in theorems prove the conclusion **if** exact interval containment and width hypotheses are supplied. These files are complementary standalone developments; there is no Lean theorem currently composing Hodge259's analytic recovery with the MoE or the interval-lock-in theorem.
+
+### 8. From candidate to theorem: certificate layers
 
 A typical formal proof separates the work into layers:
 
