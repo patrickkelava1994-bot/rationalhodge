@@ -1,0 +1,60 @@
+{
+  "block_V_exact_sum_at_t1": "51/119",
+  "block_V_permutations_identical": true,
+  "block_V_contrast": {
+    "natural": 0.693145,
+    "rearranged_2p1n": 1.039717,
+    "ln2": 0.693147,
+    "3over2_ln2": 1.039721
+  },
+  "block_I_identifier_vector": [
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "block_I_reversion_g": [
+    "0",
+    "1",
+    "0",
+    "1/6",
+    "0",
+    "3/40"
+  ],
+  "block_I_residual_h_tilde": [
+    "-2/45",
+    "0",
+    "-203/25920",
+    "0",
+    "-359/259200",
+    "0",
+    "43/77760",
+    "0",
+    "20809/93312000",
+    "0",
+    "1589/20736000",
+    "0",
+    "1/72000",
+    "0",
+    "47/20480000",
+    "0",
+    "9/40960000",
+    "0",
+    "81/4096000000",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "block_I_identity": "p_v(g) - X = X^7 * h~ exactly over Q",
+  "block_M2_roots": "0 and z^2 = 10 +- 2i*sqrt(5), |z| = 120^(1/4)",
+  "block_M2_windings": {
+    "R=1": 1,
+    "R=4": 5
+  },
+  "block_E_polynomial_bridge_residual": "0 exactly (N=8 and N=16)",
+  "block_E_cot_control_residual_closed_form": "-4*pi*i/(e^(8*y0)-1)",
+  "block_E_y0": 1.2
+}
