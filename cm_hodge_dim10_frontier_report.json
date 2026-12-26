@@ -1,0 +1,1474 @@
+[
+  {
+    "group": "Z/20 (rho=10) [Q(zeta_25)]",
+    "g": 10,
+    "deg_orbits": 0,
+    "orbits": []
+  },
+  {
+    "group": "Z/10 x Z/2 (rho=(5,0)) [Q(zeta_33/44)]",
+    "g": 10,
+    "deg_orbits": 22,
+    "orbits": [
+      {
+        "orbit": 0,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 1,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 2,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          15
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 3,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          9,
+          15,
+          18
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 4,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          15,
+          17
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 5,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 6,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          9,
+          15,
+          17,
+          18
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 7,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          8,
+          15,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 8,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          7,
+          9,
+          15,
+          16,
+          18
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 9,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          9,
+          15,
+          16,
+          17,
+          18
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 10,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          8,
+          9,
+          14,
+          15,
+          17
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 11,
+        "Phi": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          8,
+          14,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 12,
+        "Phi": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9,
+          13,
+          16
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 13,
+        "Phi": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          8,
+          13,
+          15,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 14,
+        "Phi": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          7,
+          9,
+          13,
+          15,
+          18
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 15,
+        "Phi": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          8,
+          13,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 16,
+        "Phi": [
+          0,
+          1,
+          2,
+          4,
+          7,
+          9,
+          13,
+          15,
+          16,
+          18
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 17,
+        "Phi": [
+          0,
+          1,
+          2,
+          4,
+          8,
+          9,
+          13,
+          15,
+          16,
+          17
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 18,
+        "Phi": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          13,
+          14,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 19,
+        "Phi": [
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          9,
+          13,
+          14,
+          18
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 20,
+        "Phi": [
+          0,
+          1,
+          2,
+          5,
+          7,
+          8,
+          13,
+          14,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 21,
+        "Phi": [
+          0,
+          1,
+          2,
+          6,
+          7,
+          8,
+          13,
+          14,
+          15,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      }
+    ]
+  },
+  {
+    "group": "Z/10 x Z/2 (rho=(0,1)) [Q(zeta_33/44)]",
+    "g": 10,
+    "deg_orbits": 22,
+    "orbits": [
+      {
+        "orbit": 0,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 1,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          13,
+          14,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 2,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          13,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 3,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          11,
+          13,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 4,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 5,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          10,
+          13,
+          15,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 6,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          10,
+          13,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 7,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          11,
+          12,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 8,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          11,
+          12,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 9,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          11,
+          13,
+          14,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 10,
+        "Phi": [
+          0,
+          2,
+          4,
+          6,
+          9,
+          11,
+          13,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 11,
+        "Phi": [
+          0,
+          2,
+          4,
+          7,
+          8,
+          10,
+          13,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 12,
+        "Phi": [
+          0,
+          2,
+          4,
+          7,
+          8,
+          11,
+          12,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 13,
+        "Phi": [
+          0,
+          2,
+          4,
+          7,
+          8,
+          11,
+          13,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 14,
+        "Phi": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          10,
+          12,
+          15,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 15,
+        "Phi": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          10,
+          13,
+          14,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 16,
+        "Phi": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          10,
+          13,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 17,
+        "Phi": [
+          0,
+          2,
+          4,
+          7,
+          9,
+          10,
+          13,
+          15,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 18,
+        "Phi": [
+          0,
+          2,
+          5,
+          6,
+          8,
+          11,
+          12,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 19,
+        "Phi": [
+          0,
+          2,
+          5,
+          6,
+          9,
+          10,
+          13,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 20,
+        "Phi": [
+          0,
+          2,
+          5,
+          6,
+          9,
+          10,
+          13,
+          15,
+          16,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      },
+      {
+        "orbit": 21,
+        "Phi": [
+          0,
+          2,
+          5,
+          6,
+          9,
+          11,
+          12,
+          14,
+          17,
+          19
+        ],
+        "mt_rank": 10,
+        "defect": 1,
+        "by_p": {
+          "2": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          },
+          "3": {
+            "exotic": 0,
+            "H_invariant": 0,
+            "reducible": 0,
+            "TRUE_ATOMS": 0,
+            "sample_atoms": []
+          }
+        }
+      }
+    ]
+  }
+]

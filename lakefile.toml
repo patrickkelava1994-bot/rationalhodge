@@ -333,3 +333,24 @@ name = "HodgeConjecture"
 srcDir = "oai_math/math-main/lean/ComparatorChallenges/HodgeConjectureCMAbelianVarieties"
 globs = ["HodgeConjecture.+"]
 
+
+[[lean_lib]]
+name = "hodge123"
+
+[[lean_lib]]
+name = "hodge124"
+
+[[lean_lib]]
+name = "hodge125"
+[[lean_lib]]
+name = "hodge226"
+
+[[lean_lib]]
+name = "hodge227"
+
+[[lean_lib]]
+name = "hodge228"
+
+
+[[lean_lib]]
+name = "hodge229"

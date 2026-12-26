@@ -46,6 +46,19 @@ section ThreeCurveDomination
 def F27_w3 {K : Type*} [CommRing K] (t0 t1 t2 t3 : K) : K :=
   t1 + t0 + t0 ^ 2 * t1 ^ 2 * t3 ^ 2 + t2 * t3 ^ 2 + t2 ^ 4 * t3
 
+private lemma pow_div_pow_bridge {K : Type*} [Field K] (W U : K) (hU : U ≠ 0) :
+    (W ^ 3 / U ^ 2) ^ 18 * U ^ 9 = (W ^ 2 / U) ^ 27 ∧
+    (W ^ 3 / U ^ 2) ^ 9 * U ^ 18 = W ^ 27 := by
+  have h1 : (W ^ 3) ^ 18 = W ^ 54 := by ring
+  have h2 : (U ^ 2) ^ 18 = U ^ 36 := by ring
+  have h3 : (W ^ 2) ^ 27 = W ^ 54 := by ring
+  have h4 : (W ^ 3) ^ 9 = W ^ 27 := by ring
+  have h5 : (U ^ 2) ^ 9 = U ^ 18 := by ring
+  constructor
+  · rw [div_pow, div_pow, h1, h2, h3]
+    field_simp [hU]
+  · rw [div_pow, h4, h5, div_mul_cancel₀ _ (pow_ne_zero 18 hU)]
+
 /-- **Theorem 1 (Exact 100%-Over-`ℚ` Three-Curve Product Domination of `X₂₇³` Wall #3):**
     Over ANY field `K` (`2 ≠ 0`), given ANY nonzero point `(λ, s) ∈ C₁`, `(p, r) ∈ D₁`, `(v, q) ∈ D₂`:
       1. `y_m² = U²⁷ - 4 W²⁷ + 16` (exact 2-curve domination `D₁ × D₂ ⇢ S₂₇`);
@@ -107,24 +120,16 @@ theorem X27_wall3_over_Q_three_curve_product_domination
     rw [h1, hv2, hW27]
     dsimp only [U]
     have h2' : (q ^ 54 - 4) * (r ^ 54 / q ^ 54) = r ^ 54 - 4 * (r ^ 54 / q ^ 54) := by
-      field_simp [hq54_ne]; ring
+      field_simp [hq54_ne]
     rw [h2', hD1]; ring
   -- Step 2: z = zeta^27, Xz = (W^2 / U)^27, and E_z holds
   have hz_eq : z = zeta ^ 27 := by
     have hAC3 : z = (lam ^ 5 * (lam + 1) ^ 3 * s ^ 27) * zeta ^ 27 := by
       dsimp only [z, A]; rw [hC_eq]; dsimp only [t3, t2]; ring
     rw [hAC3, hC1, one_mul]
-  have hXz_pow : Xz = (W ^ 2 / U) ^ 27 := by
-    dsimp only [Xz, zeta]
-    rw [div_pow, div_pow, ← pow_mul, ← pow_mul, ← pow_mul]
-    have hU27 : U ^ 27 ≠ 0 := pow_ne_zero 27 hp
-    have hU36 : U ^ 36 ≠ 0 := pow_ne_zero 36 hp
-    field_simp [hU27, hU36]; ring
+  have hXz_pow : Xz = (W ^ 2 / U) ^ 27 := (pow_div_pow_bridge W U hp).1
   have hEz : Yz ^ 2 = Xz ^ 3 - 4 * z * Xz ^ 2 + 16 * z ^ 2 := by
-    have hzeta9U18 : zeta ^ 9 * U ^ 18 = W ^ 27 := by
-      dsimp only [zeta]; rw [div_pow, ← pow_mul, ← pow_mul]
-      have hU18 : U ^ 18 ≠ 0 := pow_ne_zero 18 hp
-      field_simp [hU18]
+    have hzeta9U18 : zeta ^ 9 * U ^ 18 = W ^ 27 := (pow_div_pow_bridge W U hp).2
     rw [hz_eq]
     dsimp only [Yz, Xz]
     calc (zeta ^ 27 * ym) ^ 2
@@ -137,16 +142,19 @@ theorem X27_wall3_over_Q_three_curve_product_domination
     dsimp only [Xw, Yw]
     have hC6 : C ^ 6 ≠ 0 := pow_ne_zero 6 hC_ne
     apply mul_left_cancel₀ hC6
-    have hL : C ^ 6 * (Yz / C ^ 3) ^ 2 = Yz ^ 2 := by field_simp [hC_ne]; ring
+    have hL : C ^ 6 * (Yz / C ^ 3) ^ 2 = Yz ^ 2 := by field_simp [hC_ne]
     have hR : C ^ 6 * ((Xz / C ^ 2) ^ 3 - 4 * A * C * (Xz / C ^ 2) ^ 2 + 16 * A ^ 2) =
         Xz ^ 3 - 4 * (A * C ^ 3) * Xz ^ 2 + 16 * (A * C ^ 3) ^ 2 := by
-      field_simp [hC_ne]; ring
+      field_simp [hC_ne]
     rw [hL, hR]; exact hEz
+  have h4 : (4 : K) ≠ 0 := by
+    have : (4 : K) = (2 : K) ^ 2 := by norm_num
+    rw [this]; exact pow_ne_zero 2 h2
   have hW_sq : W_inv ^ 2 = s_sol ^ 2 - 4 * u_inv := by
     have hid : W_inv ^ 2 - (s_sol ^ 2 - 4 * u_inv) =
         -(Yw ^ 2 - (Xw ^ 3 - 4 * A * C * Xw ^ 2 + 16 * A ^ 2)) / (4 * A ^ 2 * Xw) := by
       dsimp only [W_inv, s_sol, u_inv]
-      field_simp [h2, hA_ne, hXw_ne]; ring
+      field_simp [h2, h4, hA_ne, hXw_ne]; ring
     have hzero : Yw ^ 2 - (Xw ^ 3 - 4 * A * C * Xw ^ 2 + 16 * A ^ 2) = 0 := sub_eq_zero.mpr hEw
     rw [hzero, neg_zero, zero_div] at hid
     exact sub_eq_zero.mp hid
@@ -155,8 +163,8 @@ theorem X27_wall3_over_Q_three_curve_product_domination
     have hprod : t0 * t1 = u_inv := by
       dsimp only [t0, t1]
       have hp1 : (s_sol + W_inv) / 2 * ((s_sol - W_inv) / 2) = (s_sol ^ 2 - W_inv ^ 2) / 4 := by
-        field_simp [h2]; ring
-      rw [hp1, hW_sq]; field_simp [h2]; ring
+        field_simp [h2, h4]; ring
+      rw [hp1, hW_sq]; field_simp [h2, h4]; ring
     have hrew : F27_w3 t0 t1 t2 t3 = (t0 + t1) + A * (t0 * t1) ^ 2 + C := by
       unfold F27_w3; dsimp only [A, C]; ring
     rw [hrew, hsum, hprod]; dsimp only [s_sol]; ring
@@ -197,13 +205,18 @@ def Phi_B : List ℕ :=
      (if Phi_D1.contains t then 1 else 0) +
      (if Phi_D2.contains t then 1 else 0)) == 2
 
-/-- All `243` ordered Fermat-54 curve triples `1 ≤ a ≤ b ≤ c` with `a + b + c = 54`. -/
-def allOrderedFermat54Triples : List (ℕ × ℕ × ℕ) :=
-  (List.range 18).flatMap fun i =>
-    let a := i + 1
-    (List.range ((54 - a) / 2 + 1 - a)).map fun j =>
-      let b := a + j
-      (a, b, 54 - a - b)
+/-- `O(18)`-depth kernel counter & verifier over all `243` ordered triples `1 ≤ a ≤ b ≤ c`, `a+b+c=54`. -/
+def countTriples54 (a : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => ((54 - a) / 2 + 1 - a) + countTriples54 (a + 1) n
+
+def checkTriplesB (a b : ℕ) : ℕ → Bool
+  | 0 => true
+  | n + 1 => (cmType54 a b (54 - a - b) != Phi_B) && checkTriplesB a (b + 1) n
+
+def checkAll243Triples54 (a : ℕ) : ℕ → Bool
+  | 0 => true
+  | n + 1 => checkTriplesB a a ((54 - a) / 2 + 1 - a) && checkAll243Triples54 (a + 1) n
 
 /-- **Theorem 2 (Primitive 9D CM-Type `Φ_B` of `X₂₇³` Wall #3 & Exhaustive 243-Triple Fermat-54 Obstruction):**
     Certifies by exact kernel evaluation (`decide`, zero `native_decide`):
@@ -226,8 +239,7 @@ theorem X27_wall3_primitive_CM_type_PhiB_and_fermat54_obstruction :
      G54.all (fun s => shiftCM s Phi_C1 != Phi_D2) = true ∧
      G54.all (fun s => shiftCM s Phi_D1 != Phi_D2) = true) ∧
     -- Exhaustive Fermat-54 curve obstruction: all 243 ordered triples fail to match Phi_B!
-    (allOrderedFermat54Triples.length = 243 ∧
-     allOrderedFermat54Triples.all (fun tr => cmType54 tr.1 tr.2.1 tr.2.2 != Phi_B) = true) := by
+    (countTriples54 1 18 = 243 ∧ checkAll243Triples54 1 18 = true) := by
   refine ⟨⟨by decide, by decide, by decide⟩, ⟨by decide, by decide⟩, ⟨by decide, by decide⟩,
           ⟨by decide, by decide, by decide⟩, ⟨by decide, by decide⟩⟩
 
