@@ -1,0 +1,210 @@
+{
+  "tool1": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "argon_siegert_soma": {
+      "source": "/home/pat/workspace/weather9_balanced_depth_fork/argon_neural_checkpoint.pt",
+      "d_scale": 1024,
+      "n_channels": 64,
+      "dendritic_dim": 134,
+      "top4_gain_int": [
+        375,
+        229,
+        720,
+        1100
+      ],
+      "mean_t_ref_ms": 27.497,
+      "mean_theta": 0.4238
+    },
+    "denom_D": 16,
+    "lockin_threshold_1_over_D": 0.0625,
+    "n_experts_total": 16,
+    "n_poisoned_charts": 8,
+    "active_window_count": 8,
+    "active_expert_indices": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "pruned_poisoned_charts": 8,
+    "learned_offsets": [
+      -1.8392,
+      1.8409,
+      -1.8316,
+      1.8471,
+      -1.8199,
+      1.8493,
+      -1.7388,
+      1.8497
+    ],
+    "learned_lengths": [
+      1.4785,
+      1.4647,
+      1.4808,
+      1.474,
+      1.4813,
+      1.4841,
+      1.4506,
+      1.4835
+    ],
+    "best_single_chart_width": 0.010787,
+    "hard_conjunctive_max_width": 0.003459,
+    "sound_containment": true,
+    "certified_integer_lockin": true,
+    "recovered_integers": [
+      19,
+      -27,
+      11,
+      -5
+    ],
+    "knowability_wall_detected": false,
+    "knowability_gap_over_threshold": 0.0
+  },
+  "tool6_independent": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "elapsed_sec": 2.084,
+    "mode": "independent",
+    "argon_soma_split": {
+      "source": "/home/pat/workspace/weather9_balanced_depth_fork/argon_neural_checkpoint.pt",
+      "d_scale": 1024,
+      "n_channels": 64,
+      "dendritic_dim": 134,
+      "top4_gain_int": [
+        375,
+        229,
+        720,
+        1100
+      ],
+      "mean_t_ref_ms": 27.497,
+      "mean_theta": 0.4238
+    },
+    "argon10_spiking_cascade_hook": {
+      "source_module": "weather9_balanced_depth_fork/argon10.py",
+      "signals_processed": 20,
+      "cascade_interruptions": 3,
+      "occupied_slots_of_512": 6,
+      "coherent_gate_kappa": 0.795,
+      "prime_innovation": 0.0001,
+      "prediction_accuracy_pct": 85.0
+    },
+    "coupled_k3_mean_abs_jacobian_det": 0.004144,
+    "surface_S1": {
+      "pruned_poisoned_charts": 8,
+      "n_poisoned_charts": 8,
+      "active_window_count": 8,
+      "hard_conjunctive_max_width": 0.010719,
+      "certified_integer_lockin": true,
+      "recovered_integers": [
+        19,
+        -27,
+        11,
+        -5
+      ]
+    },
+    "surface_S2": {
+      "pruned_poisoned_charts": 8,
+      "n_poisoned_charts": 8,
+      "active_window_count": 8,
+      "hard_conjunctive_max_width": 0.003409,
+      "certified_integer_lockin": true,
+      "recovered_integers": [
+        19,
+        -27,
+        11,
+        9
+      ]
+    },
+    "set_theoretic_atlas_ops": {
+      "intersection_shared_coords": [
+        0,
+        1,
+        2
+      ],
+      "symmetric_difference_disjoint_coords": [
+        3
+      ],
+      "intersection_max_width": 0.003409
+    },
+    "transcendence_50digit_svd_gap": {
+      "independent_pair_ratio": 0.0,
+      "fricke_intersection_ratio": 0.0
+    }
+  },
+  "tool6_intersection": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "elapsed_sec": 1.87,
+    "mode": "intersection",
+    "argon_soma_split": {
+      "source": "/home/pat/workspace/weather9_balanced_depth_fork/argon_neural_checkpoint.pt",
+      "d_scale": 1024,
+      "n_channels": 64,
+      "dendritic_dim": 134,
+      "top4_gain_int": [
+        375,
+        229,
+        720,
+        1100
+      ],
+      "mean_t_ref_ms": 27.497,
+      "mean_theta": 0.4238
+    },
+    "argon10_spiking_cascade_hook": {
+      "source_module": "weather9_balanced_depth_fork/argon10.py",
+      "signals_processed": 20,
+      "cascade_interruptions": 3,
+      "occupied_slots_of_512": 6,
+      "coherent_gate_kappa": 0.795,
+      "prime_innovation": 0.0,
+      "prediction_accuracy_pct": 85.0
+    },
+    "coupled_k3_mean_abs_jacobian_det": 6e-06,
+    "surface_S1": {
+      "pruned_poisoned_charts": 8,
+      "n_poisoned_charts": 8,
+      "active_window_count": 8,
+      "hard_conjunctive_max_width": 0.013252,
+      "certified_integer_lockin": true,
+      "recovered_integers": [
+        19,
+        -27,
+        11,
+        -5
+      ]
+    },
+    "surface_S2": {
+      "pruned_poisoned_charts": 8,
+      "n_poisoned_charts": 8,
+      "active_window_count": 8,
+      "hard_conjunctive_max_width": 0.00426,
+      "certified_integer_lockin": true,
+      "recovered_integers": [
+        19,
+        -27,
+        11,
+        9
+      ]
+    },
+    "set_theoretic_atlas_ops": {
+      "intersection_shared_coords": [
+        0,
+        1,
+        2
+      ],
+      "symmetric_difference_disjoint_coords": [
+        3
+      ],
+      "intersection_max_width": 0.004247
+    },
+    "transcendence_50digit_svd_gap": {
+      "independent_pair_ratio": 0.0,
+      "fricke_intersection_ratio": 0.0
+    }
+  }
+}
