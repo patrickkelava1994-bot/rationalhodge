@@ -219,7 +219,11 @@ theorem miracle_H5_Mphi_diagonalAction_and_hodge_filtration_preservation
   have hDiag : P_eig_inv s5 * M_phi_mir * P_eig s5 = Matrix.diagonal eigs := by
     ext i j; fin_cases i <;> fin_cases j <;>
       simp [P_eig_inv, M_phi_mir, P_eig, eigs, phi, phib, Matrix.mul_apply, Fin.sum_univ_two] <;>
-      field_simp [h2, hs5] <;> rw [hsq] <;> ring
+      field_simp [h2, hs5]
+    · linear_combination -hsq
+    · linear_combination -hsq
+    · linear_combination hsq
+    · linear_combination hsq
   have hv1 : M_phi_mir.mulVec ![1, 1 + s5] = phi • ![1, 1 + s5] := by
     ext i; fin_cases i <;> simp [M_phi_mir, phi, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
     · ring

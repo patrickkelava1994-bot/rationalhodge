@@ -1,0 +1,65 @@
+{
+  "causal_conv_check": {
+    "coeffs": [
+      -3.0,
+      0.3500000000000001,
+      0.67
+    ],
+    "bracket": [
+      -2.9585400315,
+      -2.9580599684999997
+    ],
+    "true_AB": -2.9584157714999995
+  },
+  "vortex_extraction_N4": {
+    "Naive_N4": {
+      "snapped_x16": [
+        20,
+        -28,
+        12,
+        -6
+      ],
+      "max_err": 0.08595835186006795,
+      "hodge116_locked": false
+    },
+    "BernoulliConv_N4": {
+      "snapped_x16": [
+        19,
+        -27,
+        11,
+        -5
+      ],
+      "max_err": 0.00024448489366618587,
+      "hodge116_locked": true
+    }
+  },
+  "rules": {
+    "fermat_gamma_dep": {
+      "w": [
+        -2,
+        0,
+        1
+      ],
+      "res": 8.881784197001252e-16
+    },
+    "nesterenko_wall": {
+      "w": [
+        -5,
+        0,
+        1,
+        -5
+      ],
+      "min_res": 0.012643091669726658
+    },
+    "hodge123_X25_W1": {
+      "det": 108,
+      "is_rational_square": false,
+      "verdict": "OBSTRUCTED_FROM_VP_WALL"
+    },
+    "hodge123_X27_W3": {
+      "det": 16,
+      "is_rational_square": true,
+      "verdict": "EMBEDDABLE_CANDIDATE"
+    }
+  }
+}
