@@ -73,6 +73,7 @@ Before relying on a result, inspect the exact theorem statement and assumptions 
 | --- | --- |
 | `hodge*.lean`, `Hodge43.lean`, `hedge79.lean` | Numbered Lean developments. The numbering is historical and is not a dependency or strength ranking. |
 | `FermatFourfoldHodge.lean`, `FermatHodgeBridgeCore*.lean`, `fermat*.lean` | Fermat character, Hodge, Aoki, Shioda, and algebraic-cycle certificate modules. |
+| `merger/` | Non-proof integration map for the Fermat certificate layer and the external `hodge-computer` complex-geometry/GHC interfaces. |
 | `cert*.lean`, `glove_auto_cert*.lean` | Generated finite certificates and targeted named statements. |
 | `*_lab.py`, `*_observatory.py`, `*_visualizer.py` | Numerical or symbolic scans, searches, reconstructions, and visual diagnostics. |
 | `*_report.json`, `*.csv`, `*.jsonl`, `*.sqlite3` | Machine-readable results, registries, telemetry, and intermediate data. |
