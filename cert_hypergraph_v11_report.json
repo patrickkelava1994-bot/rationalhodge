@@ -1,0 +1,775 @@
+{
+  "version": "11.0-LTS",
+  "workspace_scan": {
+    "scanned_at": "2026-12-26 17:36:15",
+    "n_hodge_modules": 166,
+    "n_auto_certs": 4,
+    "total_theorems": 1007,
+    "sorry_files": [],
+    "native_decide_files": [
+      "hodge228.lean",
+      "hodge232.lean"
+    ],
+    "domain_counts": {
+      "Fermat_GHC": 23,
+      "Core_Bridge": 38,
+      "NonKummer_K3": 20,
+      "CM_NonAbelian": 38,
+      "KugaSatake_pg2": 28,
+      "Analytic_Sigmoid": 19
+    }
+  },
+  "counts": {
+    "proved_bridges": 5,
+    "open_reduction_steps": 4,
+    "certified_dead_ends": 5,
+    "hodge_modules_scanned": 166,
+    "auto_certs_scanned": 4,
+    "total_theorems_scanned": 1007,
+    "clean_modules": 164,
+    "sorry_modules": 0
+  },
+  "next_frontier_ranked": [
+    {
+      "id": "OPEN_CM_GL2F3_GEOMETRIC_REALIZATION",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "CM_NonAbelian",
+      "priority_fanout": 98,
+      "depends_on": [
+        "BRIDGE_H266_H268_GL2F3_CM"
+      ],
+      "blocked_approaches": [
+        "OBS_H267_COMMUTATOR_NO_ABELIAN_CM",
+        "OBS_H271_H272_C6_B2_NON_CM"
+      ],
+      "summary": "Construct an explicit algebraic 2-cycle (via Prym/Shimura curve or genus-15 (6,8,8) cover carrying V_4 (+) V_4) spanning the irreducible 4D codim-2 exotic Hodge space W = V_4 on the g=8 GL_2(F_3)/C_3 CM eightfold.",
+      "next_action": "Test genus-15 (6,8,8) GL_2(F_3) curve quotient C_15/C_3 (genus 5) and 1-parameter family of GL_2(F_3) covers for CM specializations with disc=2777."
+    },
+    {
+      "id": "OPEN_PG2_WALL2_KUGA_SATAKE_CYCLE",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "KugaSatake_pg2",
+      "priority_fanout": 94,
+      "depends_on": [
+        "BRIDGE_H271_H273_PG2_WALL2"
+      ],
+      "blocked_approaches": [
+        "OBS_H94_H96_CYCLIC_Z5",
+        "OBS_SIG_TO_HODGE_CYCLE"
+      ],
+      "summary": "Lift the universal Wall-2 bisection P_1(k) on S(3k,1,2-k^3) to a Kuga-Satake algebraic correspondence realizing the Q(sqrt(5))-RM Hodge class on the 10-dim transcendental lattice.",
+      "next_action": "Compute exact Shioda height pairing <P_1(k), P_1(k)> and transcendental lattice discriminant on Wall 2 via CEGIS deflation."
+    },
+    {
+      "id": "OPEN_NONKUMMER_4PARAM_PF_SURFACE",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "NonKummer_K3",
+      "priority_fanout": 87,
+      "depends_on": [
+        "BRIDGE_H262_H265_NONKUMMER_K3",
+        "BRIDGE_H259_H269_ND_SIGMOID"
+      ],
+      "blocked_approaches": [
+        "OBS_SIG_TO_HODGE_CYCLE"
+      ],
+      "summary": "Extend the 2D blind Non-Kummer K3 surface D_phys(u, alpha^2) to the full 3-parameter / 4-parameter Heisenberg K3 discriminant ideal using CEGIS Groebner deflation.",
+      "next_action": "Run Tool 8 (`sigmoid_cegis_groebner_deflate`) on the 3-parameter (u, a, b) Heisenberg K3 singular locus."
+    },
+    {
+      "id": "OPEN_EXOTIC_CODIM3_SL2F3_G12",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "CM_NonAbelian",
+      "priority_fanout": 79,
+      "depends_on": [
+        "BRIDGE_H266_H268_GL2F3_CM"
+      ],
+      "blocked_approaches": [
+        "OBS_H267_COMMUTATOR_NO_ABELIAN_CM"
+      ],
+      "summary": "Formalize the SL_2(F_3) (H=1, g=12, defect 4) and GL_2(F_3) (H=C_2, g=12, defect 4) codimension-3 pure exotic atoms and check whether they lift from V_4.",
+      "next_action": "Check character decomposition of the 4 codim-3 atoms in SL_2(F_3) and export hodge274.lean."
+    }
+  ],
+  "certified_dead_ends": [
+    {
+      "id": "OBS_SIG_TO_HODGE_CYCLE",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "Analytic_Sigmoid",
+      "source": "cert_graph_engine9 / tensor_graft_vortex_engine.py",
+      "summary": "1D/n-D meromorphic sigmoids 1+4/D(e^-z) do NOT construct algebraic Hodge cycles directly; use strictly for analytic continuation, root isolation, and blind symbolic-numeric law extraction."
+    },
+    {
+      "id": "OBS_H94_H96_CYCLIC_Z5",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "KugaSatake_pg2",
+      "source": "hodge94.lean, hodge96.lean",
+      "summary": "Universal cyclic Z/5Z non-biquadratic obstruction blocks cyclic descent across smooth projective varieties."
+    },
+    {
+      "id": "OBS_H267_COMMUTATOR_NO_ABELIAN_CM",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "CM_NonAbelian",
+      "source": "hodge267.lean",
+      "summary": "When rho = [a,b] in [G,G] (e.g. GL_2(F_3)), EVERY abelian homomorphism kills rho => ZERO imaginary quadratic / abelian CM subfields exist in Galois closure L; Weil-class methods cannot apply."
+    },
+    {
+      "id": "OBS_H271_H272_C6_B2_NON_CM",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "CM_NonAbelian",
+      "source": "hodge271.lean, hodge272.lean",
+      "summary": "Genus-6 rigid GL_2(F_3) Belyi curve C_{(2,6,8)} splits over Q-bar as E_{sqrt(-2)}^2 x E_+^4 where j(E_+)=(467888-855712*sqrt(-2))/3^6 is non-integral (NON-CM 3-isogenous Q-curve pair); cannot realize the hodge267 CM eightfold."
+    },
+    {
+      "id": "OBS_H270_ANALYTIC_SIGMOID_SURGERY",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "Analytic_Sigmoid",
+      "source": "hodge270.lean (Cao-Zhu Sec. 7.3)",
+      "summary": "Analytic sigmoids cannot replace Perelman's non-analytic surgery cutoff c*exp(-P/z) because S'' flips sign across inflection and lacks flat support on z<=0."
+    }
+  ],
+  "proved_bridges": [
+    {
+      "id": "BRIDGE_H259_H269_ND_SIGMOID",
+      "kind": "PROVED_BRIDGE",
+      "domain": "Analytic_Sigmoid",
+      "source": "hodge259.lean, hodge269.lean",
+      "summary": "1D & n-D split-vortex sigmoid differential-algebraic lock, 2D genus-1 amoeba Schwarz symmetry, n-D hypercube contraction 640/841 < 1, 3D Horikawa p_g=2 interior points."
+    },
+    {
+      "id": "BRIDGE_H262_H265_NONKUMMER_K3",
+      "kind": "PROVED_BRIDGE",
+      "domain": "NonKummer_K3",
+      "source": "hodge262..hodge265.lean",
+      "summary": "Rank-4 Heisenberg Non-Kummer K3 PF ODE, exact 2-param D_phys(u, alpha^2) blind 2D recovery, and 4-param Q-splitting Q_A*Q_B - L1*L2."
+    },
+    {
+      "id": "BRIDGE_H266_H268_GL2F3_CM",
+      "kind": "PROVED_BRIDGE",
+      "domain": "CM_NonAbelian",
+      "source": "hodge266..hodge268.lean",
+      "summary": "Simple g=8 GL_2(F_3)/C_3 CM eightfold with 4 independent codim-2 atoms forming irreducible V_4 (sum Tr^2 = 48) + explicit Q-realization via disc=2777 unimodular Serre w_2=0 quartic."
+    },
+    {
+      "id": "BRIDGE_H270_PERELMAN_CIGAR",
+      "kind": "PROVED_BRIDGE",
+      "domain": "Analytic_Sigmoid",
+      "source": "hodge270.lean",
+      "summary": "Exact identity f_{1,0}(z) = 1 + R_cigar(-z/2), split-vortex (1,1/2) branched double-cover cigar curvature > 0, Cao-Zhu p.265 Riccati fix v^2-v', Perelman surgery convexity."
+    },
+    {
+      "id": "BRIDGE_H271_H273_PG2_WALL2",
+      "kind": "PROVED_BRIDGE",
+      "domain": "KugaSatake_pg2",
+      "source": "hodge271.lean, hodge273.lean",
+      "summary": "Blind 2D recovery of p_g=2 O(3) wall c^3(c^3+27d0-54)=0 + universal all-k infinite-order rational 2-sections P_1(k), 2*P_1(k) lifting Wall-2 NS rank 23 -> >=24."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "OBS_SIG_TO_HODGE_CYCLE",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "Analytic_Sigmoid",
+      "source": "cert_graph_engine9 / tensor_graft_vortex_engine.py",
+      "summary": "1D/n-D meromorphic sigmoids 1+4/D(e^-z) do NOT construct algebraic Hodge cycles directly; use strictly for analytic continuation, root isolation, and blind symbolic-numeric law extraction."
+    },
+    {
+      "id": "OBS_H94_H96_CYCLIC_Z5",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "KugaSatake_pg2",
+      "source": "hodge94.lean, hodge96.lean",
+      "summary": "Universal cyclic Z/5Z non-biquadratic obstruction blocks cyclic descent across smooth projective varieties."
+    },
+    {
+      "id": "OBS_H267_COMMUTATOR_NO_ABELIAN_CM",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "CM_NonAbelian",
+      "source": "hodge267.lean",
+      "summary": "When rho = [a,b] in [G,G] (e.g. GL_2(F_3)), EVERY abelian homomorphism kills rho => ZERO imaginary quadratic / abelian CM subfields exist in Galois closure L; Weil-class methods cannot apply."
+    },
+    {
+      "id": "OBS_H271_H272_C6_B2_NON_CM",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "CM_NonAbelian",
+      "source": "hodge271.lean, hodge272.lean",
+      "summary": "Genus-6 rigid GL_2(F_3) Belyi curve C_{(2,6,8)} splits over Q-bar as E_{sqrt(-2)}^2 x E_+^4 where j(E_+)=(467888-855712*sqrt(-2))/3^6 is non-integral (NON-CM 3-isogenous Q-curve pair); cannot realize the hodge267 CM eightfold."
+    },
+    {
+      "id": "OBS_H270_ANALYTIC_SIGMOID_SURGERY",
+      "kind": "CERTIFIED_DEAD_END",
+      "domain": "Analytic_Sigmoid",
+      "source": "hodge270.lean (Cao-Zhu Sec. 7.3)",
+      "summary": "Analytic sigmoids cannot replace Perelman's non-analytic surgery cutoff c*exp(-P/z) because S'' flips sign across inflection and lacks flat support on z<=0."
+    },
+    {
+      "id": "BRIDGE_H259_H269_ND_SIGMOID",
+      "kind": "PROVED_BRIDGE",
+      "domain": "Analytic_Sigmoid",
+      "source": "hodge259.lean, hodge269.lean",
+      "summary": "1D & n-D split-vortex sigmoid differential-algebraic lock, 2D genus-1 amoeba Schwarz symmetry, n-D hypercube contraction 640/841 < 1, 3D Horikawa p_g=2 interior points."
+    },
+    {
+      "id": "BRIDGE_H262_H265_NONKUMMER_K3",
+      "kind": "PROVED_BRIDGE",
+      "domain": "NonKummer_K3",
+      "source": "hodge262..hodge265.lean",
+      "summary": "Rank-4 Heisenberg Non-Kummer K3 PF ODE, exact 2-param D_phys(u, alpha^2) blind 2D recovery, and 4-param Q-splitting Q_A*Q_B - L1*L2."
+    },
+    {
+      "id": "BRIDGE_H266_H268_GL2F3_CM",
+      "kind": "PROVED_BRIDGE",
+      "domain": "CM_NonAbelian",
+      "source": "hodge266..hodge268.lean",
+      "summary": "Simple g=8 GL_2(F_3)/C_3 CM eightfold with 4 independent codim-2 atoms forming irreducible V_4 (sum Tr^2 = 48) + explicit Q-realization via disc=2777 unimodular Serre w_2=0 quartic."
+    },
+    {
+      "id": "BRIDGE_H270_PERELMAN_CIGAR",
+      "kind": "PROVED_BRIDGE",
+      "domain": "Analytic_Sigmoid",
+      "source": "hodge270.lean",
+      "summary": "Exact identity f_{1,0}(z) = 1 + R_cigar(-z/2), split-vortex (1,1/2) branched double-cover cigar curvature > 0, Cao-Zhu p.265 Riccati fix v^2-v', Perelman surgery convexity."
+    },
+    {
+      "id": "BRIDGE_H271_H273_PG2_WALL2",
+      "kind": "PROVED_BRIDGE",
+      "domain": "KugaSatake_pg2",
+      "source": "hodge271.lean, hodge273.lean",
+      "summary": "Blind 2D recovery of p_g=2 O(3) wall c^3(c^3+27d0-54)=0 + universal all-k infinite-order rational 2-sections P_1(k), 2*P_1(k) lifting Wall-2 NS rank 23 -> >=24."
+    },
+    {
+      "id": "OPEN_CM_GL2F3_GEOMETRIC_REALIZATION",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "CM_NonAbelian",
+      "priority_fanout": 98,
+      "depends_on": [
+        "BRIDGE_H266_H268_GL2F3_CM"
+      ],
+      "blocked_approaches": [
+        "OBS_H267_COMMUTATOR_NO_ABELIAN_CM",
+        "OBS_H271_H272_C6_B2_NON_CM"
+      ],
+      "summary": "Construct an explicit algebraic 2-cycle (via Prym/Shimura curve or genus-15 (6,8,8) cover carrying V_4 (+) V_4) spanning the irreducible 4D codim-2 exotic Hodge space W = V_4 on the g=8 GL_2(F_3)/C_3 CM eightfold.",
+      "next_action": "Test genus-15 (6,8,8) GL_2(F_3) curve quotient C_15/C_3 (genus 5) and 1-parameter family of GL_2(F_3) covers for CM specializations with disc=2777."
+    },
+    {
+      "id": "OPEN_PG2_WALL2_KUGA_SATAKE_CYCLE",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "KugaSatake_pg2",
+      "priority_fanout": 94,
+      "depends_on": [
+        "BRIDGE_H271_H273_PG2_WALL2"
+      ],
+      "blocked_approaches": [
+        "OBS_H94_H96_CYCLIC_Z5",
+        "OBS_SIG_TO_HODGE_CYCLE"
+      ],
+      "summary": "Lift the universal Wall-2 bisection P_1(k) on S(3k,1,2-k^3) to a Kuga-Satake algebraic correspondence realizing the Q(sqrt(5))-RM Hodge class on the 10-dim transcendental lattice.",
+      "next_action": "Compute exact Shioda height pairing <P_1(k), P_1(k)> and transcendental lattice discriminant on Wall 2 via CEGIS deflation."
+    },
+    {
+      "id": "OPEN_NONKUMMER_4PARAM_PF_SURFACE",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "NonKummer_K3",
+      "priority_fanout": 87,
+      "depends_on": [
+        "BRIDGE_H262_H265_NONKUMMER_K3",
+        "BRIDGE_H259_H269_ND_SIGMOID"
+      ],
+      "blocked_approaches": [
+        "OBS_SIG_TO_HODGE_CYCLE"
+      ],
+      "summary": "Extend the 2D blind Non-Kummer K3 surface D_phys(u, alpha^2) to the full 3-parameter / 4-parameter Heisenberg K3 discriminant ideal using CEGIS Groebner deflation.",
+      "next_action": "Run Tool 8 (`sigmoid_cegis_groebner_deflate`) on the 3-parameter (u, a, b) Heisenberg K3 singular locus."
+    },
+    {
+      "id": "OPEN_EXOTIC_CODIM3_SL2F3_G12",
+      "kind": "OPEN_REDUCTION_STEP",
+      "domain": "CM_NonAbelian",
+      "priority_fanout": 79,
+      "depends_on": [
+        "BRIDGE_H266_H268_GL2F3_CM"
+      ],
+      "blocked_approaches": [
+        "OBS_H267_COMMUTATOR_NO_ABELIAN_CM"
+      ],
+      "summary": "Formalize the SL_2(F_3) (H=1, g=12, defect 4) and GL_2(F_3) (H=C_2, g=12, defect 4) codimension-3 pure exotic atoms and check whether they lift from V_4.",
+      "next_action": "Check character decomposition of the 4 codim-3 atoms in SL_2(F_3) and export hodge274.lean."
+    }
+  ],
+  "edges": [
+    {
+      "from": "BRIDGE_H266_H268_GL2F3_CM",
+      "to": "OPEN_CM_GL2F3_GEOMETRIC_REALIZATION",
+      "rel": "SUPPORTS"
+    },
+    {
+      "from": "OBS_H267_COMMUTATOR_NO_ABELIAN_CM",
+      "to": "OPEN_CM_GL2F3_GEOMETRIC_REALIZATION",
+      "rel": "BLOCKS_DEAD_END"
+    },
+    {
+      "from": "OBS_H271_H272_C6_B2_NON_CM",
+      "to": "OPEN_CM_GL2F3_GEOMETRIC_REALIZATION",
+      "rel": "BLOCKS_DEAD_END"
+    },
+    {
+      "from": "BRIDGE_H271_H273_PG2_WALL2",
+      "to": "OPEN_PG2_WALL2_KUGA_SATAKE_CYCLE",
+      "rel": "SUPPORTS"
+    },
+    {
+      "from": "OBS_H94_H96_CYCLIC_Z5",
+      "to": "OPEN_PG2_WALL2_KUGA_SATAKE_CYCLE",
+      "rel": "BLOCKS_DEAD_END"
+    },
+    {
+      "from": "OBS_SIG_TO_HODGE_CYCLE",
+      "to": "OPEN_PG2_WALL2_KUGA_SATAKE_CYCLE",
+      "rel": "BLOCKS_DEAD_END"
+    },
+    {
+      "from": "BRIDGE_H262_H265_NONKUMMER_K3",
+      "to": "OPEN_NONKUMMER_4PARAM_PF_SURFACE",
+      "rel": "SUPPORTS"
+    },
+    {
+      "from": "BRIDGE_H259_H269_ND_SIGMOID",
+      "to": "OPEN_NONKUMMER_4PARAM_PF_SURFACE",
+      "rel": "SUPPORTS"
+    },
+    {
+      "from": "OBS_SIG_TO_HODGE_CYCLE",
+      "to": "OPEN_NONKUMMER_4PARAM_PF_SURFACE",
+      "rel": "BLOCKS_DEAD_END"
+    },
+    {
+      "from": "BRIDGE_H266_H268_GL2F3_CM",
+      "to": "OPEN_EXOTIC_CODIM3_SL2F3_G12",
+      "rel": "SUPPORTS"
+    },
+    {
+      "from": "OBS_H267_COMMUTATOR_NO_ABELIAN_CM",
+      "to": "OPEN_EXOTIC_CODIM3_SL2F3_G12",
+      "rel": "BLOCKS_DEAD_END"
+    }
+  ],
+  "recent_modules": [
+    {
+      "id": "hodge249",
+      "file": "hodge249.lean",
+      "namespace": "UniversalHalfDropDoubleFourfoldFunctor",
+      "domain": "Core_Bridge",
+      "n_theorems": 2,
+      "theorems": [
+        "universal_all_dim_half_drop_double_functor",
+        "universal_all_2k_fourfold_hex_family"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge250",
+      "file": "hodge250.lean",
+      "namespace": "HumbertH8KummerK3QuarticEndomorphism",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 4,
+      "theorems": [
+        "hudson_kummer_universal_quartic_relation",
+        "humbert_H8_duplication_theta_nullwert_collapse",
+        "humbert_H8_phi_sqrt2_fixes_origin_node",
+        "humbert_H8_kummer_k3_self_correspondence_master"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge251",
+      "file": "hodge251.lean",
+      "namespace": "TwoTimeNonKummerObstructionAndDiscontinuityBridge",
+      "domain": "NonKummer_K3",
+      "n_theorems": 3,
+      "theorems": [
+        "non_kummer_smoothing_obstruction_curve",
+        "sokhotski_plemelj_secondary_time_splitting",
+        "two_time_lax_zero_curvature_gauge_invariance"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge252",
+      "file": "hodge252.lean",
+      "namespace": "TransfiniteSpiralLoopClosureAndScaleHierarchy",
+      "domain": "Core_Bridge",
+      "n_theorems": 4,
+      "theorems": [
+        "monodromy_algebraic_vs_unipotent_hierarchy",
+        "gradient_homogeneity_skip_certificate",
+        "spiral_chain_telescoping_bound",
+        "truncated_infinity_transseries_3scale_ring_and_inverse"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge253",
+      "file": "hodge253.lean",
+      "namespace": "UniversalAllAngleConformalInfinityCapAndCoveringThreshold",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 5,
+      "theorems": [
+        "sqNorm3_nonneg",
+        "conformal_infinity_cap_norm_bound",
+        "cos_ten_deg_lt_197_div_200",
+        "spherical_covering_net_threshold",
+        "all_angle_homogeneity_skip_and_loop_budget"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge254",
+      "file": "hodge254.lean",
+      "namespace": "TaylorTranscendenceGraftAndNonKummerPicardFuchs",
+      "domain": "NonKummer_K3",
+      "n_theorems": 3,
+      "theorems": [
+        "transcendence_graft_algebraic_stripping",
+        "dwork_nonkummer_k3_picard_fuchs_and_discriminant",
+        "heisenberg_nonkummer_k3_pinch_nodes_and_discriminant"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge255",
+      "file": "hodge255.lean",
+      "namespace": "HyperbolicRiccatiAndCompactifiedPolynomialBridge",
+      "domain": "Core_Bridge",
+      "n_theorems": 3,
+      "theorems": [
+        "tanh_preserves_zero_locus_and_compactifies",
+        "tanh_algebraic_doubling_law",
+        "tanh_of_poly_riccati_bridge"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge256",
+      "file": "hodge256.lean",
+      "namespace": "hodge256",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 0,
+      "theorems": [],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge257",
+      "file": "hodge257.lean",
+      "namespace": "RearrangeRevertBridgeSeed",
+      "domain": "Core_Bridge",
+      "n_theorems": 3,
+      "theorems": [
+        "carrier_perm_invariance",
+        "reversion_residual_exact",
+        "fold_zero_N4"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge258",
+      "file": "hodge258.lean",
+      "namespace": "GLoVEBlockR",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 3,
+      "theorems": [
+        "block_R1_miracle_normal_form_residual",
+        "block_R2_equal_discriminant_identity",
+        "block_R3_disc_P_negative_not_a_square"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge259",
+      "file": "hodge259.lean",
+      "namespace": "Hodge259",
+      "domain": "Analytic_Sigmoid",
+      "n_theorems": 17,
+      "theorems": [
+        "sigmoid_differential_algebraic_identity",
+        "split_vortex_differential_algebraic_identity",
+        "hasDerivAt_splitSigmoidC",
+        "hasDerivAt_exp_cubic_sigmoid",
+        "quadratic_coefficient_reconstruction_unique",
+        "phase_log_deriv_uniquely_determines_cubic_Pprime",
+        "splitRationalMap_denominator_pos",
+        "hasDerivAt_splitRationalMap",
+        "reciprocal_chart_at_infinity",
+        "reciprocal_chart_matches_map",
+        "reciprocal_chart_has_quadratic_contact",
+        "finite_critical_point_minus_one"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge260",
+      "file": "hodge260.lean",
+      "namespace": "InfiniteF17BlockR1R2R3ParametricFamily",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 3,
+      "theorems": [
+        "cubic_discriminant_complete_square",
+        "infinite_3param_f17_block_R1_R2_R3_family",
+        "concrete_C3_witness_1_1_third"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge261",
+      "file": "hodge261.lean",
+      "namespace": "HeisenbergNonKummerK3ThirdConifoldAndRiemannScheme",
+      "domain": "NonKummer_K3",
+      "n_theorems": 2,
+      "theorems": [
+        "heisenberg_third_conifold_node_family_at_minus_one_twelfth",
+        "heisenberg_k3_riemann_scheme_indicial_factorizations"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge262",
+      "file": "hodge262.lean",
+      "namespace": "HeisenbergNonKummerK3AbelWronskianAndMonodromy",
+      "domain": "NonKummer_K3",
+      "n_theorems": 4,
+      "theorems": [
+        "heisenberg_k3_abel_wronskian_partial_fractions",
+        "heisenberg_k3_physical_cubic_discriminant_log_deriv",
+        "picard_lefschetz_rank4_reflection_and_mum_jordan31",
+        "mum_0001_irreducible_non_product_obstruction"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge263",
+      "file": "hodge263.lean",
+      "namespace": "HeisenbergNonKummerK3ExplicitAlgebraicCycles",
+      "domain": "NonKummer_K3",
+      "n_theorems": 4,
+      "theorems": [
+        "heisenberg_k3_three_quadric_splittings",
+        "splitting_discriminant_product_matches_blind_Dphys",
+        "smooth_nonkummer_F10_explicit_algebraic_cycles",
+        "heisenberg_k3_cm_lines_at_psi_zero"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge264",
+      "file": "hodge264.lean",
+      "namespace": "UniversalAllAlphaHeisenbergNonKummerK3",
+      "domain": "NonKummer_K3",
+      "n_theorems": 4,
+      "theorems": [
+        "heisenberg_all_alpha_three_quadric_splittings",
+        "heisenberg_all_alpha_physical_discriminant_square_law",
+        "heisenberg_all_alpha_abel_wronskian_cleared_identity",
+        "heisenberg_all_alpha_dwork_and_kummer_wall_limits"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge265",
+      "file": "hodge265.lean",
+      "namespace": "Full4ParamNonKummerK3AndIndex2CMWeilBridge",
+      "domain": "CM_NonAbelian",
+      "n_theorems": 4,
+      "theorems": [
+        "full_4param_nonkummer_k3_rational_splitting_and_hudson_syzygy",
+        "smooth_nonkummer_4param_witness_four_rational_curves",
+        "o3_pg2_surface_wall2_five_I2_collision",
+        "index2_character_weil_atom_universal"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge266",
+      "file": "hodge266.lean",
+      "namespace": "HigherDefectNonQuadraticCMHodgeBridge",
+      "domain": "CM_NonAbelian",
+      "n_theorems": 5,
+      "theorems": [
+        "universal_2param_non_quadratic_cm_family",
+        "universal_2param_order2p_cyclotomic_vanishing",
+        "concrete_g15_Qzeta5_simple_cm_codim3_atom",
+        "concrete_g12_codim2_pure_ord12_four_atoms",
+        "ord12_pure_cyclotomic_vanishing_and_low_order_nonvanishing"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge267",
+      "file": "hodge267.lean",
+      "namespace": "NonAbelianGL2F3ZeroAbelianSubfieldCMHodge",
+      "domain": "CM_NonAbelian",
+      "n_theorems": 4,
+      "theorems": [
+        "no_abelian_cm_subfield_when_rho_is_commutator",
+        "gl2f3_central_commutator_and_coset_structure",
+        "gl2f3_g8_simple_nonabelian_codim2_four_atoms",
+        "gl2f3_exotic_codim2_subspace_invariant_and_irreducible"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge268",
+      "file": "hodge268.lean",
+      "namespace": "GL2F3ExplicitCMNumberFieldAndOctahedralBelyiCurve",
+      "domain": "CM_NonAbelian",
+      "n_theorems": 3,
+      "theorems": [
+        "f4_2777_serre_w2_unimodular_isometry",
+        "f4_2777_four_real_roots_and_dedekind_S4",
+        "octahedral_genus6_gl2f3_curve_symmetries"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge269",
+      "file": "hodge269.lean",
+      "namespace": "MultivariateNSigmoidDifferentialAlgebraicAndAmoebaBridge",
+      "domain": "Analytic_Sigmoid",
+      "n_theorems": 4,
+      "theorems": [
+        "amoeba_2d_sigmoid_hasDerivAt_and_schwarz",
+        "bivariate_quadratic_grid_uniqueness",
+        "nd_split_vortex_trapping_hypercube_contraction",
+        "horikawa_3d_pg2_exact_interior_points"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge270",
+      "file": "hodge270.lean",
+      "namespace": "PerelmanHamiltonCigarSigmoidAndSurgeryBarrierBridge",
+      "domain": "Analytic_Sigmoid",
+      "n_theorems": 4,
+      "theorems": [
+        "hamilton_cigar_logistic_ode_and_sigmoid_identity",
+        "generalized_cigar_curvature_and_split_vortex_positivity",
+        "perelman_nlc2_riccati_barrier_exact_fix",
+        "perelman_surgery_bending_convexity_and_ratio_bound"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge271",
+      "file": "hodge271.lean",
+      "namespace": "GL2F3BelyiCurveFrobeniusNonCMAndPg2WallBridge",
+      "domain": "CM_NonAbelian",
+      "n_theorems": 4,
+      "theorems": [
+        "c6_r_eigencoordinate_genus3_splitting",
+        "b2_frobenius_Qsqrt3_factorizations",
+        "non_cm_three_distinct_frobenius_fields",
+        "pg2_o3_surface_2d_blind_wall_crossing_identity"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge272",
+      "file": "hodge272.lean",
+      "namespace": "B2RationalGenus2DescentAnd3IsogenousQCurveBridge",
+      "domain": "CM_NonAbelian",
+      "n_theorems": 4,
+      "theorems": [
+        "b2_rational_model_involution_and_disc",
+        "b2_QsqrtM2_splitting_to_elliptic_qcurves",
+        "eplus_exact_j_invariant_non_integral_denom729",
+        "eplus_eminus_exact_3_isogeny_phi3_vanishes"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge273",
+      "file": "hodge273.lean",
+      "namespace": "Pg2O3Wall2UniversalInfiniteOrderBisectionBridge",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 3,
+      "theorems": [
+        "pg2_o3_wall2_all_k_discriminant_collision",
+        "pg2_o3_wall2_all_k_explicit_bisections_and_doubling",
+        "pg2_o3_wall2_fiber_s3_nonintegral_double_infinite_order"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    }
+  ]
+}

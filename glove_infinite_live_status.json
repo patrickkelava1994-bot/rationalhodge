@@ -1,16 +1,16 @@
 {
-  "started_at": "2026-12-26 09:04:35",
-  "cycles_completed": 416,
-  "total_uncovered_shioda_orbits": 540,
-  "surfaces_excluded": 2156,
-  "surfaces_survived": 1172,
+  "started_at": "2026-12-26 15:27:38",
+  "cycles_completed": 88,
+  "total_uncovered_shioda_orbits": 118,
+  "surfaces_excluded": 458,
+  "surfaces_survived": 246,
   "exclusion_by_filter": {
-    "F3_SHIODA_TATE_ODD_RANK": 1300,
-    "F2_EVEN_CHI_RM_PARITY": 666,
-    "F4_RANK_LT_12_TORSION_WALL": 190
+    "F3_SHIODA_TATE_ODD_RANK": 278,
+    "F2_EVEN_CHI_RM_PARITY": 141,
+    "F4_RANK_LT_12_TORSION_WALL": 39
   },
-  "vortex_certs_passed": 409,
-  "gpu_lockin_successes": 416,
+  "vortex_certs_passed": 86,
+  "gpu_lockin_successes": 88,
   "history_detJ": [
     0.00317,
     8e-06,
@@ -76,46 +76,47 @@
   "latest_events": {
     "rule": {
       "channel": "RULE_STREAM",
-      "m": 17,
-      "status": "ALL_PRIME_ZERO_GENERATORS_PROVED",
+      "m": 46,
+      "phi_m": 22,
+      "total_sorted_B2": 616,
       "n_new_uncovered_orbits": 0,
       "new_uncovered_orbits": [],
-      "ts": "09:11:16"
+      "ts": "15:29:50"
     },
     "surface": {
       "channel": "SURFACE_SIEVE",
       "verdict": "EXCLUDED",
-      "filter": "F2_EVEN_CHI_RM_PARITY",
-      "chi": 6,
-      "r_T": 18,
-      "shape": "2*II + 1*III* + 2*IV* + 2*I_1 + 2*I_1* + 1*I_2* + 1*I_3 + 1*I_4 + 2*I_6",
-      "ts": "09:11:16"
+      "filter": "F3_SHIODA_TATE_ODD_RANK",
+      "chi": 9,
+      "r_T": 27,
+      "shape": "1*II* + 2*III + 1*III* + 1*IV + 2*IV* + 2*I_0* + 1*I_2 + 4*I_2* + 1*I_3 + 2*I_4 + 1*I_6",
+      "ts": "15:29:50"
     },
     "vortex": {
       "channel": "VORTEX_CERT",
-      "cycle": 416,
+      "cycle": 88,
       "coeffs": [
-        "4",
-        "-7",
+        "6",
+        "-6",
         "6",
         "-2",
         "1"
       ],
       "certified": true,
       "dyadic_z0": [
-        "251/1024",
-        "8471/4096"
+        "1121/4096",
+        "945/512"
       ],
-      "K_upper_float": 0.00803715,
-      "darboux_dP_min": 17.44354087,
-      "ts": "09:11:16"
+      "K_upper_float": 0.00694544,
+      "darboux_dP_min": 9.60389405,
+      "ts": "15:29:50"
     },
     "gpu": {
       "channel": "GPU_DUAL_K3",
-      "cycle": 416,
+      "cycle": 88,
       "mode": "intersection",
       "device": "cuda",
-      "elapsed_sec": 0.856,
+      "elapsed_sec": 1.134,
       "mean_abs_jacobian_det": 8e-06,
       "S1_pruned": 8,
       "S2_pruned": 8,
@@ -133,7 +134,7 @@
         "prime_innovation": 0.0,
         "prediction_accuracy_pct": 61.5
       },
-      "ts": "09:11:16"
+      "ts": "15:29:50"
     }
   }
 }

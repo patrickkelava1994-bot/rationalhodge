@@ -1,0 +1,17 @@
+{
+  "targets": {
+    "pg2_wall2_section_4d": {
+      "known_laws": [
+        "k**2 - x1",
+        "k*x1 + w - y1 + 2"
+      ],
+      "groebner_basis": [
+        "-w**2 + 2*w*y1 - 4*w + x1**3 - y1**2 + 4*y1 - 4",
+        "k**2 - x1",
+        "k*w - k*y1 + 2*k + x1**2",
+        "k*x1 + w - y1 + 2"
+      ],
+      "steps": 4
+    }
+  }
+}

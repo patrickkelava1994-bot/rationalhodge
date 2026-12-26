@@ -1,0 +1,199 @@
+{"ts": "17:19:51", "level": "INFO", "msg": "n-D Multivariate (2D/3D/4D) Sigmoid Observatory LIVE -> http://127.0.0.1:8089"}
+{"ts": "17:19:51", "level": "2D", "msg": "Cycle #001 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:19:56", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 4.698s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:19:59", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.755s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:20:03", "level": "2D", "msg": "Cycle #002 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:20:05", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.055s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:20:08", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.831s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:20:13", "level": "3D", "msg": "Cycle #003 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:20:15", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.346s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:20:18", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (3.063s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:20:23", "level": "4D", "msg": "Cycle #004 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:20:25", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.276s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:20:28", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (3.137s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:20:33", "level": "2D", "msg": "Cycle #005 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:20:35", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.242s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:20:38", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.766s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:20:43", "level": "2D", "msg": "Cycle #006 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:20:45", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.185s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:20:48", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.817s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:20:52", "level": "3D", "msg": "Cycle #007 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:20:55", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.269s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:20:58", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (3.324s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:21:03", "level": "4D", "msg": "Cycle #008 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:21:05", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.188s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:21:08", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (3.009s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:21:12", "level": "2D", "msg": "Cycle #009 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:21:15", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.295s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:21:18", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (3.263s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:21:23", "level": "2D", "msg": "Cycle #010 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:21:25", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.11s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:21:28", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.823s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:21:32", "level": "3D", "msg": "Cycle #011 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:21:34", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.205s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:21:37", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.934s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:21:42", "level": "4D", "msg": "Cycle #012 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:21:44", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.258s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:21:48", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (3.206s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:21:52", "level": "2D", "msg": "Cycle #013 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:21:54", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.209s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:21:57", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.843s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:22:02", "level": "2D", "msg": "Cycle #014 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:22:04", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.283s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:22:07", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (3.099s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:22:12", "level": "3D", "msg": "Cycle #015 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:22:14", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.166s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:22:17", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (3.087s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:22:22", "level": "4D", "msg": "Cycle #016 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:22:24", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.239s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:22:27", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.83s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:22:31", "level": "2D", "msg": "Cycle #017 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:22:34", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.341s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:22:37", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.867s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:22:41", "level": "2D", "msg": "Cycle #018 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:22:43", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.253s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:22:47", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (3.167s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:22:51", "level": "3D", "msg": "Cycle #019 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:22:53", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.199s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:22:56", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (3.003s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:23:01", "level": "4D", "msg": "Cycle #020 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:23:03", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.096s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:23:06", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.974s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:23:10", "level": "4D", "msg": "Cycle #021 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:23:11", "level": "2D", "msg": "Cycle #022 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:23:13", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.188s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:23:15", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.167s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:23:16", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.966s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:23:18", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (3.065s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:23:23", "level": "3D", "msg": "Cycle #023 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:23:25", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.141s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:23:27", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.783s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:23:32", "level": "4D", "msg": "Cycle #024 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:23:34", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.182s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:23:37", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.812s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:23:42", "level": "2D", "msg": "Cycle #025 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:23:44", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.307s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:23:47", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (3.09s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:23:52", "level": "2D", "msg": "Cycle #026 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:23:54", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.286s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:23:57", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.883s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:24:01", "level": "3D", "msg": "Cycle #027 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:24:04", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.205s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:24:07", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.85s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:24:11", "level": "4D", "msg": "Cycle #028 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:24:13", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.306s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:24:16", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.82s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:24:21", "level": "2D", "msg": "Cycle #029 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:24:21", "level": "3D", "msg": "Cycle #030 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:24:23", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.173s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:24:25", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.107s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:24:26", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.92s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:24:28", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.934s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:24:31", "level": "3D", "msg": "Cycle #031 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:24:33", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.159s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:24:36", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.753s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:24:40", "level": "4D", "msg": "Cycle #032 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:24:42", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.173s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:24:45", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.815s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:24:50", "level": "2D", "msg": "Cycle #033 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:24:52", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.264s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:24:55", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.934s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:25:00", "level": "2D", "msg": "Cycle #034 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:25:02", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.295s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:25:05", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (3.089s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:34:49", "level": "2D", "msg": "Cycle #001 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:34:49", "level": "INFO", "msg": "n-D Multivariate (2D/3D/4D) Sigmoid Observatory LIVE -> http://127.0.0.1:8089"}
+{"ts": "17:34:54", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 4.678s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:34:57", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (3.216s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:35:01", "level": "2D", "msg": "Cycle #002 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:35:03", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.148s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:35:06", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.96s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:36:27", "level": "INFO", "msg": "n-D Multivariate (2D/3D/4D) Sigmoid Observatory LIVE -> http://127.0.0.1:8089"}
+{"ts": "17:36:27", "level": "2D", "msg": "Cycle #001 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:36:29", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.252s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:36:32", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.753s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:36:37", "level": "2D", "msg": "Cycle #002 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:36:39", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.182s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:36:42", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.904s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:36:46", "level": "3D", "msg": "Cycle #003 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:36:49", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.173s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:36:51", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.739s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:37:07", "level": "2D", "msg": "Cycle #001 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:37:07", "level": "INFO", "msg": "n-D Multivariate (2D/3D/4D) Sigmoid Observatory LIVE -> http://127.0.0.1:8089"}
+{"ts": "17:37:12", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 4.761s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:37:15", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.809s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:37:19", "level": "2D", "msg": "Cycle #002 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:37:21", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.148s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:37:24", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.694s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:37:29", "level": "3D", "msg": "Cycle #003 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:37:31", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.143s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:37:34", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.902s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:37:38", "level": "4D", "msg": "Cycle #004 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:37:41", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.223s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:37:43", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.74s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:37:48", "level": "2D", "msg": "Cycle #005 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:37:50", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.327s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:37:53", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.77s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:37:58", "level": "2D", "msg": "Cycle #006 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:38:00", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.093s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:38:02", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.719s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:38:07", "level": "3D", "msg": "Cycle #007 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:38:09", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.222s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:38:12", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.971s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:38:17", "level": "4D", "msg": "Cycle #008 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:38:19", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.263s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:38:20", "level": "3D", "msg": "Cycle #009 -> CEGIS Groebner Deflation on pg2_wall2_section_4d..."}
+{"ts": "17:38:22", "level": "INFO", "msg": "CEGIS pg2_wall2_section_4d IDEAL COMPLETE (4 GB gens) -> advancing to next variety!"}
+{"ts": "17:38:22", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.918s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:38:28", "level": "2D", "msg": "Cycle #010 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:38:30", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.294s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:38:33", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.74s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:38:37", "level": "3D", "msg": "Cycle #011 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:38:39", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.268s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:38:42", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.971s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:38:47", "level": "4D", "msg": "Cycle #012 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:38:49", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.299s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:38:53", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (3.26s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:38:57", "level": "2D", "msg": "Cycle #013 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:39:00", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.34s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:39:02", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.719s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:39:07", "level": "2D", "msg": "Cycle #014 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:39:09", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.228s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:39:12", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.783s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:39:17", "level": "3D", "msg": "Cycle #015 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:39:19", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.309s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:39:22", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.975s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:39:27", "level": "4D", "msg": "Cycle #016 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:39:29", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.273s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:39:32", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.936s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:39:36", "level": "2D", "msg": "Cycle #017 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:39:39", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.336s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:39:42", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.717s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:39:46", "level": "2D", "msg": "Cycle #018 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:39:48", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.242s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:39:51", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.751s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:39:56", "level": "3D", "msg": "Cycle #019 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:39:58", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.341s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:40:01", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (3.254s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:40:06", "level": "4D", "msg": "Cycle #020 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:40:08", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.303s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:40:11", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.929s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:40:16", "level": "2D", "msg": "Cycle #021 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:40:18", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.331s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:40:21", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.881s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:40:26", "level": "2D", "msg": "Cycle #022 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:40:28", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.321s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:40:31", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.764s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:40:36", "level": "3D", "msg": "Cycle #023 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}
+{"ts": "17:40:38", "level": "OK", "msg": "3D Non-Kummer K3 (C\u00b3) (cuda, 2.22s): 10/34 monoms | fit=3.94e-12 | EXACT=True"}
+{"ts": "17:40:41", "level": "LEAN", "msg": "Lean 4 3D_K3_C3 verified=True (2.866s) -> cert_sigmoid_nd_3d_k3_c3_0b712e3d.lean"}
+{"ts": "17:40:45", "level": "4D", "msg": "Cycle #024 -> tools/call sigmoid_nd_reconstruct_surface (n=4 on C^4, 35 monomials)..."}
+{"ts": "17:40:48", "level": "OK", "msg": "4D Projective K3 (C\u2074) (cuda, 2.245s): 11/35 monoms | fit=4.52e-11 | EXACT=True"}
+{"ts": "17:40:50", "level": "LEAN", "msg": "Lean 4 4D_K3_C4 verified=True (2.75s) -> cert_sigmoid_nd_4d_k3_c4_1b098b7f.lean"}
+{"ts": "17:40:55", "level": "2D", "msg": "Cycle #025 -> tools/call sigmoid_2d_blind_k3_surface (9x9 grid on C^2, 162 eqs)..."}
+{"ts": "17:40:57", "level": "OK", "msg": "2D BLIND K3 D_phys(u, \u03b1\u00b2) (cuda, 2.322s): 9/15 monoms | fit=1.35e-10 | EXACT=True"}
+{"ts": "17:41:00", "level": "LEAN", "msg": "Lean 4 2D_BLIND_K3 verified=True (2.737s) -> cert_sigmoid_nd_2d_blind_k3_bcc895b6.lean"}
+{"ts": "17:41:05", "level": "2D", "msg": "Cycle #026 -> tools/call sigmoid_2d_blind_pg2_o3_wall (8x8 grid on C^2, 128 eqs)..."}
+{"ts": "17:41:07", "level": "OK", "msg": "2D BLIND p_g=2 O(3) Wall (cuda, 2.153s): 3/20 monoms | fit=5.10e-09 | EXACT=True"}
+{"ts": "17:41:09", "level": "LEAN", "msg": "Lean 4 2D_BLIND_PG2 verified=True (2.689s) -> cert_sigmoid_nd_2d_blind_pg2_3683a5a1.lean"}
+{"ts": "17:41:14", "level": "3D", "msg": "Cycle #027 -> tools/call sigmoid_nd_reconstruct_surface (n=3 on C^3, 34 monomials)..."}

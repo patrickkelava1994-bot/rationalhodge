@@ -1,0 +1,96 @@
+{
+  "elapsed_sec": 8.217,
+  "monodromy": {
+    "conifold_1_u_1_36": {
+      "u_sing": 0.027777777777777776,
+      "rank_M_minus_I": 1,
+      "eigs_real_rounded": [
+        -1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "apparent_u_m1_24": {
+      "u_sing": -0.041666666666666664,
+      "rank_M_minus_I": 0,
+      "eigs_real_rounded": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "conifold_3_u_m1_12": {
+      "u_sing": -0.08333333333333333,
+      "rank_M_minus_I": 1,
+      "eigs_real_rounded": [
+        -1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "conifold_2_u_1_4": {
+      "u_sing": 0.25,
+      "rank_M_minus_I": 1,
+      "eigs_real_rounded": [
+        -1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "mum_jordan31_ranks": [
+    2,
+    1,
+    1
+  ],
+  "blind_mcp_reconstruct": {
+    "device": "cuda",
+    "max_fit_residual": 2.259995149606168e-13,
+    "raw_unscaled_u_coeffs": [
+      -28.000000000199996,
+      -335.99999999999994,
+      1727.9999999999998
+    ],
+    "snapped_D_phys_coeffs": [
+      "1",
+      "-28",
+      "-336",
+      "1728"
+    ],
+    "exact_blind_match": true
+  },
+  "lean4_cert": {
+    "cert_file": "/home/pat/workspace/math/auto_certs_sigmoid_nn/cert_sigmoid_nn_ebc0d79e.lean",
+    "audit": {
+      "P_coeffs_ascending": [
+        "1",
+        "-28",
+        "-336",
+        "1728"
+      ],
+      "Pprime_A_B_C": {
+        "A": "5184",
+        "B": "-672",
+        "C": "-28"
+      },
+      "miracle_params_p_q": {
+        "p": "5186",
+        "q": "5017"
+      },
+      "block_R1_residual": "-20772",
+      "block_R1_on_miracle_locus": false,
+      "block_R2_identity_holds": true,
+      "block_R3_disc_P": "603979776",
+      "block_R3_disc_P_float": 603979776.0,
+      "block_R3_is_rational_square_C3": true,
+      "full_F17_block_R_green": false
+    },
+    "lean_verified": true,
+    "elapsed_sec": 2.535,
+    "axioms": "'SigmoidNNRuleCert_ebc0d79e.cert_sigmoid_nn_block_R1_and_disc' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SigmoidNNRuleCert_ebc0d79e.cert_sigmoid_nn_block_R2_universal' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  }
+}

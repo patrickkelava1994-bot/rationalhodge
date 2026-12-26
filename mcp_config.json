@@ -10,6 +10,27 @@
         "GLOVE_MATH_WORKSPACE": "/home/pat/workspace/math",
         "GLOVE_NEURAL_WORKSPACE": "/home/pat/workspace/weather9_balanced_depth_fork"
       }
+    },
+    "glove_gauge": {
+      "command": "python3",
+      "args": [
+        "/home/pat/workspace/math/glove/glove_gauge_search.py",
+        "--mcp-stdio"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1",
+        "GLOVE_GAUGE_OUT": "/home/pat/workspace/math/glove/gauge_out"
+      }
+    },
+    "sigmoid_rule_nn": {
+      "command": "python3",
+      "args": [
+        "/home/pat/workspace/math/glove/sigmoid_rule_mcp_server.py"
+      ],
+      "env": {
+        "PYTHONUNBUFFERED": "1",
+        "GLOVE_MATH_WORKSPACE": "/home/pat/workspace/math"
+      }
     }
   }
 }
