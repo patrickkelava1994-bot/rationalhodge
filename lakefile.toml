@@ -306,3 +306,15 @@ name = "hodge113"
 
 [[lean_lib]]
 name = "hodge114"
+
+[[lean_lib]]
+name = "hodge115"
+
+[[lean_lib]]
+name = "hodge116"
+
+[[lean_lib]]
+name = "hodge117_siegert_pde_weights"
+
+[[lean_lib]]
+name = "hodge118_tower_hodge_bridges"
