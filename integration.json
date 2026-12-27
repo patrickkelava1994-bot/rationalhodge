@@ -1,0 +1,34 @@
+{
+  "schema": "wst-hodge-lab-integration/v2",
+  "lab": "wst-hodge-lab",
+  "host": "tbi-production-4",
+  "dispatch": {
+    "mode": "local-bounded",
+    "cpu_only": true,
+    "concurrency": 1,
+    "source_bound": true
+  },
+  "evidence": {
+    "directory": "witnesses",
+    "index": "results/latest.json",
+    "classification": "finite_exact_replay",
+    "kernel_verified": false,
+    "geometric_bridge_verified": false,
+    "geometric_comparison": "literature-dependent explicit rational cycle replication, not kernel checked"
+  },
+  "crosslab": {
+    "registry": "WCAS crosslab adapter hodge-research",
+    "corpus_root": "/datastore2/xavi-wg/math/corpus-index",
+    "ingestion": "adapter registered; smoke and fresh replay passed; corpus publication pending",
+    "direct_queue_writes": false,
+    "valkey_authority": false
+  },
+  "lanes": [
+    "sextic-census",
+    "linear-plane",
+    "rational-projector",
+    "analytic-qcr",
+    "cycle-intersection",
+    "fermat-frontier"
+  ]
+}
