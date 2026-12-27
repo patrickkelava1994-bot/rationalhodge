@@ -30,7 +30,7 @@ The two upstream repositories are Apache-2.0 licensed. This folder links to pinn
 
 ## Proof-shaped integration plan
 
-1. **Make the environment reproducible.** Pin a Lean toolchain and dependencies in an isolated adapter package. The upstream projects pin Lean 4.36.0; this checkout currently has no `lean-toolchain`, and its `lakefile.toml` contains machine-specific absolute dependency paths.
+1. **Make the environment reproducible.** Pin a Lean toolchain and dependencies in an isolated adapter package. The repository root currently has no `lean-toolchain`, and its `lakefile.toml` contains machine-specific absolute dependency paths. The supplied packaging-input snapshot instead specifies Lean 4.37.0, while the inspected upstream projects pin Lean 4.36.0; choose and verify a compatible toolchain before combining them.
 2. **Build the geometric object.** Represent `X₆⁴` as a `HodgeStatement.SmoothProjectiveVariety 5 4` and prove the degree, projective, and smoothness obligations. Keep the target polynomial and coordinate order explicit.
 3. **Realize the arithmetic data.** Construct the map from each relevant Shioda character/eigenspace into rational Betti cohomology. Prove that the selected subspace has Hodge coniveau `(k,c) = (4,2)`.
 4. **Supply actual support.** Construct a closed algebraic subset `Z ⊆ X₆⁴` with `zariskiDim Z + 2 ≤ 4`; prove the chosen Hodge subspace lies in the kernel of `bettiQRestrict` to `X₆⁴ \ Z`. If using the local cycle-class route, also prove that the realized cycles are supported on this `Z` and that their classes restrict to zero.
@@ -47,6 +47,36 @@ local arithmetic certificate
 ```
 
 Each arrow is a separate theorem obligation. A numerical experiment, a character certificate, or a conditional abstract bridge cannot replace any of them.
+
+## Packaging snapshot and local directories
+
+The supplied `rationalhodge-packaging-input.zip` is useful for auditing the bridge, but it is not a runnable source package. It includes the main Fermat/bridge files and Lake configuration, while the configuration still refers to two external local Lake packages named `Stacks` and `Weil`. The corresponding source directories are not in the ZIP. The manifest pins Mathlib and its transitive Git dependencies, but records `Stacks` and `Weil` as path dependencies.
+
+For local development, keep complete checkouts in a documented, portable layout, for example:
+
+```text
+workspace/
+├── rationalhodge/
+└── certified_manifolds_lean/
+    ├── Stacks-012108/
+    └── Weil-main/
+```
+
+Update the Lake `path` entries to relative paths for this layout, or replace them with pinned Git dependencies once their canonical repository URLs and compatible revisions are confirmed. Each dependency directory must contain its Lake configuration and required Lean sources; copying just the imported modules is not enough unless their transitive imports are included too. Do not publish machine-specific `/home/...` paths in the package configuration.
+
+Keep the Hodge Computer projects as separate, pinned checkouts rather than merging their source trees into this workspace:
+
+```text
+workspace/
+├── rationalhodge/
+└── hodge-computer/
+    ├── statement/   # required for the proposed GHC interface
+    └── sextics/     # optional; a separate polynomial-certificate route
+```
+
+The adapter should depend on the smallest necessary upstream module set and record exact commits and licenses. Before sharing a Lake environment, test whether the Lean 4.36.0 upstream projects and the supplied Lean 4.37.0 package snapshot can coexist; otherwise keep independent packages and expose a small stable interface.
+
+The ZIP has only a subset of the root Lake package's declared libraries. It also contains `hodge37.py`, which is Lean source with imports of absent `hodge16` and `hodge30`, and `hodgepy3.py`, which begins with shell commands rather than valid Python. Neither belongs in a minimal merger package as-is. Include `hodge37.lean` and its full dependency closure only if that development is deliberately in scope; repair or exclude `hodgepy3.py`. Python experiments should have separate, script-specific dependency metadata.
 
 ## Explicit non-goals for this groundwork
 
