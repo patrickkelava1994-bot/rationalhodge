@@ -1,0 +1,39 @@
+{
+  "claim_id": "2c0c511ebf6ac37c09b7fbeb4df40a323363a8af6434999c44387575af3f7794",
+  "evidence_kind": "finite_exact_replay",
+  "geometric_bridge_verified": false,
+  "kernel_verified": false,
+  "lab": "wst-hodge-lab",
+  "lane": "analytic-qcr",
+  "production_authority": false,
+  "replay": "fresh deterministic recomputation; not independent formal proof",
+  "result": {
+    "all_three_anchor_families_match": true,
+    "anchor_numerators": [
+      656514225221589,
+      177603622859984,
+      86813958404375,
+      53900266218349,
+      37997442013414
+    ],
+    "baseline_max_rational_width": "9.0340991E-22",
+    "baseline_terms_per_anchor": 8192,
+    "delta15_lower": "309258391604087/8796093022208",
+    "delta24_lower": "61851678320817/8796093022208",
+    "dyadic_bits": 44,
+    "finite_arithmetic_only": true,
+    "outer_cell_orbit_residual_lower": "-19/105553116266496",
+    "outer_cell_orbit_residual_upper": "23/52776558133248",
+    "pi_squared_cell_numerator": 173627916808750,
+    "reconstructed_direct_ladder_terms_total": 16,
+    "reconstructed_max_rational_width": "2.1493774E-16",
+    "separate_pi_atan_terms_total": 64,
+    "short_max_rational_width": "4.9118954E-17",
+    "short_terms_per_anchor": 16
+  },
+  "result_sha256": "95866c8d7860755312b3c6e3eafc086da5b664726bb0d4269e40ce2b2f0531a3",
+  "schema": "wst-hodge-evidence/v1",
+  "source_sha256": "32344a4c115bab78df5b216d3a7c429605956a9e3a3901e02bdac478836ec859",
+  "status": "passed",
+  "verified_at": "2026-12-27T10:43:12.211280+00:00"
+}
