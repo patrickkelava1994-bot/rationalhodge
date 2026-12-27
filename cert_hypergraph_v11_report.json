@@ -1,21 +1,21 @@
 {
   "version": "11.0-LTS",
   "workspace_scan": {
-    "scanned_at": "2026-12-26 21:54:28",
-    "n_hodge_modules": 175,
-    "n_auto_certs": 61,
-    "total_theorems": 1040,
+    "scanned_at": "2026-12-27 01:25:07",
+    "n_hodge_modules": 182,
+    "n_auto_certs": 43,
+    "total_theorems": 1065,
     "sorry_files": [],
     "native_decide_files": [
       "hodge228.lean",
       "hodge232.lean"
     ],
     "domain_counts": {
-      "Fermat_GHC": 23,
-      "Core_Bridge": 39,
-      "NonKummer_K3": 20,
+      "Fermat_GHC": 24,
+      "Core_Bridge": 41,
+      "NonKummer_K3": 21,
       "CM_NonAbelian": 42,
-      "KugaSatake_pg2": 31,
+      "KugaSatake_pg2": 34,
       "Analytic_Sigmoid": 20
     }
   },
@@ -23,10 +23,10 @@
     "proved_bridges": 8,
     "open_reduction_steps": 4,
     "certified_dead_ends": 7,
-    "hodge_modules_scanned": 175,
-    "auto_certs_scanned": 61,
-    "total_theorems_scanned": 1040,
-    "clean_modules": 173,
+    "hodge_modules_scanned": 182,
+    "auto_certs_scanned": 43,
+    "total_theorems_scanned": 1065,
+    "clean_modules": 180,
     "sorry_modules": 0
   },
   "next_frontier_ranked": [
@@ -431,129 +431,6 @@
   ],
   "recent_modules": [
     {
-      "id": "hodge258",
-      "file": "hodge258.lean",
-      "namespace": "GLoVEBlockR",
-      "domain": "KugaSatake_pg2",
-      "n_theorems": 3,
-      "theorems": [
-        "block_R1_miracle_normal_form_residual",
-        "block_R2_equal_discriminant_identity",
-        "block_R3_disc_P_negative_not_a_square"
-      ],
-      "imports_local": [],
-      "has_sorry": false,
-      "has_native_decide": false,
-      "status": "PROVED_BRIDGE"
-    },
-    {
-      "id": "hodge259",
-      "file": "hodge259.lean",
-      "namespace": "Hodge259",
-      "domain": "Analytic_Sigmoid",
-      "n_theorems": 17,
-      "theorems": [
-        "sigmoid_differential_algebraic_identity",
-        "split_vortex_differential_algebraic_identity",
-        "hasDerivAt_splitSigmoidC",
-        "hasDerivAt_exp_cubic_sigmoid",
-        "quadratic_coefficient_reconstruction_unique",
-        "phase_log_deriv_uniquely_determines_cubic_Pprime",
-        "splitRationalMap_denominator_pos",
-        "hasDerivAt_splitRationalMap",
-        "reciprocal_chart_at_infinity",
-        "reciprocal_chart_matches_map",
-        "reciprocal_chart_has_quadratic_contact",
-        "finite_critical_point_minus_one"
-      ],
-      "imports_local": [],
-      "has_sorry": false,
-      "has_native_decide": false,
-      "status": "PROVED_BRIDGE"
-    },
-    {
-      "id": "hodge260",
-      "file": "hodge260.lean",
-      "namespace": "InfiniteF17BlockR1R2R3ParametricFamily",
-      "domain": "KugaSatake_pg2",
-      "n_theorems": 3,
-      "theorems": [
-        "cubic_discriminant_complete_square",
-        "infinite_3param_f17_block_R1_R2_R3_family",
-        "concrete_C3_witness_1_1_third"
-      ],
-      "imports_local": [],
-      "has_sorry": false,
-      "has_native_decide": false,
-      "status": "PROVED_BRIDGE"
-    },
-    {
-      "id": "hodge261",
-      "file": "hodge261.lean",
-      "namespace": "HeisenbergNonKummerK3ThirdConifoldAndRiemannScheme",
-      "domain": "NonKummer_K3",
-      "n_theorems": 2,
-      "theorems": [
-        "heisenberg_third_conifold_node_family_at_minus_one_twelfth",
-        "heisenberg_k3_riemann_scheme_indicial_factorizations"
-      ],
-      "imports_local": [],
-      "has_sorry": false,
-      "has_native_decide": false,
-      "status": "PROVED_BRIDGE"
-    },
-    {
-      "id": "hodge262",
-      "file": "hodge262.lean",
-      "namespace": "HeisenbergNonKummerK3AbelWronskianAndMonodromy",
-      "domain": "NonKummer_K3",
-      "n_theorems": 4,
-      "theorems": [
-        "heisenberg_k3_abel_wronskian_partial_fractions",
-        "heisenberg_k3_physical_cubic_discriminant_log_deriv",
-        "picard_lefschetz_rank4_reflection_and_mum_jordan31",
-        "mum_0001_irreducible_non_product_obstruction"
-      ],
-      "imports_local": [],
-      "has_sorry": false,
-      "has_native_decide": false,
-      "status": "PROVED_BRIDGE"
-    },
-    {
-      "id": "hodge263",
-      "file": "hodge263.lean",
-      "namespace": "HeisenbergNonKummerK3ExplicitAlgebraicCycles",
-      "domain": "NonKummer_K3",
-      "n_theorems": 4,
-      "theorems": [
-        "heisenberg_k3_three_quadric_splittings",
-        "splitting_discriminant_product_matches_blind_Dphys",
-        "smooth_nonkummer_F10_explicit_algebraic_cycles",
-        "heisenberg_k3_cm_lines_at_psi_zero"
-      ],
-      "imports_local": [],
-      "has_sorry": false,
-      "has_native_decide": false,
-      "status": "PROVED_BRIDGE"
-    },
-    {
-      "id": "hodge264",
-      "file": "hodge264.lean",
-      "namespace": "UniversalAllAlphaHeisenbergNonKummerK3",
-      "domain": "NonKummer_K3",
-      "n_theorems": 4,
-      "theorems": [
-        "heisenberg_all_alpha_three_quadric_splittings",
-        "heisenberg_all_alpha_physical_discriminant_square_law",
-        "heisenberg_all_alpha_abel_wronskian_cleared_identity",
-        "heisenberg_all_alpha_dwork_and_kummer_wall_limits"
-      ],
-      "imports_local": [],
-      "has_sorry": false,
-      "has_native_decide": false,
-      "status": "PROVED_BRIDGE"
-    },
-    {
       "id": "hodge265",
       "file": "hodge265.lean",
       "namespace": "Full4ParamNonKummerK3AndIndex2CMWeilBridge",
@@ -849,6 +726,122 @@
         "wall1_c6_F11cubed_Qzeta40_lock",
         "wall1_c9_F11cubed_Qzeta20_lock",
         "wall1_c10_F11cubed_Qzeta40_lock"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge284",
+      "file": "hodge284.lean",
+      "namespace": "MixedPartialVennSieveInteriorH20AndHorikawaPDEBridge",
+      "domain": "NonKummer_K3",
+      "n_theorems": 4,
+      "theorems": [
+        "venn_3circle_mixed_partial_sieve",
+        "exp_monomial_D111_D222_eigenvalues_and_ratio",
+        "dwork_k3_pg1_and_horikawa_pg2_exact_pdes_and_mode_separation",
+        "nonkummer_3d_k3_quartic_D111_and_D222"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge285",
+      "file": "hodge285.lean",
+      "namespace": "Wall1BaileyKugaSatake4F3ProductDifferentialAndPellCoverBridge",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 3,
+      "theorems": [
+        "universal_bailey_kuga_satake_4th_order_ode_factorization",
+        "wall1_pell_cover_schwarzian_pole_cancellation",
+        "wall1_4f3_parameters_and_rational_pell_moduli"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge286",
+      "file": "hodge286.lean",
+      "namespace": "ConjoinedPerimeterHeronCayleyMengerAndKSCurveP61Bridge",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 4,
+      "theorems": [
+        "two_circle_conjoined_perimeter_and_heron_algebraic_collapse",
+        "three_sphere_cayley_menger_jacobian_det",
+        "inclusion_exclusion_mixed_partial_and_perimeter_conservation",
+        "wall1_ks_curve_p61_pell_moduli_and_trace_locks"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge287",
+      "file": "hodge287.lean",
+      "namespace": "PythagoreanCayleyCubicBifurcationHierarchyAndWeakSieveBridge",
+      "domain": "Core_Bridge",
+      "n_theorems": 4,
+      "theorems": [
+        "pythagorean_2d_heron_global_maximum_law",
+        "pythagorean_3d_gram_det_and_sos_tri_lock",
+        "cayley_cubic_bifurcation_combinations_hierarchy",
+        "discrete_weak_mixed_partial_annihilates_1d_shadows"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge288",
+      "file": "hodge288.lean",
+      "namespace": "FrickeCayleyQzeta20MonodromyAndKSCurveY60ZeroParamBridge",
+      "domain": "KugaSatake_pg2",
+      "n_theorems": 4,
+      "theorems": [
+        "universal_fricke_all_det_and_cayley_cubic_bridge",
+        "wall1_cayley_fricke_Qzeta20_monodromy_interlacing",
+        "ks_curve_y60_genus54_quotient_tower_and_involution41",
+        "wall1_ks_zero_param_quartic_twist_five_prime_locks"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge289",
+      "file": "hodge289.lean",
+      "namespace": "FermatTorusSemidirectBridgeAndKSCurveSigma19Quotient",
+      "domain": "Fermat_GHC",
+      "n_theorems": 3,
+      "theorems": [
+        "fermat_poly_torus_and_perm_semidirect_invariance",
+        "functorial_alg_perm_discharge",
+        "ks_curve_sigma19_nonabelian_involution_and_genus26"
+      ],
+      "imports_local": [],
+      "has_sorry": false,
+      "has_native_decide": false,
+      "status": "PROVED_BRIDGE"
+    },
+    {
+      "id": "hodge290",
+      "file": "hodge290.lean",
+      "namespace": "PythagoreanPeriodQuadricFrameAndZZSelfCorrespondenceBridge",
+      "domain": "Core_Bridge",
+      "n_theorems": 3,
+      "theorems": [
+        "period_quadric_isotropic_iff_pythagorean_two_frame",
+        "pythagorean_defect_and_saturation_identity",
+        "zz_idempotent_projector_yields_nonzero_alg_witness"
       ],
       "imports_local": [],
       "has_sorry": false,
