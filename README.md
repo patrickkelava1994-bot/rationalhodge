@@ -1,90 +1,28 @@
-# Hodge Frontier + Aoki Lean/Python Overlay
+# Fermat certificate Atlas — degree 50
 
-This bundle is an **overlay** for the public repository:
+Prepared for sharing with the rationalhodge collaborator on 2026-12-28.
 
-- Repository: `https://github.com/patrickkelava1994-bot/rationalhodge`
-- Branch: `main`
-- Snapshot inspected: 2026-12-28
-- Latest source declarations used: `FermatFourfoldHodge.lean` and `FermatHodgeBridgeCore.lean`
+## Original Atlas output (direct run)
 
-It does not replace the repository's source files. Copy the two source files in this bundle into the repository root (or keep them in a separate folder added to the Lake search path).
+The files under `direct/` are the unedited Lean and JSON output of the public `fermat_cert_atlas.py` generator from Patrick Kelava's rationalhodge repository:
 
-## Files
+- https://github.com/patrickkelava1994-bot/rationalhodge/blob/main/fermat_cert_atlas.py
+- Exact Git blob: `8226eea018ab4a340a49b40587d480a8c22f795b`.
 
-- `HodgeFrontierAokiAudit.lean` — Lean overlay. It exposes the existing Aoki odd/even standard elements and their closure under permutation/Galois scaling; replays the degree-33 exceptional character's level-66 arithmetic lift and the other degree-33 quasi-decomposition in the repo's `IsAlgCert` calculus; records the existing finite fourfold lanes and degree-35 sixfold witness; and states the actual cycle-class bridge only conditionally.
-- `hodge_frontier_aoki.py` — independent finite scanner for length-six Fermat-fourfold Shioda Hodge characters. It checks every unit modulo each selected degree and classifies characters by vanishing pairs, zero-sum triples, Aoki d=4/d=5 standard orbits, and one-pair quasi-decompositions. It can compare the pre-Aoki/quasi primitive orbit set with the tables in `FermatFourfoldHodge.lean`.
-- `test_frontier.py` — regression tests for the degree-33 scan and lift identities.
-- `HodgeFrontierScan_3_35.json` and `.csv` — the executed finite scan for degrees 3 through 35 (without a local Lean-table comparison).
-- `DEGREE33_RESEARCH_NOTE.md` — explains the da Silva degree-33 witness and the 2026 level-lifted route found in the literature.
-- `SOURCE_SNAPSHOT.md` — provenance and mathematical scope.
-- `run_overlay.sh` — one-shot scanner, Lean build, and Lean audit from the repository root.
+The requested full depth-3 run was started separately, passed the built-in audit, but had not emitted output at packaging time. To obtain a usable result without waiting for it, the original script was run with depth 0 instead of 3:
 
-## Run the Lean overlay
-
-From the repository root, after copying the overlay files there:
-
-```bash
-lake build FermatFourfoldHodge FermatHodgeBridgeCore
-lake env lean HodgeFrontierAokiAudit.lean
+```sh
+python3 fermat_cert_atlas.py --degrees 50 --lifts 2,3,5 --lift-depth 0 --twopair-max-deg 400 --time-budget 7200 --json-out atlas_50_deep.json --emit-lean FermatFourfoldHodgeNext_50.lean
 ```
 
-Or run `./run_overlay.sh` to execute the scanner, compare the loaded primitive-orbit tables, build the two Lean modules, and elaborate the audit. The repository must already have its normal Lean/Mathlib dependencies and local Stacks/Weil paths configured. This bundle does not vendor the full repository.
+The original requested filenames are retained inside `direct/`, but these are **direct-search outputs**, not the completed depth-3 run or files copied from the collaborator's workstation. The built-in audit passed. There are 17 indecomposable Galois-orbit representatives: 13 cancel1, 2 Aoki, 1 two-pair, and 1 open.
 
-## Run the Python scanner
+## WST supplement (separate contribution)
 
-Check the existing finite degree range and cross-check orbit tables:
+The files under `supplement/` extend the direct-run data with a WST two-step cancellation chain for the one remaining representative `[1,7,27,30,41,44]`, ending in the degree-50 Aoki standard tuple with parameter 4. The certificate is emitted using the upstream Atlas's own recursive term emitter. All 17 representative certificates were replayed in Python, including each exact multiset identity and Hodge condition in the nested chain. The resulting census has 13 cancel1, 2 Aoki and 2 two-pair certificates, with no open representative.
 
-```bash
-python3 hodge_frontier_aoki.py \
-  --degrees 3-22 \
-  --lean-file FermatFourfoldHodge.lean \
-  --json-out hodge_frontier_3_22.json
-```
+The supplemental script `augment_atlas.py` reproduces the augmented output when run alongside the upstream generator with the included `direct/` and `supplement/` directories. It is a WST addition, not an upstream search result.
 
-Explore new degrees, including the degree-33 neighborhood:
+## Lean usage and qualification
 
-```bash
-python3 hodge_frontier_aoki.py \
-  --degrees 23-35 \
-  --json-out hodge_frontier_23_35.json
-```
-
-Inspect candidate residual characters for degree 33:
-
-```bash
-python3 hodge_frontier_aoki.py --degrees 33 --show-residual 50
-```
-
-The script has a per-degree fixed-sum enumeration cap of 5,000,000 candidates by default. Raise it explicitly with `--max-candidates` if a larger degree needs it.
-
-## How to read the scanner
-
-The script enumerates sorted tuples
-
-\[
-  1 \le a_i < m,\qquad \sum_i a_i=3m,
-\]
-
-and checks the Shioda type-(2,2) condition
-
-\[
-  \sum_i (t a_i\bmod m)=3m
-  \quad\text{for every }t\in(\mathbb Z/m\mathbb Z)^\times.
-\]
-
-It classifies certificate patterns:
-
-- a vanishing pair `a_i + a_j = m`;
-- a zero-sum triple modulo `m`;
-- an Aoki standard element with `d=4` (even) or `d=5` (odd), up to permutation and Galois scaling;
-- a da Silva-style quasi-decomposition: after adjoining one vanishing pair, the eight entries split into two grade-2 Hodge quadruples.
-
-A residual is **not** a counterexample and is **not** known to be non-algebraic. It only means the character was not recognized by these implemented patterns. The repository's full `IsAlgCert` calculus also has join, gluing, cancellation, descent and ascent constructors; Python deliberately does not pretend to implement or prove the geometric correspondences.
-
-## Mathematical boundary
-
-The source Lean file proves the arithmetic Hodge property of Aoki standard elements for all admissible `m,d,a`, and provides `IsAlgCert` constructors for them. The finite fourfold results include all Hodge characters for `3 ≤ m ≤ 18`, plus the listed primitive orbit tables at `m=20` and `m=22`. The overlay now also formalizes the two degree-33 residual-orbit reductions inside the certificate calculus: one via the `m=66` level lift, the other via the `(12,21)` quasi-decomposition. The degree-35 object `xi35` is an eight-entry Hodge `(3,3)` character with a zero-sum triple; the source theorem does not state it as a fourfold certificate.
-
-The key missing step is still geometric: the abstract `FermatHodgeBridge.FermatCohomologyBridge` must be instantiated with genuine cohomology, genuine rational algebraic-cycle classes, and a real Chow-to-Betti cycle-class map. The added conditional theorems make these identifications explicit; they do not supply them. For the degree-33 result, the correspondences, level-66 cycle construction, and finite pull-push/descent maps also remain external geometric inputs. See `DEGREE33_RESEARCH_NOTE.md`.
-
-No claim is made here that the general rational Hodge conjecture has been proved.
+Both Lean files are generated fragments intended for insertion into the matching upstream `FermatFourfoldHodge.lean` before its final namespace `end`. Choose one version, not both. No Lean compilation or kernel qualification has been performed here. The augmented output provides individual representative certificates and a grammar table, not a kernel-qualified exhaustive degree-50 theorem. The results are combinatorial certificate data, not a self-contained proof of geometric algebraicity or the general Hodge conjecture. Preserve upstream attribution and verify against the appropriate source before merging.

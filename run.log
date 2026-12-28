@@ -1,0 +1,6 @@
+Validating engine against the shipped audit (m in 3..22)...
+  exact match: multisets, indecomposables, orbits, table reps, genIndec6 semantics.
+m= 50 (2·5^2     phi=20) orbits=  17 kinds={'cancel1': 13, 'OPEN': 1, 'aoki': 2, 'twopair': 1} [12.1s]
+      OPEN: [1, 7, 27, 30, 41, 44]
+JSON atlas -> direct/atlas_50_deep.json
+Lean fragment -> direct/FermatFourfoldHodgeNext_50.lean
