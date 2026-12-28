@@ -1,21 +1,34 @@
-Spreadsheet runtime warmup failed during python startup
-Traceback (most recent call last):
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
-  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
-artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
-test_formula_specialization (test_kalmar_totient_generating_function.KalmárGeneratingFunctionTests.test_formula_specialization) ... ok
-test_other_prime_pair (test_kalmar_totient_generating_function.KalmárGeneratingFunctionTests.test_other_prime_pair) ... ok
-test_p2_q3_grid (test_kalmar_totient_generating_function.KalmárGeneratingFunctionTests.test_p2_q3_grid) ... ok
-test_small_values (test_kalmar_totient_generating_function.KalmárGeneratingFunctionTests.test_small_values) ... ok
+KALMAR MATCHED-CYCLE PERIOD CHECK — TEST RESULTS
 
-----------------------------------------------------------------------
-Ran 4 tests in 0.005s
+Run:
+  python3 kalmar_matched_cycle_check.py \
+    --x-values 0.01 0.02 0.05 0.10 0.20 0.30 \
+    --dps 60 --tol 1e-25 \
+    --json-out kalmar_matched_cycle_report.json
 
-OK
+Result: PASS for both independent cycles at all six regular fibers.
 
-exit_code=0
+Maximum relative period-identity errors by x:
+  x=0.01  right=1.9312334e-31  upper-cross=6.7751383e-31
+  x=0.02  right=1.9245659e-32  upper-cross=3.2587926e-32
+  x=0.05  right=2.5521888e-31  upper-cross=2.7802376e-31
+  x=0.10  right=2.2428697e-31  upper-cross=2.8064147e-31
+  x=0.20  right=2.8691971e-31  upper-cross=2.1761043e-31
+  x=0.30  right=2.2175468e-31  upper-cross=4.1870918e-31
+
+At x=0.05, the upper-cross quartic cycle gives:
+  quartic period =  0.836012431946961143995875865244
+  Jacobian period = -0.278670810648987047998625288415
+  -3 * Jacobian period = 0.836012431946961143995875865245
+
+This reproduces the real period value already recorded in the PF report and
+identifies the corresponding Jacobian cycle by the explicit root map.
+
+A separate CLI test supplied exact I(x), J(x) copied from the repository's
+kalmar_picard_fuchs_report(2).json; both invariant comparisons returned PASS.
+
+Interpretation:
+  The two tested quartic cycles map to the two adjacent Jacobian branch-arc
+  cycles. Their periods agree with the constant factor -3 at all tested x.
+  This is strong numerical corroboration of the exact fiberwise bridge, but
+  not a formal proof of the PF derivation or global monodromy/descent.

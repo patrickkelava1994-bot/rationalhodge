@@ -1,73 +1,75 @@
-# Kalmár–totient bivariate generating-function certificate
+# Kalmár matched-cycle period check
 
-This small package is a standard-library-only exact arithmetic check for the
-combinatorial input to the Euler-totient-weighted Kalmár surface.
+This package numerically checks the quartic-to-Jacobian bridge on **two
+independent homology cycles** at several regular fibers of the Kalmár model.
+
+For a chosen root \(\alpha\) of the quartic, write
+
+\[
+F(x,\alpha+t)=a_4t^4+Bt^3+Ct^2+Dt,
+\]
+
+where \(D=F_y(x,\alpha)\). The root-based map is
+
+\[
+U=\frac{9D}{y-\alpha}+3C,\qquad
+V=\frac{27D w}{(y-\alpha)^2},
+\]
+
+and the fiber identities are
+
+\[
+V^2=U^3-27I(x)U-27J(x),\qquad
+\frac{dU}{V}=-\frac13\frac{dy}{w}.
+\]
+
+## What the script tests
+
+At each selected real \(x\), it chooses the lower-left quartic branch point
+as \(\alpha\), then maps two quartic cycles:
+
+- the right lower-to-upper conjugate pair, mapped to the upper/middle real
+  roots of the Jacobian cubic;
+- the upper-left-to-upper-right pair, mapped to the lower/middle real roots.
+
+Those adjacent branch-arc cycles give a rank-two basis of \(H_1\) on the
+smooth genus-one fiber. The script independently integrates the quartic and
+cubic paths, checks the cubic equation and differential identity, continues
+the square-root sheet along the mapped path, and compares the two closed-cycle
+periods with the factor \(-3\).
+
+The continuation is important: the mapped path crosses the principal
+square-root branch cut in the cubic coordinate. Resetting `sqrt` to its
+principal value independently at every point can flip the sheet and produce
+misleading period values.
+
+## Requirements
+
+```bash
+python3 -m pip install sympy mpmath
+```
 
 ## Run
 
-```bash
-python3 kalmar_totient_generating_function.py
-python3 -m unittest -v
-```
-
-To cross-check the 5×5 table embedded in the K3 report:
+From the directory containing the script:
 
 ```bash
-python3 kalmar_totient_generating_function.py \
-  --p 2 --q 3 --imax 4 --jmax 4 \
-  --report euler_totient_kalmar_k3_report.json \
-  --json-out kalmar_totient_gf_certificate.json
+python3 kalmar_matched_cycle_check.py \
+  --report "../kalmar_picard_fuchs_report(2).json" \
+  --x-values 0.01 0.02 0.05 0.10 0.20 0.30 \
+  --dps 60 \
+  --tol 1e-25 \
+  --json-out kalmar_matched_cycle_report.json
 ```
 
-The report path above is the K3 construction report, not the Picard–Fuchs
-report. Shell-quote paths containing parentheses, for example
-`"kalmar_picard_fuchs_report(2).json"`.
-
-## Exact identity
-
-For distinct primes \(p,q\),
-
-\[
-C_{p,q}(X,Y)=
-\frac{(1-pX)(1-qY)}
-{2(1-pX)(1-qY)-(1-X)(1-Y)}.
-\]
-
-Equivalently,
-
-\[
-C_{p,q}(X,Y)=
-\frac{1-pX-qY+pqXY}
-{1+(1-2p)X+(1-2q)Y+(2pq-1)XY}.
-\]
-
-For \(p=2,q=3\),
-
-\[
-C_{2,3}(X,Y)=\frac{1-2X-3Y+6XY}{1-3X-5Y+11XY}.
-\]
-
-The corresponding one-variable Dirichlet series is
-
-\[
-\sum_{n\ge1}K_\varphi(n)n^{-s}=\frac{\zeta(s)}{2\zeta(s)-\zeta(s-1)},
-\]
-initially in a sufficiently far-right half-plane where the geometric
-Dirichlet-series expansion converges absolutely.
-
-The script computes the coefficient table in two independent ways:
-(1) the defining weighted Kalmár recurrence and (2) the coefficient recurrence
-obtained by multiplying by the displayed denominator. It asserts exact integer
-equality of every coefficient.
+The `--report` argument is optional. When supplied, the script checks that
+the report's exact `I(x)` and `J(x)` agree with the invariants recomputed from
+the Kalmár quartic.
 
 ## Scope
 
-This package certifies the finite arithmetic table and its rational bivariate
-generating-function recurrence. It does not certify smoothness of the branch
-divisor, K3 geometry, the Gauss–Manin connection, the Picard–Fuchs operator,
-the period gauge, or a Chow/Betti correspondence. It is not a Lean proof.
-
-The repository's current Jacobian self-test is the un-suffixed
-`kalmar_pf_jacobian_selftest.py`; the older `kalmar_pf_jacobian_selftest(1).py`
-is a legacy duplicate with a positional report argument. Use the current file
-when passing `--report`.
+The output is high-precision numerical corroboration at the listed fibers. It
+is not a formal proof of the Picard–Fuchs derivation, global monodromy, or
+pointwise descent over \(\mathbb Q(x)\). Keep this report alongside, not in
+place of, the exact algebraic bridge and the exact scalar-ODE coefficient
+checks.

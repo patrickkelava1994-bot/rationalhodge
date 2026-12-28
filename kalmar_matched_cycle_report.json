@@ -1,0 +1,440 @@
+{
+  "schema": "kalmar-matched-cycle-period-check/v2",
+  "method": "two independent quartic branch cycles mapped to adjacent Jacobian cubic arcs; both periods are independently quadrature-checked with the transported square-root sheets",
+  "report_invariant_match": {
+    "I_exact_match": true,
+    "J_exact_match": true
+  },
+  "precision_digits": 60,
+  "relative_tolerance": "1e-25",
+  "points": [
+    {
+      "x": "0.01",
+      "quartic_roots": [
+        [
+          "-0.203733234501096464",
+          "-0.167762185287711082"
+        ],
+        [
+          "-0.203733234501096464",
+          "0.167762185287711082"
+        ],
+        [
+          "0.104551222344034909",
+          "-0.209685908702495693"
+        ],
+        [
+          "0.104551222344034909",
+          "0.209685908702495693"
+        ]
+      ],
+      "base_root_alpha": [
+        "-0.203733234501096464",
+        "-0.167762185287711082"
+      ],
+      "cycles": [
+        {
+          "cycle": "right_conjugate_pair",
+          "quartic_root_indices": [
+            2,
+            3
+          ],
+          "jacobian_root_indices": [
+            2,
+            1
+          ],
+          "quartic_closed_cycle_period": "(-4.26474105701717473999066573993e-39 + 0.980341725700777748455651103598j)",
+          "matched_jacobian_closed_cycle_period": "(0.0 - 0.326780575233592582818550367866j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "1.9312334e-31",
+          "max_cubic_map_relative_error": "3.3080904e-59",
+          "max_differential_identity_relative_error": "1.5380169e-61",
+          "endpoint_2torsion_absolute_error": "5.9740947e-59",
+          "sampled_min_Re_F": "0.0228260462722",
+          "sampled_max_Im_U_image": "-1.12349553856",
+          "status": "PASS"
+        },
+        {
+          "cycle": "upper_cross_pair",
+          "quartic_root_indices": [
+            1,
+            3
+          ],
+          "jacobian_root_indices": [
+            0,
+            1
+          ],
+          "quartic_closed_cycle_period": "(0.900211041131893253878237730992 - 1.28063878796544303762061863398e-31j)",
+          "matched_jacobian_closed_cycle_period": "(-0.300070347043964417959412576997 + 5.55850347573594684052701240571e-32j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "6.7751383e-31",
+          "max_cubic_map_relative_error": "3.9627765e-59",
+          "max_differential_identity_relative_error": "1.2111274e-61",
+          "endpoint_2torsion_absolute_error": "4.4528273e-59",
+          "sampled_min_Re_F": "0.0149426874377",
+          "sampled_max_Im_U_image": "-0.616828820693",
+          "status": "PASS"
+        }
+      ],
+      "max_period_identity_relative_error": "6.7751383e-31",
+      "status": "PASS"
+    },
+    {
+      "x": "0.02",
+      "quartic_roots": [
+        [
+          "-0.201336159221793283",
+          "-0.165628820209593271"
+        ],
+        [
+          "-0.201336159221793283",
+          "0.165628820209593271"
+        ],
+        [
+          "0.103009550194993704",
+          "-0.207486211558338642"
+        ],
+        [
+          "0.103009550194993704",
+          "0.207486211558338642"
+        ]
+      ],
+      "base_root_alpha": [
+        "-0.201336159221793283",
+        "-0.165628820209593271"
+      ],
+      "cycles": [
+        {
+          "cycle": "right_conjugate_pair",
+          "quartic_root_indices": [
+            2,
+            3
+          ],
+          "jacobian_root_indices": [
+            2,
+            1
+          ],
+          "quartic_closed_cycle_period": "(-4.20193437343954706710120852609e-39 + 0.96411128584915498036258835664j)",
+          "matched_jacobian_closed_cycle_period": "(5.8928919928623195410847642759e-33 - 0.32137042861638499345419611888j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "1.9245659e-32",
+          "max_cubic_map_relative_error": "2.0278228e-59",
+          "max_differential_identity_relative_error": "1.7530465e-61",
+          "endpoint_2torsion_absolute_error": "1.9913649e-59",
+          "sampled_min_Re_F": "0.0230278201381",
+          "sampled_max_Im_U_image": "-1.16404662122",
+          "status": "PASS"
+        },
+        {
+          "cycle": "upper_cross_pair",
+          "quartic_root_indices": [
+            1,
+            3
+          ],
+          "jacobian_root_indices": [
+            0,
+            1
+          ],
+          "quartic_closed_cycle_period": "(0.884913745792080059900792181709 - 7.92993191253381261694821347125e-32j)",
+          "matched_jacobian_closed_cycle_period": "(-0.294971248597360019966930727236 + 2.90860889547917166470804382397e-32j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "3.2587926e-32",
+          "max_cubic_map_relative_error": "3.0757221e-59",
+          "max_differential_identity_relative_error": "1.7263542e-61",
+          "endpoint_2torsion_absolute_error": "3.9827298e-59",
+          "sampled_min_Re_F": "0.0150112606533",
+          "sampled_max_Im_U_image": "-0.636396615761",
+          "status": "PASS"
+        }
+      ],
+      "max_period_identity_relative_error": "3.2587926e-32",
+      "status": "PASS"
+    },
+    {
+      "x": "0.05",
+      "quartic_roots": [
+        [
+          "-0.193605992170621517",
+          "-0.158763582059767545"
+        ],
+        [
+          "-0.193605992170621517",
+          "0.158763582059767545"
+        ],
+        [
+          "0.098078807638770725",
+          "-0.200363907774586105"
+        ],
+        [
+          "0.098078807638770725",
+          "0.200363907774586105"
+        ]
+      ],
+      "base_root_alpha": [
+        "-0.193605992170621517",
+        "-0.158763582059767545"
+      ],
+      "cycles": [
+        {
+          "cycle": "right_conjugate_pair",
+          "quartic_root_indices": [
+            2,
+            3
+          ],
+          "jacobian_root_indices": [
+            2,
+            1
+          ],
+          "quartic_closed_cycle_period": "(7.40872612624613874418232103779e-37 + 0.912140355953465999962924059203j)",
+          "matched_jacobian_closed_cycle_period": "(5.75235821292413569495142583312e-33 - 0.304046785317821999987641353067j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "2.5521888e-31",
+          "max_cubic_map_relative_error": "3.1106367e-59",
+          "max_differential_identity_relative_error": "2.0052212e-61",
+          "endpoint_2torsion_absolute_error": "4.9784122e-59",
+          "sampled_min_Re_F": "0.0237140303379",
+          "sampled_max_Im_U_image": "-1.30921688108",
+          "status": "PASS"
+        },
+        {
+          "cycle": "upper_cross_pair",
+          "quartic_root_indices": [
+            1,
+            3
+          ],
+          "jacobian_root_indices": [
+            0,
+            1
+          ],
+          "quartic_closed_cycle_period": "(0.836012431946961143995875865244 - 7.74639377360789164268765788949e-33j)",
+          "matched_jacobian_closed_cycle_period": "(-0.278670810648987047998625288415 + 7.96730247204022321419759027237e-32j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "2.7802376e-31",
+          "max_cubic_map_relative_error": "4.7615276e-59",
+          "max_differential_identity_relative_error": "1.3095589e-61",
+          "endpoint_2torsion_absolute_error": "7.9654596e-59",
+          "sampled_min_Re_F": "0.0152453381555",
+          "sampled_max_Im_U_image": "-0.705971239694",
+          "status": "PASS"
+        }
+      ],
+      "max_period_identity_relative_error": "2.7802376e-31",
+      "status": "PASS"
+    },
+    {
+      "x": "0.10",
+      "quartic_roots": [
+        [
+          "-0.179177274020876856",
+          "-0.145961042176668643"
+        ],
+        [
+          "-0.179177274020876856",
+          "0.145961042176668643"
+        ],
+        [
+          "0.0888977610879943708",
+          "-0.186986138075865417"
+        ],
+        [
+          "0.0888977610879943708",
+          "0.186986138075865417"
+        ]
+      ],
+      "base_root_alpha": [
+        "-0.179177274020876856",
+        "-0.145961042176668643"
+      ],
+      "cycles": [
+        {
+          "cycle": "right_conjugate_pair",
+          "quartic_root_indices": [
+            2,
+            3
+          ],
+          "jacobian_root_indices": [
+            2,
+            1
+          ],
+          "quartic_closed_cycle_period": "(-7.61209310519046340553269277003e-39 + 0.81582049774569839663567799973j)",
+          "matched_jacobian_closed_cycle_period": "(4.30037973715934769924426464159e-32 - 0.271940165915232798878559333243j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "2.2428697e-31",
+          "max_cubic_map_relative_error": "2.4805101e-59",
+          "max_differential_identity_relative_error": "1.6022502e-61",
+          "endpoint_2torsion_absolute_error": "7.9654596e-59",
+          "sampled_min_Re_F": "0.0251999251022",
+          "sampled_max_Im_U_image": "-1.65856170625",
+          "status": "PASS"
+        },
+        {
+          "cycle": "upper_cross_pair",
+          "quartic_root_indices": [
+            1,
+            3
+          ],
+          "jacobian_root_indices": [
+            0,
+            1
+          ],
+          "quartic_closed_cycle_period": "(0.745593984372340341641907180263 - 8.22169572310983349532356300195e-32j)",
+          "matched_jacobian_closed_cycle_period": "(-0.248531328124113447213969060088 + 6.34067485582001094549629333274e-32j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 3.8002629046e-63j)",
+          "period_identity_relative_error": "2.8064147e-31",
+          "max_cubic_map_relative_error": "3.3022244e-59",
+          "max_differential_identity_relative_error": "1.8055508e-61",
+          "endpoint_2torsion_absolute_error": "5.2921248e-59",
+          "sampled_min_Re_F": "0.0157517924266",
+          "sampled_max_Im_U_image": "-0.869914172003",
+          "status": "PASS"
+        }
+      ],
+      "max_period_identity_relative_error": "2.8064147e-31",
+      "status": "PASS"
+    },
+    {
+      "x": "0.20",
+      "quartic_roots": [
+        [
+          "-0.150384942171023608",
+          "-0.120042999128826217"
+        ],
+        [
+          "-0.150384942171023608",
+          "0.120042999128826217"
+        ],
+        [
+          "0.0695504317566995216",
+          "-0.160532018010388331"
+        ],
+        [
+          "0.0695504317566995216",
+          "0.160532018010388331"
+        ]
+      ],
+      "base_root_alpha": [
+        "-0.150384942171023608",
+        "-0.120042999128826217"
+      ],
+      "cycles": [
+        {
+          "cycle": "right_conjugate_pair",
+          "quartic_root_indices": [
+            2,
+            3
+          ],
+          "jacobian_root_indices": [
+            2,
+            1
+          ],
+          "quartic_closed_cycle_period": "(-1.3478199045614523733397682945e-38 + 0.616915048582744919079408530086j)",
+          "matched_jacobian_closed_cycle_period": "(0.0 - 0.205638349527581639693136176695j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "2.8691971e-31",
+          "max_cubic_map_relative_error": "4.2454039e-59",
+          "max_differential_identity_relative_error": "1.6550384e-61",
+          "endpoint_2torsion_absolute_error": "2.5188995e-58",
+          "sampled_min_Re_F": "0.030063201475",
+          "sampled_max_Im_U_image": "-3.01255559178",
+          "status": "PASS"
+        },
+        {
+          "cycle": "upper_cross_pair",
+          "quartic_root_indices": [
+            1,
+            3
+          ],
+          "jacobian_root_indices": [
+            0,
+            1
+          ],
+          "quartic_closed_cycle_period": "(0.559020785689638306460910173913 - 2.72630543663954816029826179056e-32j)",
+          "matched_jacobian_closed_cycle_period": "(-0.186340261896546102153636724638 + 3.93593635231696811755390143981e-32j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "2.1761043e-31",
+          "max_cubic_map_relative_error": "6.1943368e-59",
+          "max_differential_identity_relative_error": "1.3968569e-61",
+          "endpoint_2torsion_absolute_error": "1.7811309e-58",
+          "sampled_min_Re_F": "0.0173476870311",
+          "sampled_max_Im_U_image": "-1.45726127253",
+          "status": "PASS"
+        }
+      ],
+      "max_period_identity_relative_error": "2.8691971e-31",
+      "status": "PASS"
+    },
+    {
+      "x": "0.30",
+      "quartic_roots": [
+        [
+          "-0.129676264172233359",
+          "-0.100696891004745377"
+        ],
+        [
+          "-0.129676264172233359",
+          "0.100696891004745377"
+        ],
+        [
+          "0.0542638196326630693",
+          "-0.142573606792152395"
+        ],
+        [
+          "0.0542638196326630693",
+          "0.142573606792152395"
+        ]
+      ],
+      "base_root_alpha": [
+        "-0.129676264172233359",
+        "-0.100696891004745377"
+      ],
+      "cycles": [
+        {
+          "cycle": "right_conjugate_pair",
+          "quartic_root_indices": [
+            2,
+            3
+          ],
+          "jacobian_root_indices": [
+            2,
+            1
+          ],
+          "quartic_closed_cycle_period": "(-8.03136275341573004424312591995e-39 + 0.453734902879208979377651033838j)",
+          "matched_jacobian_closed_cycle_period": "(0.0 - 0.151244967626402993125883677946j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "2.2175468e-31",
+          "max_cubic_map_relative_error": "4.0805174e-59",
+          "max_differential_identity_relative_error": "1.5296174e-61",
+          "endpoint_2torsion_absolute_error": "3.1861838e-58",
+          "sampled_min_Re_F": "0.0388982786811",
+          "sampled_max_Im_U_image": "-5.82809305343",
+          "status": "PASS"
+        },
+        {
+          "cycle": "upper_cross_pair",
+          "quartic_root_indices": [
+            1,
+            3
+          ],
+          "jacobian_root_indices": [
+            0,
+            1
+          ],
+          "quartic_closed_cycle_period": "(0.406910542692761086073185465025 - 2.24333222525689007797176967397e-33j)",
+          "matched_jacobian_closed_cycle_period": "(-0.135636847564253695357728488342 + 3.71817790435452079297898204284e-32j)",
+          "jacobian_sheet_sign_relative_to_principal": "(-1.0 + 0.0j)",
+          "period_identity_relative_error": "4.1870918e-31",
+          "max_cubic_map_relative_error": "5.8544765e-59",
+          "max_differential_identity_relative_error": "2.0404636e-61",
+          "endpoint_2torsion_absolute_error": "3.1861838e-58",
+          "sampled_min_Re_F": "0.0201786312591",
+          "sampled_max_Im_U_image": "-2.54230244572",
+          "status": "PASS"
+        }
+      ],
+      "max_period_identity_relative_error": "4.1870918e-31",
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS",
+  "scope": "High-precision numerical verification of a rank-two matched cycle basis at the listed regular fibers. It does not by itself prove the exact Picard-Fuchs derivation, global monodromy, or descent over Q(x)."
+}
