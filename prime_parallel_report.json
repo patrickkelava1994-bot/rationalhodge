@@ -1,0 +1,708 @@
+{
+  "scope": "finite exact audit; not a proof of uniform prime nonvanishing",
+  "tracks": {
+    "A": "centred-residue odd operator; exact determinant of a prime-specific minor",
+    "B": "projective pair-label multiset orbits under Galois scaling"
+  },
+  "results": [
+    {
+      "p": 3,
+      "h=(p-1)/2": 1,
+      "sum_3p_six_multisets_scanned": 1,
+      "hodge_six_multisets": 1,
+      "pair_symmetric_hodge_multisets": 1,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 1,
+      "actual_pair_orbits_under_galois_scaling": 1,
+      "burnside_orbit_count": 1,
+      "centered_minor_determinant": "-1",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 5,
+      "h=(p-1)/2": 2,
+      "sum_3p_six_multisets_scanned": 8,
+      "hodge_six_multisets": 4,
+      "pair_symmetric_hodge_multisets": 4,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 4,
+      "actual_pair_orbits_under_galois_scaling": 2,
+      "burnside_orbit_count": 2,
+      "centered_minor_determinant": "-10",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 7,
+      "h=(p-1)/2": 3,
+      "sum_3p_six_multisets_scanned": 32,
+      "hodge_six_multisets": 10,
+      "pair_symmetric_hodge_multisets": 10,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 10,
+      "actual_pair_orbits_under_galois_scaling": 4,
+      "burnside_orbit_count": 4,
+      "centered_minor_determinant": "196",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 11,
+      "h=(p-1)/2": 5,
+      "sum_3p_six_multisets_scanned": 227,
+      "hodge_six_multisets": 35,
+      "pair_symmetric_hodge_multisets": 35,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 35,
+      "actual_pair_orbits_under_galois_scaling": 7,
+      "burnside_orbit_count": 7,
+      "centered_minor_determinant": "-234256",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 13,
+      "h=(p-1)/2": 6,
+      "sum_3p_six_multisets_scanned": 480,
+      "hodge_six_multisets": 56,
+      "pair_symmetric_hodge_multisets": 56,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 56,
+      "actual_pair_orbits_under_galois_scaling": 10,
+      "burnside_orbit_count": 10,
+      "centered_minor_determinant": "-11881376",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 17,
+      "h=(p-1)/2": 8,
+      "sum_3p_six_multisets_scanned": 1636,
+      "hodge_six_multisets": 120,
+      "pair_symmetric_hodge_multisets": 120,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 120,
+      "actual_pair_orbits_under_galois_scaling": 15,
+      "burnside_orbit_count": 15,
+      "centered_minor_determinant": "52523350144",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 19,
+      "h=(p-1)/2": 9,
+      "sum_3p_six_multisets_scanned": 2739,
+      "hodge_six_multisets": 165,
+      "pair_symmetric_hodge_multisets": 165,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 165,
+      "actual_pair_orbits_under_galois_scaling": 19,
+      "burnside_orbit_count": 19,
+      "centered_minor_determinant": "-4347792138496",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 23,
+      "h=(p-1)/2": 11,
+      "sum_3p_six_multisets_scanned": 6698,
+      "hodge_six_multisets": 286,
+      "pair_symmetric_hodge_multisets": 286,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 286,
+      "actual_pair_orbits_under_galois_scaling": 26,
+      "burnside_orbit_count": 26,
+      "centered_minor_determinant": "127262242448329728",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 29,
+      "h=(p-1)/2": 14,
+      "sum_3p_six_multisets_scanned": 20076,
+      "hodge_six_multisets": 560,
+      "pair_symmetric_hodge_multisets": 560,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 560,
+      "actual_pair_orbits_under_galois_scaling": 40,
+      "burnside_orbit_count": 40,
+      "centered_minor_determinant": "-672440563332454953058304",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 31,
+      "h=(p-1)/2": 15,
+      "sum_3p_six_multisets_scanned": 27594,
+      "hodge_six_multisets": 680,
+      "pair_symmetric_hodge_multisets": 680,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 680,
+      "actual_pair_orbits_under_galois_scaling": 46,
+      "burnside_orbit_count": 46,
+      "centered_minor_determinant": "111615924911917742209253376",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 37,
+      "h=(p-1)/2": 18,
+      "sum_3p_six_multisets_scanned": 64444,
+      "hodge_six_multisets": 1140,
+      "pair_symmetric_hodge_multisets": 1140,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 1140,
+      "actual_pair_orbits_under_galois_scaling": 64,
+      "burnside_orbit_count": 64,
+      "centered_minor_determinant": "-2213813133058152955897896754085888",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 41,
+      "h=(p-1)/2": 20,
+      "sum_3p_six_multisets_scanned": 105690,
+      "hodge_six_multisets": 1540,
+      "pair_symmetric_hodge_multisets": 1540,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 1540,
+      "actual_pair_orbits_under_galois_scaling": 77,
+      "burnside_orbit_count": 77,
+      "centered_minor_determinant": "278771624328521413921010388877275824128",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    },
+    {
+      "p": 43,
+      "h=(p-1)/2": 21,
+      "sum_3p_six_multisets_scanned": 133037,
+      "hodge_six_multisets": 1771,
+      "pair_symmetric_hodge_multisets": 1771,
+      "pair_free_hodge_multisets": 0,
+      "pair_free_hodge_without_zero_sum_triple": 0,
+      "expected_pair_multisets_binomial": 1771,
+      "actual_pair_orbits_under_galois_scaling": 85,
+      "burnside_orbit_count": 85,
+      "centered_minor_determinant": "-103335960406687439857451487917752148033536",
+      "centered_minor_full_rank": true,
+      "checks": {
+        "all_hodge_multisets_pair_symmetric": true,
+        "hodge_count_matches_pair_multisets": true,
+        "pair_classification_exhaustive": true,
+        "orbit_count_matches_burnside": true,
+        "centered_minor_invertible": true
+      },
+      "sample_orbit_keys": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "sample_input_label_triples": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ]
+      ],
+      "all_checks_pass": true
+    }
+  ],
+  "all_checks_pass": true
+}
