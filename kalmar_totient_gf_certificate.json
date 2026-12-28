@@ -1,0 +1,59 @@
+{
+  "schema": "kalmar-totient-bivariate-gf-certificate/v1",
+  "parameters": {
+    "p": 2,
+    "q": 3,
+    "imax": 4,
+    "jmax": 4
+  },
+  "formula": {
+    "numerator": "1 - (2)*X - (3)*Y + (6)*X*Y",
+    "denominator": "1 + (-3)*X + (-5)*Y + (11)*X*Y",
+    "generating_function": "(1-2X)(1-3Y) / (2(1-2X)(1-3Y)-(1-X)(1-Y))",
+    "coefficient_recurrence": "c[i,j] + (-3)c[i-1,j] + (-5)c[i,j-1] + (11)c[i-1,j-1] = numerator[i,j]",
+    "dirichlet_series": "sum_{n>=1} K_phi(n)n^(-s) = zeta(s)/(2*zeta(s)-zeta(s-1)) (in its half-plane of absolute convergence, Re(s)>2)"
+  },
+  "coefficient_table_rows_i_columns_j": [
+    [
+      1,
+      2,
+      10,
+      50,
+      250
+    ],
+    [
+      1,
+      6,
+      38,
+      230,
+      1350
+    ],
+    [
+      3,
+      22,
+      158,
+      1062,
+      6830
+    ],
+    [
+      9,
+      78,
+      622,
+      4558,
+      31598
+    ],
+    [
+      27,
+      270,
+      2358,
+      18622,
+      137766
+    ]
+  ],
+  "checks": {
+    "p_q_distinct_primes": true,
+    "direct_weighted_kalmar_equals_rational_gf": true,
+    "coefficient_count": 25
+  },
+  "scope": "Exact finite arithmetic and coefficient recurrence only. This does not certify the K3 smoothness calculation, the Gauss-Manin connection, the Picard-Fuchs operator, or any Hodge/cycle-class correspondence."
+}

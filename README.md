@@ -1,96 +1,73 @@
-# Euler-totient-weighted Kalmár K3 prototype
+# Kalmár–totient bivariate generating-function certificate
 
-This bundle tests a concrete way to turn multiplicative combinatorics into an explicitly algebraic complex surface.
+This small package is a standard-library-only exact arithmetic check for the
+combinatorial input to the Euler-totient-weighted Kalmár surface.
 
-## 1. Weighted Kalmár data
-
-Let `K_phi(1)=1`, and for `n>1` define
-
-\[
-K_\varphi(n)=\sum_{\substack{d\mid n\\d>1}}\varphi(d)K_\varphi(n/d).
-\]
-
-Equivalently, sum over all ordered factorizations `n=a_1...a_r` with every `a_i>1`, weighting each factorization by `prod_i phi(a_i)`. The unweighted Kalmár function counts ordered factorizations; this is one explicit, natural totient-weighted variant.
-
-For `Re(s)` sufficiently large, its Dirichlet series is
-
-\[
-\sum_{n\ge1}\frac{K_\varphi(n)}{n^s}
-=\sum_{r\ge0}\left(\sum_{n\ge2}\frac{\varphi(n)}{n^s}\right)^r
-=\frac{1}{2-\zeta(s-1)/\zeta(s)}
-=\frac{\zeta(s)}{2\zeta(s)-\zeta(s-1)}.
-\]
-
-This is useful arithmetic structure, but it is not itself an algebraic function of `s`.
-
-## 2. Finite combinatorics gives a branch polynomial
-
-Take `n=2^i 3^j`, with `0<=i,j<=4`, and set `c_ij=K_phi(2^i 3^j)`. The exact table is:
-
-```text
-[1, 2, 10, 50, 250]
-[1, 6, 38, 230, 1350]
-[3, 22, 158, 1062, 6830]
-[9, 78, 622, 4558, 31598]
-[27, 270, 2358, 18622, 137766]
-```
-
-Form
-
-\[
-F(x,y)=\sum_{i,j=0}^4 c_{ij}x^iy^j.
-\]
-
-Its homogenization has bidegree `(4,4)` on `B=P^1 x P^1`:
-
-\[
-F_h=\sum_{i,j=0}^4c_{ij}X_1^iX_0^{4-i}Y_1^jY_0^{4-j}.
-\]
-
-Use it as a branch section of `L^2=O(4,4)`, where `L=O(2,2)`. The double cover
-
-\[
-S\longrightarrow P^1\times P^1,\qquad w^2=F_h,
-\]
-
-is then a candidate K3 surface.
-
-## 3. Exact smoothness certificate
-
-A singular point of the branch curve in an affine chart would satisfy `G=G_s=G_t=0`. Eliminating `t` gives two univariate resultants
-
-\[
-R_t(s)=\operatorname{Res}_t(G,G_t),\qquad
-R_s(s)=\operatorname{Res}_t(G,G_s).
-\]
-
-A singular point would force a common root of both. In each of the four standard charts of `P^1 x P^1`, the script computes exact rational resultants and an explicit Bezout identity
-
-\[
-A(s)R_t(s)+B(s)R_s(s)=1.
-\]
-
-Thus the branch divisor has no singular point in any chart. The four charts cover the projective base, so the branch curve is smooth.
-
-For a smooth double cover branched in a smooth `(4,4)` divisor, the double-cover formula gives
-
-\[
-K_S=\pi^*(K_B\otimes L)=\pi^*O_B=O_S,
-\]
-
-and `pi_* O_S = O_B plus O_B(-2,-2)` gives `h^1(O_S)=0`. Hence this is a K3 surface.
-
-## 4. Run
+## Run
 
 ```bash
-python3 -m pip install sympy
-python3 euler_totient_kalmar_k3.py --out euler_totient_kalmar_k3_report.json
+python3 kalmar_totient_generating_function.py
+python3 -m unittest -v
 ```
 
-All recurrence, polynomial, resultant, gcd, and Bezout arithmetic is exact integer/rational arithmetic. The JSON report records the coefficient table, all four local smoothness checks, and the Bezout polynomials.
+To cross-check the 5×5 table embedded in the K3 report:
 
-## 5. What this does not prove
+```bash
+python3 kalmar_totient_generating_function.py \
+  --p 2 --q 3 --imax 4 --jmax 4 \
+  --report euler_totient_kalmar_k3_report.json \
+  --json-out kalmar_totient_gf_certificate.json
+```
 
-It proves that the finite weighted-Kalmár coefficient table defines a smooth algebraic K3 model. It does **not** prove that this K3 realizes any rational Hodge class on the Fermat varieties in `rationalhodge`, nor that its periods are the same as a target Taylor-graft series.
+The report path above is the K3 construction report, not the Picard–Fuchs
+report. Shell-quote paths containing parentheses, for example
+`"kalmar_picard_fuchs_report(2).json"`.
 
-The natural next Taylor-graft experiment is a one-parameter deformation `F_h(lambda)=F_h+lambda*G_h`, followed by a local period expansion. Hermite-Pade can suggest an algebraic relation, but the relation must then be certified by an exact Picard-Fuchs/algebraic de Rham identity; finite jet agreement alone is not a proof.
+## Exact identity
+
+For distinct primes \(p,q\),
+
+\[
+C_{p,q}(X,Y)=
+\frac{(1-pX)(1-qY)}
+{2(1-pX)(1-qY)-(1-X)(1-Y)}.
+\]
+
+Equivalently,
+
+\[
+C_{p,q}(X,Y)=
+\frac{1-pX-qY+pqXY}
+{1+(1-2p)X+(1-2q)Y+(2pq-1)XY}.
+\]
+
+For \(p=2,q=3\),
+
+\[
+C_{2,3}(X,Y)=\frac{1-2X-3Y+6XY}{1-3X-5Y+11XY}.
+\]
+
+The corresponding one-variable Dirichlet series is
+
+\[
+\sum_{n\ge1}K_\varphi(n)n^{-s}=\frac{\zeta(s)}{2\zeta(s)-\zeta(s-1)},
+\]
+initially in a sufficiently far-right half-plane where the geometric
+Dirichlet-series expansion converges absolutely.
+
+The script computes the coefficient table in two independent ways:
+(1) the defining weighted Kalmár recurrence and (2) the coefficient recurrence
+obtained by multiplying by the displayed denominator. It asserts exact integer
+equality of every coefficient.
+
+## Scope
+
+This package certifies the finite arithmetic table and its rational bivariate
+generating-function recurrence. It does not certify smoothness of the branch
+divisor, K3 geometry, the Gauss–Manin connection, the Picard–Fuchs operator,
+the period gauge, or a Chow/Betti correspondence. It is not a Lean proof.
+
+The repository's current Jacobian self-test is the un-suffixed
+`kalmar_pf_jacobian_selftest.py`; the older `kalmar_pf_jacobian_selftest(1).py`
+is a legacy duplicate with a positional report argument. Use the current file
+when passing `--report`.
