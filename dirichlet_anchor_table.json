@@ -1,0 +1,3684 @@
+{
+ "sextic_reproduction": {
+  "theorem1_by_s": {
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 8.636168555094445e-78,
+   "6": 0.0,
+   "7": 5.527147875260445e-76,
+   "2.5": 0.0
+  },
+  "theorem1_max_err": 5.527147875260445e-76,
+  "two_generator_exact_s2": {
+   "max_err": 1.6867516709168837e-80,
+   "pass": true
+  },
+  "two_generator_exact_s3": {
+   "max_err": 2.9518154241045465e-80,
+   "pass": true
+  },
+  "ladder16_worst_abs_err": 1.1933019184290403e-44,
+  "ladder16_meets_44bit": true
+ },
+ "degrees": [
+  {
+   "m": 3,
+   "phi_m": 2,
+   "num_chars_mod_m": 2,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    }
+   },
+   "predicted_dim_s2": 2,
+   "predicted_dim_s3": 2,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 4,
+   "phi_m": 2,
+   "num_chars_mod_m": 2,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    }
+   },
+   "predicted_dim_s2": 2,
+   "predicted_dim_s3": 2,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 5,
+   "phi_m": 4,
+   "num_chars_mod_m": 4,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "5": 3
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    }
+   },
+   "predicted_dim_s2": 3,
+   "predicted_dim_s3": 3,
+   "clausen_generators_s2": [
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 6,
+   "phi_m": 2,
+   "num_chars_mod_m": 2,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "6": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 2,
+   "predicted_dim_s3": 2,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 7,
+   "phi_m": 6,
+   "num_chars_mod_m": 6,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "7": 5
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "7": {
+     "even": 2,
+     "odd": 3
+    }
+   },
+   "predicted_dim_s2": 4,
+   "predicted_dim_s3": 4,
+   "clausen_generators_s2": [
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 8,
+   "phi_m": 4,
+   "num_chars_mod_m": 4,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "8": 2
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "8": {
+     "even": 1,
+     "odd": 1
+    }
+   },
+   "predicted_dim_s2": 3,
+   "predicted_dim_s3": 3,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 8,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 9,
+   "phi_m": 6,
+   "num_chars_mod_m": 6,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "9": 4
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "9": {
+     "even": 2,
+     "odd": 2
+    }
+   },
+   "predicted_dim_s2": 4,
+   "predicted_dim_s3": 4,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 10,
+   "phi_m": 4,
+   "num_chars_mod_m": 4,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "5": 3,
+    "10": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "10": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 3,
+   "predicted_dim_s3": 3,
+   "clausen_generators_s2": [
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 11,
+   "phi_m": 10,
+   "num_chars_mod_m": 10,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "11": 9
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "11": {
+     "even": 4,
+     "odd": 5
+    }
+   },
+   "predicted_dim_s2": 6,
+   "predicted_dim_s3": 6,
+   "clausen_generators_s2": [
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": false
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 12,
+   "phi_m": 4,
+   "num_chars_mod_m": 4,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "6": 0,
+    "12": 1
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    },
+    "12": {
+     "even": 1,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 3,
+   "predicted_dim_s3": 3,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 4,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 13,
+   "phi_m": 12,
+   "num_chars_mod_m": 12,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "13": 11
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "13": {
+     "even": 5,
+     "odd": 6
+    }
+   },
+   "predicted_dim_s2": 7,
+   "predicted_dim_s3": 7,
+   "clausen_generators_s2": [
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 14,
+   "phi_m": 6,
+   "num_chars_mod_m": 6,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "7": 5,
+    "14": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "7": {
+     "even": 2,
+     "odd": 3
+    },
+    "14": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 4,
+   "predicted_dim_s3": 4,
+   "clausen_generators_s2": [
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 15,
+   "phi_m": 8,
+   "num_chars_mod_m": 8,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "5": 3,
+    "15": 3
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "15": {
+     "even": 2,
+     "odd": 1
+    }
+   },
+   "predicted_dim_s2": 5,
+   "predicted_dim_s3": 5,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 15,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 16,
+   "phi_m": 8,
+   "num_chars_mod_m": 8,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "8": 2,
+    "16": 4
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "8": {
+     "even": 1,
+     "odd": 1
+    },
+    "16": {
+     "even": 2,
+     "odd": 2
+    }
+   },
+   "predicted_dim_s2": 5,
+   "predicted_dim_s3": 5,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 8,
+     "complex": false
+    },
+    {
+     "conductor": 16,
+     "complex": true
+    },
+    {
+     "conductor": 16,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 17,
+   "phi_m": 16,
+   "num_chars_mod_m": 16,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "17": 15
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "17": {
+     "even": 7,
+     "odd": 8
+    }
+   },
+   "predicted_dim_s2": 9,
+   "predicted_dim_s3": 9,
+   "clausen_generators_s2": [
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 18,
+   "phi_m": 6,
+   "num_chars_mod_m": 6,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "6": 0,
+    "9": 4,
+    "18": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    },
+    "9": {
+     "even": 2,
+     "odd": 2
+    },
+    "18": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 4,
+   "predicted_dim_s3": 4,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 19,
+   "phi_m": 18,
+   "num_chars_mod_m": 18,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "19": 17
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "19": {
+     "even": 8,
+     "odd": 9
+    }
+   },
+   "predicted_dim_s2": 10,
+   "predicted_dim_s3": 10,
+   "clausen_generators_s2": [
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": false
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 20,
+   "phi_m": 8,
+   "num_chars_mod_m": 8,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "5": 3,
+    "10": 0,
+    "20": 3
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "10": {
+     "even": 0,
+     "odd": 0
+    },
+    "20": {
+     "even": 2,
+     "odd": 1
+    }
+   },
+   "predicted_dim_s2": 5,
+   "predicted_dim_s3": 5,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 20,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 21,
+   "phi_m": 12,
+   "num_chars_mod_m": 12,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "7": 5,
+    "21": 5
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "7": {
+     "even": 2,
+     "odd": 3
+    },
+    "21": {
+     "even": 3,
+     "odd": 2
+    }
+   },
+   "predicted_dim_s2": 7,
+   "predicted_dim_s3": 7,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 21,
+     "complex": true
+    },
+    {
+     "conductor": 21,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 22,
+   "phi_m": 10,
+   "num_chars_mod_m": 10,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "11": 9,
+    "22": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "11": {
+     "even": 4,
+     "odd": 5
+    },
+    "22": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 6,
+   "predicted_dim_s3": 6,
+   "clausen_generators_s2": [
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": false
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 23,
+   "phi_m": 22,
+   "num_chars_mod_m": 22,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "23": 21
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "23": {
+     "even": 10,
+     "odd": 11
+    }
+   },
+   "predicted_dim_s2": 12,
+   "predicted_dim_s3": 12,
+   "clausen_generators_s2": [
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": false
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 24,
+   "phi_m": 8,
+   "num_chars_mod_m": 8,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "6": 0,
+    "8": 2,
+    "12": 1,
+    "24": 2
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    },
+    "8": {
+     "even": 1,
+     "odd": 1
+    },
+    "12": {
+     "even": 1,
+     "odd": 0
+    },
+    "24": {
+     "even": 1,
+     "odd": 1
+    }
+   },
+   "predicted_dim_s2": 5,
+   "predicted_dim_s3": 5,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 8,
+     "complex": false
+    },
+    {
+     "conductor": 24,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 25,
+   "phi_m": 20,
+   "num_chars_mod_m": 20,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "5": 3,
+    "25": 16
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "25": {
+     "even": 8,
+     "odd": 8
+    }
+   },
+   "predicted_dim_s2": 11,
+   "predicted_dim_s3": 11,
+   "clausen_generators_s2": [
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 26,
+   "phi_m": 12,
+   "num_chars_mod_m": 12,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "13": 11,
+    "26": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "13": {
+     "even": 5,
+     "odd": 6
+    },
+    "26": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 7,
+   "predicted_dim_s3": 7,
+   "clausen_generators_s2": [
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 27,
+   "phi_m": 18,
+   "num_chars_mod_m": 18,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "9": 4,
+    "27": 12
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "9": {
+     "even": 2,
+     "odd": 2
+    },
+    "27": {
+     "even": 6,
+     "odd": 6
+    }
+   },
+   "predicted_dim_s2": 10,
+   "predicted_dim_s3": 10,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 27,
+     "complex": true
+    },
+    {
+     "conductor": 27,
+     "complex": true
+    },
+    {
+     "conductor": 27,
+     "complex": true
+    },
+    {
+     "conductor": 27,
+     "complex": true
+    },
+    {
+     "conductor": 27,
+     "complex": true
+    },
+    {
+     "conductor": 27,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 28,
+   "phi_m": 12,
+   "num_chars_mod_m": 12,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "7": 5,
+    "14": 0,
+    "28": 5
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "7": {
+     "even": 2,
+     "odd": 3
+    },
+    "14": {
+     "even": 0,
+     "odd": 0
+    },
+    "28": {
+     "even": 3,
+     "odd": 2
+    }
+   },
+   "predicted_dim_s2": 7,
+   "predicted_dim_s3": 7,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 28,
+     "complex": true
+    },
+    {
+     "conductor": 28,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 29,
+   "phi_m": 28,
+   "num_chars_mod_m": 28,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "29": 27
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "29": {
+     "even": 13,
+     "odd": 14
+    }
+   },
+   "predicted_dim_s2": 15,
+   "predicted_dim_s3": 15,
+   "clausen_generators_s2": [
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    },
+    {
+     "conductor": 29,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 30,
+   "phi_m": 8,
+   "num_chars_mod_m": 8,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "5": 3,
+    "6": 0,
+    "10": 0,
+    "15": 3,
+    "30": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    },
+    "10": {
+     "even": 0,
+     "odd": 0
+    },
+    "15": {
+     "even": 2,
+     "odd": 1
+    },
+    "30": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 5,
+   "predicted_dim_s3": 5,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 15,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 31,
+   "phi_m": 30,
+   "num_chars_mod_m": 30,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "31": 29
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "31": {
+     "even": 14,
+     "odd": 15
+    }
+   },
+   "predicted_dim_s2": 16,
+   "predicted_dim_s3": 16,
+   "clausen_generators_s2": [
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": false
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    },
+    {
+     "conductor": 31,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 32,
+   "phi_m": 16,
+   "num_chars_mod_m": 16,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "8": 2,
+    "16": 4,
+    "32": 8
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "8": {
+     "even": 1,
+     "odd": 1
+    },
+    "16": {
+     "even": 2,
+     "odd": 2
+    },
+    "32": {
+     "even": 4,
+     "odd": 4
+    }
+   },
+   "predicted_dim_s2": 9,
+   "predicted_dim_s3": 9,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 8,
+     "complex": false
+    },
+    {
+     "conductor": 16,
+     "complex": true
+    },
+    {
+     "conductor": 16,
+     "complex": true
+    },
+    {
+     "conductor": 32,
+     "complex": true
+    },
+    {
+     "conductor": 32,
+     "complex": true
+    },
+    {
+     "conductor": 32,
+     "complex": true
+    },
+    {
+     "conductor": 32,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 33,
+   "phi_m": 20,
+   "num_chars_mod_m": 20,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "11": 9,
+    "33": 9
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "11": {
+     "even": 4,
+     "odd": 5
+    },
+    "33": {
+     "even": 5,
+     "odd": 4
+    }
+   },
+   "predicted_dim_s2": 11,
+   "predicted_dim_s3": 11,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": false
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 33,
+     "complex": true
+    },
+    {
+     "conductor": 33,
+     "complex": true
+    },
+    {
+     "conductor": 33,
+     "complex": true
+    },
+    {
+     "conductor": 33,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 34,
+   "phi_m": 16,
+   "num_chars_mod_m": 16,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "17": 15,
+    "34": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "17": {
+     "even": 7,
+     "odd": 8
+    },
+    "34": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 9,
+   "predicted_dim_s3": 9,
+   "clausen_generators_s2": [
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 35,
+   "phi_m": 24,
+   "num_chars_mod_m": 24,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "5": 3,
+    "7": 5,
+    "35": 15
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "7": {
+     "even": 2,
+     "odd": 3
+    },
+    "35": {
+     "even": 8,
+     "odd": 7
+    }
+   },
+   "predicted_dim_s2": 13,
+   "predicted_dim_s3": 13,
+   "clausen_generators_s2": [
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 35,
+     "complex": true
+    },
+    {
+     "conductor": 35,
+     "complex": true
+    },
+    {
+     "conductor": 35,
+     "complex": true
+    },
+    {
+     "conductor": 35,
+     "complex": false
+    },
+    {
+     "conductor": 35,
+     "complex": true
+    },
+    {
+     "conductor": 35,
+     "complex": true
+    },
+    {
+     "conductor": 35,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 36,
+   "phi_m": 12,
+   "num_chars_mod_m": 12,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "6": 0,
+    "9": 4,
+    "12": 1,
+    "18": 0,
+    "36": 4
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    },
+    "9": {
+     "even": 2,
+     "odd": 2
+    },
+    "12": {
+     "even": 1,
+     "odd": 0
+    },
+    "18": {
+     "even": 0,
+     "odd": 0
+    },
+    "36": {
+     "even": 2,
+     "odd": 2
+    }
+   },
+   "predicted_dim_s2": 7,
+   "predicted_dim_s3": 7,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 36,
+     "complex": true
+    },
+    {
+     "conductor": 36,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 37,
+   "phi_m": 36,
+   "num_chars_mod_m": 36,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "37": 35
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "37": {
+     "even": 17,
+     "odd": 18
+    }
+   },
+   "predicted_dim_s2": 19,
+   "predicted_dim_s3": 19,
+   "clausen_generators_s2": [
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    },
+    {
+     "conductor": 37,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 38,
+   "phi_m": 18,
+   "num_chars_mod_m": 18,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "19": 17,
+    "38": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "19": {
+     "even": 8,
+     "odd": 9
+    },
+    "38": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 10,
+   "predicted_dim_s3": 10,
+   "clausen_generators_s2": [
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": false
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    },
+    {
+     "conductor": 19,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 39,
+   "phi_m": 24,
+   "num_chars_mod_m": 24,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "13": 11,
+    "39": 11
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "13": {
+     "even": 5,
+     "odd": 6
+    },
+    "39": {
+     "even": 6,
+     "odd": 5
+    }
+   },
+   "predicted_dim_s2": 13,
+   "predicted_dim_s3": 13,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 39,
+     "complex": true
+    },
+    {
+     "conductor": 39,
+     "complex": true
+    },
+    {
+     "conductor": 39,
+     "complex": false
+    },
+    {
+     "conductor": 39,
+     "complex": true
+    },
+    {
+     "conductor": 39,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 40,
+   "phi_m": 16,
+   "num_chars_mod_m": 16,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "5": 3,
+    "8": 2,
+    "10": 0,
+    "20": 3,
+    "40": 6
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "8": {
+     "even": 1,
+     "odd": 1
+    },
+    "10": {
+     "even": 0,
+     "odd": 0
+    },
+    "20": {
+     "even": 2,
+     "odd": 1
+    },
+    "40": {
+     "even": 3,
+     "odd": 3
+    }
+   },
+   "predicted_dim_s2": 9,
+   "predicted_dim_s3": 9,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 8,
+     "complex": false
+    },
+    {
+     "conductor": 20,
+     "complex": false
+    },
+    {
+     "conductor": 40,
+     "complex": true
+    },
+    {
+     "conductor": 40,
+     "complex": true
+    },
+    {
+     "conductor": 40,
+     "complex": false
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 41,
+   "phi_m": 40,
+   "num_chars_mod_m": 40,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "41": 39
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "41": {
+     "even": 19,
+     "odd": 20
+    }
+   },
+   "predicted_dim_s2": 21,
+   "predicted_dim_s3": 21,
+   "clausen_generators_s2": [
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    },
+    {
+     "conductor": 41,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 42,
+   "phi_m": 12,
+   "num_chars_mod_m": 12,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "6": 0,
+    "7": 5,
+    "14": 0,
+    "21": 5,
+    "42": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    },
+    "7": {
+     "even": 2,
+     "odd": 3
+    },
+    "14": {
+     "even": 0,
+     "odd": 0
+    },
+    "21": {
+     "even": 3,
+     "odd": 2
+    },
+    "42": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 7,
+   "predicted_dim_s3": 7,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 21,
+     "complex": true
+    },
+    {
+     "conductor": 21,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 43,
+   "phi_m": 42,
+   "num_chars_mod_m": 42,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "43": 41
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "43": {
+     "even": 20,
+     "odd": 21
+    }
+   },
+   "predicted_dim_s2": 22,
+   "predicted_dim_s3": 22,
+   "clausen_generators_s2": [
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": false
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    },
+    {
+     "conductor": 43,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 44,
+   "phi_m": 20,
+   "num_chars_mod_m": 20,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "11": 9,
+    "22": 0,
+    "44": 9
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "11": {
+     "even": 4,
+     "odd": 5
+    },
+    "22": {
+     "even": 0,
+     "odd": 0
+    },
+    "44": {
+     "even": 5,
+     "odd": 4
+    }
+   },
+   "predicted_dim_s2": 11,
+   "predicted_dim_s3": 11,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": false
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 11,
+     "complex": true
+    },
+    {
+     "conductor": 44,
+     "complex": true
+    },
+    {
+     "conductor": 44,
+     "complex": true
+    },
+    {
+     "conductor": 44,
+     "complex": true
+    },
+    {
+     "conductor": 44,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 45,
+   "phi_m": 24,
+   "num_chars_mod_m": 24,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "5": 3,
+    "9": 4,
+    "15": 3,
+    "45": 12
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "9": {
+     "even": 2,
+     "odd": 2
+    },
+    "15": {
+     "even": 2,
+     "odd": 1
+    },
+    "45": {
+     "even": 6,
+     "odd": 6
+    }
+   },
+   "predicted_dim_s2": 13,
+   "predicted_dim_s3": 13,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 9,
+     "complex": true
+    },
+    {
+     "conductor": 15,
+     "complex": false
+    },
+    {
+     "conductor": 45,
+     "complex": true
+    },
+    {
+     "conductor": 45,
+     "complex": true
+    },
+    {
+     "conductor": 45,
+     "complex": true
+    },
+    {
+     "conductor": 45,
+     "complex": true
+    },
+    {
+     "conductor": 45,
+     "complex": true
+    },
+    {
+     "conductor": 45,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 46,
+   "phi_m": 22,
+   "num_chars_mod_m": 22,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "23": 21,
+    "46": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "23": {
+     "even": 10,
+     "odd": 11
+    },
+    "46": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 12,
+   "predicted_dim_s3": 12,
+   "clausen_generators_s2": [
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": false
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    },
+    {
+     "conductor": 23,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 47,
+   "phi_m": 46,
+   "num_chars_mod_m": 46,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "47": 45
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "47": {
+     "even": 22,
+     "odd": 23
+    }
+   },
+   "predicted_dim_s2": 24,
+   "predicted_dim_s3": 24,
+   "clausen_generators_s2": [
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": false
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    },
+    {
+     "conductor": 47,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 48,
+   "phi_m": 16,
+   "num_chars_mod_m": 16,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "6": 0,
+    "8": 2,
+    "12": 1,
+    "16": 4,
+    "24": 2,
+    "48": 4
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "6": {
+     "even": 0,
+     "odd": 0
+    },
+    "8": {
+     "even": 1,
+     "odd": 1
+    },
+    "12": {
+     "even": 1,
+     "odd": 0
+    },
+    "16": {
+     "even": 2,
+     "odd": 2
+    },
+    "24": {
+     "even": 1,
+     "odd": 1
+    },
+    "48": {
+     "even": 2,
+     "odd": 2
+    }
+   },
+   "predicted_dim_s2": 9,
+   "predicted_dim_s3": 9,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 8,
+     "complex": false
+    },
+    {
+     "conductor": 16,
+     "complex": true
+    },
+    {
+     "conductor": 16,
+     "complex": true
+    },
+    {
+     "conductor": 24,
+     "complex": false
+    },
+    {
+     "conductor": 48,
+     "complex": true
+    },
+    {
+     "conductor": 48,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 49,
+   "phi_m": 42,
+   "num_chars_mod_m": 42,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "7": 5,
+    "49": 36
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "7": {
+     "even": 2,
+     "odd": 3
+    },
+    "49": {
+     "even": 18,
+     "odd": 18
+    }
+   },
+   "predicted_dim_s2": 22,
+   "predicted_dim_s3": 22,
+   "clausen_generators_s2": [
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 7,
+     "complex": false
+    },
+    {
+     "conductor": 7,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    },
+    {
+     "conductor": 49,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 50,
+   "phi_m": 20,
+   "num_chars_mod_m": 20,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "5": 3,
+    "10": 0,
+    "25": 16,
+    "50": 0
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "5": {
+     "even": 1,
+     "odd": 2
+    },
+    "10": {
+     "even": 0,
+     "odd": 0
+    },
+    "25": {
+     "even": 8,
+     "odd": 8
+    },
+    "50": {
+     "even": 0,
+     "odd": 0
+    }
+   },
+   "predicted_dim_s2": 11,
+   "predicted_dim_s3": 11,
+   "clausen_generators_s2": [
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 5,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    },
+    {
+     "conductor": 25,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 51,
+   "phi_m": 32,
+   "num_chars_mod_m": 32,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "3": 1,
+    "17": 15,
+    "51": 15
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "3": {
+     "even": 0,
+     "odd": 1
+    },
+    "17": {
+     "even": 7,
+     "odd": 8
+    },
+    "51": {
+     "even": 8,
+     "odd": 7
+    }
+   },
+   "predicted_dim_s2": 17,
+   "predicted_dim_s3": 17,
+   "clausen_generators_s2": [
+    {
+     "conductor": 3,
+     "complex": false
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 17,
+     "complex": true
+    },
+    {
+     "conductor": 51,
+     "complex": true
+    },
+    {
+     "conductor": 51,
+     "complex": true
+    },
+    {
+     "conductor": 51,
+     "complex": true
+    },
+    {
+     "conductor": 51,
+     "complex": false
+    },
+    {
+     "conductor": 51,
+     "complex": true
+    },
+    {
+     "conductor": 51,
+     "complex": true
+    },
+    {
+     "conductor": 51,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 52,
+   "phi_m": 24,
+   "num_chars_mod_m": 24,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "2": 0,
+    "4": 1,
+    "13": 11,
+    "26": 0,
+    "52": 11
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "2": {
+     "even": 0,
+     "odd": 0
+    },
+    "4": {
+     "even": 0,
+     "odd": 1
+    },
+    "13": {
+     "even": 5,
+     "odd": 6
+    },
+    "26": {
+     "even": 0,
+     "odd": 0
+    },
+    "52": {
+     "even": 6,
+     "odd": 5
+    }
+   },
+   "predicted_dim_s2": 13,
+   "predicted_dim_s3": 13,
+   "clausen_generators_s2": [
+    {
+     "conductor": 4,
+     "complex": false
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 13,
+     "complex": true
+    },
+    {
+     "conductor": 52,
+     "complex": true
+    },
+    {
+     "conductor": 52,
+     "complex": true
+    },
+    {
+     "conductor": 52,
+     "complex": false
+    },
+    {
+     "conductor": 52,
+     "complex": true
+    },
+    {
+     "conductor": 52,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  },
+  {
+   "m": 53,
+   "phi_m": 52,
+   "num_chars_mod_m": 52,
+   "primitive_chars_by_conductor": {
+    "1": 1,
+    "53": 51
+   },
+   "parity_split_by_conductor": {
+    "1": {
+     "even": 1,
+     "odd": 0
+    },
+    "53": {
+     "even": 25,
+     "odd": 26
+    }
+   },
+   "predicted_dim_s2": 27,
+   "predicted_dim_s3": 27,
+   "clausen_generators_s2": [
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    },
+    {
+     "conductor": 53,
+     "complex": true
+    }
+   ],
+   "exact_identity_errors": [],
+   "exact_identities_pass": true,
+   "odd_gen_independence_probe": []
+  }
+ ],
+ "all_pass": true,
+ "notes": "Exact identities (descent, duality, inversion, multiplication, imprimitive cleanup) are verified at the working precision. The dimension formula at s=2,3 is the structure theorem plus Qbar-independence of parity-mismatched Clausen L-values (standard conjecture, PSLQ-probed, not proved)."
+}
