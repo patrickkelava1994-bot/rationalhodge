@@ -1,28 +1,91 @@
-# Fermat certificate Atlas — degree 50
+# Polygamma / gcd-shell diagnostic
 
-Prepared for sharing with the rationalhodge collaborator on 2026-12-28.
+This is a small exact diagnostic for the three Fermat fourfold residuals from
+`rationalhodge`. It explores whether a rational Shioda character splits into
+unit-group layers that carry hidden quotient symmetries.
 
-## Original Atlas output (direct run)
+## Analytic identity
 
-The files under `direct/` are the unedited Lean and JSON output of the public `fermat_cert_atlas.py` generator from Patrick Kelava's rationalhodge repository:
+For `r >= 1`, the polygamma function satisfies
 
-- https://github.com/patrickkelava1994-bot/rationalhodge/blob/main/fermat_cert_atlas.py
-- Exact Git blob: `8226eea018ab4a340a49b40587d480a8c22f795b`.
+\[
+\psi^{(r)}(x)=(-1)^{r+1}r!\,\zeta(r+1,x).
+\]
 
-The requested full depth-3 run was started separately, passed the built-in audit, but had not emitted output at packaging time. To obtain a usable result without waiting for it, the original script was run with depth 0 instead of 3:
+For a Dirichlet character `chi` modulo `q`,
 
-```sh
-python3 fermat_cert_atlas.py --degrees 50 --lifts 2,3,5 --lift-depth 0 --twopair-max-deg 400 --time-budget 7200 --json-out atlas_50_deep.json --emit-lean FermatFourfoldHodgeNext_50.lean
+\[
+\sum_{u\in(\mathbb Z/q\mathbb Z)^*}\overline{\chi(u)}\,
+\psi^{(r)}(u/q)
+=(-1)^{r+1}r!q^{r+1}L(r+1,\overline\chi).
+\]
+
+The eigenvalue is nonzero because `r+1 > 1` and the Dirichlet Euler product
+converges absolutely. Therefore multiplicative convolution with this
+polygamma kernel is invertible on the finite unit-group algebra. In
+particular, its profile factors through a quotient `U_q -> U_d` exactly when
+the input multiplicity multiset is invariant under the kernel of that
+reduction.
+
+The reflection-odd kernel
+
+\[
+\psi^{(r)}(x)-\psi^{(r)}(1-x)
+\]
+has nonzero eigenvalues on odd characters and zero eigenvalues on even
+characters. Its profile is identically zero exactly when the multiplicity
+function is invariant under `b -> -b`, i.e. when that gcd layer consists of
+complementary pairs.
+
+## The gcd-shell decomposition
+
+For an entry `a` in a character modulo `m`, let `g = gcd(a,m)`, `q=m/g`, and
+`b=a/g`. Then `b` is a unit modulo `q`, and
+
+\[
+\sum_i (t a_i\bmod m)
+=\sum_{q\mid m}\frac{m}{q}\sum_{b\in B_q}(t b\bmod q).
+\]
+
+The script computes these layers, checks the Hodge residue identity exactly,
+and determines exact invariance under kernels of all divisor reductions. It
+does not evaluate special functions numerically; the analytic theorem tells
+us what the corresponding polygamma profiles would detect.
+
+## Run
+
+```bash
+python3 -m unittest -v test_polygamma_shell_probe.py
+python3 polygamma_shell_probe.py --json-out polygamma_shell_report.json
 ```
 
-The original requested filenames are retained inside `direct/`, but these are **direct-search outputs**, not the completed depth-3 run or files copied from the collaborator's workstation. The built-in audit passed. There are 17 indecomposable Galois-orbit representatives: 13 cancel1, 2 Aoki, 1 two-pair, and 1 open.
+This is a diagnostic / search-organization aid. It is not a Lean theorem, not
+an `IsAlgCert` constructor, and not a geometric cycle-class construction.
 
-## WST supplement (separate contribution)
 
-The files under `supplement/` extend the direct-run data with a WST two-step cancellation chain for the one remaining representative `[1,7,27,30,41,44]`, ending in the degree-50 Aoki standard tuple with parameter 4. The certificate is emitted using the upstream Atlas's own recursive term emitter. All 17 representative certificates were replayed in Python, including each exact multiset identity and Hodge condition in the nested chain. The resulting census has 13 cancel1, 2 Aoki and 2 two-pair certificates, with no open representative.
+## What the three residuals show
 
-The supplemental script `augment_atlas.py` reproduces the augmented output when run alongside the upstream generator with the included `direct/` and `supplement/` directories. It is a WST addition, not an upstream search result.
+- **Degree 32**: the unit layer at `q=32` is `[1,9,17,25]`, which is exactly
+  the kernel coset of `U(32) -> U(8)`. Its polygamma profile therefore descends
+  to `U(8)` (and also `U(16)`). This is a genuine hidden quotient symmetry in
+  the residual's unit layer. The other layers are `q=8: [5]` and `q=4: [3]`.
+- **Degree 33**: the unit layer `[1,4,16,25,31]` is not invariant under the
+  kernel of either proper divisor reduction `U(33) -> U(3)` or
+  `U(33) -> U(11)`. It does have a separate setwise stabilizer
+  `{1,4,16,25,31}` of order 5 in `U(33)`; that subgroup is not either
+  reduction kernel. So this layer has a symmetry, but not the quotient
+  symmetry this shell test is designed to exploit. Its polygamma profile
+  does not descend to a proper divisor modulus, consistent with the level-66
+  construction rather than a simple lower-modulus quotient.
+- **Degree 50**: for the residual, `U(50) -> U(25)` has trivial kernel, so
+  apparent descent from 50 to 25 gives no symmetry compression. But the
+  terminal Aoki sextuple `[4,14,24,30,34,44]` has a much cleaner pattern:
+  its `q=25` layer is `[2,7,12,17,22]`, a full coset of the size-5 kernel of
+  `U(25) -> U(5)`, plus the `q=5` layer `[3]`. The polygamma profile of this
+  Aoki layer descends to `U(5)`. This is a concrete structural fingerprint of
+  the nested Aoki block used by the degree-50 certificate.
 
-## Lean usage and qualification
-
-Both Lean files are generated fragments intended for insertion into the matching upstream `FermatFourfoldHodge.lean` before its final namespace `end`. Choose one version, not both. No Lean compilation or kernel qualification has been performed here. The augmented output provides individual representative certificates and a grammar table, not a kernel-qualified exhaustive degree-50 theorem. The results are combinatorial certificate data, not a self-contained proof of geometric algebraicity or the general Hodge conjecture. Preserve upstream attribution and verify against the appropriate source before merging.
+These are exact finite-group invariance checks. The analytic implication from
+multiplicity invariance to a polygamma-profile symmetry is supplied by the
+nonvanishing Fourier eigenvalues above; no floating-point polygamma evaluation
+is used as evidence.
