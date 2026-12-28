@@ -1,0 +1,28 @@
+{
+ "schema": "lean-package-static-audit/v1",
+ "root": "/tmp/leanz/lean",
+ "modules": 244,
+ "theorems_lemmas": 2176,
+ "defs": 1611,
+ "findings": [
+  {
+   "file": "HodgeRankData.lean",
+   "sorry": 0,
+   "admit": 0,
+   "axiom_decl": 0,
+   "native_decide": 3,
+   "of_reduce_bool": 0,
+   "sorryAx": 0
+  }
+ ],
+ "totals": {
+  "sorry": 0,
+  "admit": 0,
+  "axiom_decl": 0,
+  "native_decide": 3,
+  "of_reduce_bool": 0,
+  "sorryAx": 0
+ },
+ "clean": false,
+ "caveat": "static scan only; English words inside comments are excluded; NOT kernel verification \u2014 compile in the qualified toolchain for that"
+}
