@@ -1,0 +1,4 @@
+This is a research overlay, not a complete checkout of rationalhodge.
+Use it inside the corresponding repository snapshot. The Lean file has not
+been compiled in this environment; the Python scanner is intended to be run
+locally with Python 3 and the repository's Lean source file available.
