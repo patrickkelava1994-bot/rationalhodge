@@ -41,170 +41,277 @@ noncomputable def residualCount (h : ℕ → ℕ) (m : ℕ) : ℕ :=
 theorem residualCount_zero (h : ℕ → ℕ) : residualCount h 0 = 1 := by
   simp [residualCount]
 
+variable {m : ℕ}
+
+/-- The basis labels for the two distinguished Tate directions. -/
 abbrev Word (m : ℕ) := Fin m → Bool
 
-private def flipAt {m : ℕ} (r : Fin m) (w : Word m) : Word m :=
+/-- Flip a single selected Tate slot. -/
+private def flipAt (r : Fin m) (w : Word m) : Word m :=
   Function.update w r (!(w r))
 
-private theorem flipAt_involutive {m : ℕ} (r : Fin m) :
-    Function.Involutive (flipAt r) := by
+private theorem flipAt_involutive (r : Fin m) : Function.Involutive (flipAt r) := by
   intro w
   funext j
   by_cases hj : j = r
-  · subst j; simp [flipAt]
+  · subst j
+    simp [flipAt]
   · simp [flipAt, Function.update_of_ne hj]
 
-private def flipAtEquiv {m : ℕ} (r : Fin m) : Word m ≃ Word m where
+/-- The permutation which interchanges `e` and `t` in one slot. -/
+private def flipAtEquiv (r : Fin m) : Word m ≃ Word m where
   toFun := flipAt r
   invFun := flipAt r
   left_inv := flipAt_involutive r
   right_inv := flipAt_involutive r
 
-private def pairing {m : ℕ} (x y : Word m → ℚ) : ℚ :=
+/-- The standard positive-definite coordinate pairing. -/
+private def pairing (x y : Word m → ℚ) : ℚ :=
   ∑ w : Word m, x w * y w
 
-private def downAt {m : ℕ} (r : Fin m) : Module.End ℚ (Word m → ℚ) where
+/-- In a fixed slot, `downAt` replaces an output `e` by the source `t`.
+Thus, on basis vectors, it sends `t` to `e`. -/
+private def downAt (r : Fin m) : Module.End ℚ (Word m → ℚ) where
   toFun x w := if w r = false then x (Function.update w r true) else 0
-  map_add' x y := by funext w; by_cases h : w r = false <;> simp [h]
-  map_smul' c x := by funext w; by_cases h : w r = false <;> simp [h]
+  map_add' x y := by
+    funext w
+    by_cases h : w r = false <;> simp [h]
+  map_smul' c x := by
+    funext w
+    by_cases h : w r = false <;> simp [h]
 
-private def upAt {m : ℕ} (r : Fin m) : Module.End ℚ (Word m → ℚ) where
+/-- In a fixed slot, `upAt` replaces an output `t` by the source `e`.
+Thus, on basis vectors, it sends `e` to `t`. -/
+private def upAt (r : Fin m) : Module.End ℚ (Word m → ℚ) where
   toFun x w := if w r = true then x (Function.update w r false) else 0
-  map_add' x y := by funext w; by_cases h : w r = true <;> simp [h]
-  map_smul' c x := by funext w; by_cases h : w r = true <;> simp [h]
+  map_add' x y := by
+    funext w
+    by_cases h : w r = true <;> simp [h]
+  map_smul' c x := by
+    funext w
+    by_cases h : w r = true <;> simp [h]
 
-private def slotWeight {m : ℕ} (w : Word m) (r : Fin m) : ℤ :=
+/-- The signed weight contributed by one coordinate. -/
+private def slotWeight (w : Word m) (r : Fin m) : ℤ :=
   if w r = true then 1 else -1
 
-def wordWeight {m : ℕ} (w : Word m) : ℤ :=
+/-- Total weight `#t - #e` of a Boolean word. -/
+def wordWeight (w : Word m) : ℤ :=
   ∑ r : Fin m, slotWeight w r
 
-private def weightAt {m : ℕ} (r : Fin m) : Module.End ℚ (Word m → ℚ) where
+/-- The diagonal operator contributed by one coordinate. -/
+private def weightAt (r : Fin m) : Module.End ℚ (Word m → ℚ) where
   toFun x w := (slotWeight w r : ℚ) * x w
-  map_add' x y := by funext w; simp [mul_add]
-  map_smul' c x := by funext w; simp [mul_left_comm, mul_comm, mul_assoc]
+  map_add' x y := by
+    funext w
+    simp [mul_add]
+  map_smul' c x := by
+    funext w
+    simp [mul_comm, mul_assoc]
 
-private noncomputable def downMap {m : ℕ} : Module.End ℚ (Word m → ℚ) :=
+/-- Total lowering operator, the sum over all selected Tate slots. -/
+private noncomputable def downMap : Module.End ℚ (Word m → ℚ) :=
   ∑ r : Fin m, downAt r
 
-private noncomputable def upMap {m : ℕ} : Module.End ℚ (Word m → ℚ) :=
+/-- Total raising operator, the sum over all selected Tate slots. -/
+private noncomputable def upMap : Module.End ℚ (Word m → ℚ) :=
   ∑ r : Fin m, upAt r
 
-private noncomputable def weightMap {m : ℕ} : Module.End ℚ (Word m → ℚ) :=
+/-- Total diagonal weight operator. -/
+private noncomputable def weightMap : Module.End ℚ (Word m → ℚ) :=
   ∑ r : Fin m, weightAt r
 
-private theorem downMap_apply {m : ℕ} (x : Word m → ℚ) (w : Word m) :
-    downMap x w = ∑ r : Fin m, if w r = false then x (Function.update w r true) else 0 := by
+private theorem downMap_apply (x : Word m → ℚ) (w : Word m) :
+    downMap x w =
+      ∑ r : Fin m, if w r = false then x (Function.update w r true) else 0 := by
   simp [downMap, downAt]
 
-private theorem upMap_apply {m : ℕ} (x : Word m → ℚ) (w : Word m) :
-    upMap x w = ∑ r : Fin m, if w r = true then x (Function.update w r false) else 0 := by
+private theorem upMap_apply (x : Word m → ℚ) (w : Word m) :
+    upMap x w =
+      ∑ r : Fin m, if w r = true then x (Function.update w r false) else 0 := by
   simp [upMap, upAt]
 
-private theorem weightMap_apply {m : ℕ} (x : Word m → ℚ) (w : Word m) :
+/-- The diagonal weight operator is multiplication by `wordWeight`. -/
+private theorem weightMap_apply (x : Word m → ℚ) (w : Word m) :
     weightMap x w = (wordWeight w : ℚ) * x w := by
-  simp [weightMap, weightAt, wordWeight, slotWeight, ← Finset.sum_mul, Int.cast_sum, mul_comm]
+  classical
+  rw [weightMap, LinearMap.sum_apply]
+  simp only [Finset.sum_apply]
+  change (∑ r : Fin m, (slotWeight w r : ℚ) * x w) = (wordWeight w : ℚ) * x w
+  rw [← Finset.sum_mul]
+  congr 1
+  simp [wordWeight, Int.cast_sum]
 
-private theorem downAt_adjoint {m : ℕ} (r : Fin m) (x y : Word m → ℚ) :
+/-- A fixed-slot lowering operator is adjoint to the corresponding raising
+operator for the standard coordinate pairing. -/
+private theorem downAt_adjoint (r : Fin m) (x y : Word m → ℚ) :
     pairing (downAt r x) y = pairing x (upAt r y) := by
+  classical
   unfold pairing downAt upAt
   calc
     (∑ w : Word m, (if w r = false then x (Function.update w r true) else 0) * y w)
-        = ∑ w : Word m, (if (flipAt r w) r = true then
-            x (flipAt r w) * y (Function.update (flipAt r w) r false) else 0) := by
-          apply Fintype.sum_congr; intro w; cases h : w r <;> simp [flipAt, h]
+        = ∑ w : Word m,
+            (if (flipAt r w) r = true then
+              x (flipAt r w) * y (Function.update (flipAt r w) r false) else 0) := by
+          apply Fintype.sum_congr
+          intro w
+          cases h : w r
+          · have hu : Function.update w r false = w := by
+              rw [← h]
+              simp
+            simp [flipAt, h, hu]
+          · simp [flipAt, h]
     _ = ∑ w : Word m, (if w r = true then
             x w * y (Function.update w r false) else 0) :=
-          Equiv.sum_comp (flipAtEquiv r) _
-    _ = ∑ w : Word m, x w * (if w r = true then y (Function.update w r false) else 0) := by
-          apply Fintype.sum_congr; intro w; by_cases h : w r = true <;> simp [h]
+          Equiv.sum_comp (flipAtEquiv r) (fun w : Word m => if w r = true then x w * y (Function.update w r false) else 0)
+    _ = ∑ w : Word m, x w *
+          (if w r = true then y (Function.update w r false) else 0) := by
+          apply Fintype.sum_congr
+          intro w
+          by_cases h : w r = true <;> simp [h]
 
-private theorem downMap_adjoint {m : ℕ} (x y : Word m → ℚ) :
+/-- The total lowering and raising operators are adjoint. -/
+private theorem downMap_adjoint (x y : Word m → ℚ) :
     pairing (downMap x) y = pairing x (upMap y) := by
+  classical
   rw [pairing, pairing]
+  simp only [downMap_apply, upMap_apply]
   calc
     (∑ w : Word m, (∑ r : Fin m,
         if w r = false then x (Function.update w r true) else 0) * y w)
         = ∑ r : Fin m, ∑ w : Word m,
             (if w r = false then x (Function.update w r true) else 0) * y w := by
-          simp_rw [Finset.sum_mul]; rw [Finset.sum_comm]
+          simp_rw [Finset.sum_mul]
+          rw [Finset.sum_comm]
     _ = ∑ r : Fin m, ∑ w : Word m,
             x w * (if w r = true then y (Function.update w r false) else 0) := by
-          apply Fintype.sum_congr; intro r; simpa [pairing] using (downAt_adjoint r x y)
+          apply Fintype.sum_congr
+          intro r
+          simpa [pairing, downAt, upAt] using (downAt_adjoint r x y)
     _ = ∑ w : Word m, x w *
           (∑ r : Fin m, if w r = true then y (Function.update w r false) else 0) := by
-          rw [Finset.sum_comm]; apply Fintype.sum_congr; intro w; rw [← Finset.mul_sum]
+          rw [Finset.sum_comm]
+          apply Fintype.sum_congr
+          intro w
+          rw [← Finset.mul_sum]
 
-private theorem upAt_downAt_commute {m : ℕ} (r s : Fin m) (hrs : r ≠ s) :
+/-- In distinct slots, raising and lowering commute. -/
+private theorem upAt_downAt_commute (r s : Fin m) (hrs : r ≠ s) :
     upAt r * downAt s = downAt s * upAt r := by
-  ext x w
+  apply LinearMap.ext
+  intro x
+  funext w
   change upAt r (downAt s x) w = downAt s (upAt r x) w
   cases hr : w r <;> cases hs : w s <;>
     simp [upAt, downAt, hr, hs, Function.update_comm hrs,
       Function.update_of_ne hrs, Function.update_of_ne hrs.symm]
 
-private theorem slot_commutator {m : ℕ} (r : Fin m) :
+/-- In one slot, the commutator is the signed diagonal weight. -/
+private theorem slot_commutator (r : Fin m) :
     upAt r * downAt r - downAt r * upAt r = weightAt r := by
-  ext x w
-  change upAt r (downAt r x) w - downAt r (upAt r x) w = (slotWeight w r : ℚ) * x w
-  cases h : w r <;> simp [upAt, downAt, slotWeight, weightAt, h]
+  apply LinearMap.ext
+  intro x
+  funext w
+  change upAt r (downAt r x) w - downAt r (upAt r x) w =
+    (slotWeight w r : ℚ) * x w
+  cases h : w r
+  · have hu : Function.update w r false = w := by
+      rw [← h]
+      simp
+    simp [upAt, downAt, slotWeight, h, hu]
+  · have hu : Function.update w r true = w := by
+      rw [← h]
+      simp
+    simp [upAt, downAt, slotWeight, h, hu]
 
+/-- A ring-level identity: pairwise commuting off-diagonal terms cancel,
+so the commutator of two sums is the sum of the diagonal commutators. -/
 private theorem sum_commutator {R : Type*} [Ring R] {ι : Type*} [Fintype ι]
-    (A B : ι → R) (hcross : ∀ i j, i ≠ j → B i * A j = A j * B i) :
-    (∑ i, B i) * (∑ i, A i) - (∑ i, A i) * (∑ i, B i) = ∑ i, (B i * A i - A i * B i) := by
-  have hleft : (∑ i, B i) * (∑ i, A i) = ∑ i, ∑ j, B i * A j := by
-    simp [Finset.sum_mul, Finset.mul_sum]
-  have hright : (∑ i, A i) * (∑ i, B i) = ∑ i, ∑ j, A i * B j := by
-    simp [Finset.sum_mul, Finset.mul_sum]
-  have hswap : (∑ i, ∑ j, A i * B j) = ∑ i, ∑ j, A j * B i := by
-    simpa only [Finset.sum_comm]
+    (A B : ι → R)
+    (hcross : ∀ i j, i ≠ j → B i * A j = A j * B i) :
+    (∑ i, B i) * (∑ i, A i) - (∑ i, A i) * (∑ i, B i) =
+      ∑ i, (B i * A i - A i * B i) := by
+  classical
+  have hleft :
+      (∑ i, B i) * (∑ i, A i) = ∑ i, ∑ j, B i * A j := by
+    rw [Finset.sum_mul]
+    simp only [Finset.mul_sum]
+  have hright :
+      (∑ i, A i) * (∑ i, B i) = ∑ i, ∑ j, A i * B j := by
+    rw [Finset.sum_mul]
+    simp only [Finset.mul_sum]
+  have hswap :
+      (∑ i, ∑ j, A i * B j) = ∑ i, ∑ j, A j * B i := by
+    exact Finset.sum_comm
   calc
     (∑ i, B i) * (∑ i, A i) - (∑ i, A i) * (∑ i, B i)
-        = (∑ i, ∑ j, B i * A j) - (∑ i, ∑ j, A j * B i) := by rw [hleft, hright, hswap]
+        = (∑ i, ∑ j, B i * A j) - (∑ i, ∑ j, A j * B i) := by
+          rw [hleft, hright, hswap]
     _ = ∑ i, ∑ j, (B i * A j - A j * B i) := by
-          rw [← Finset.sum_sub_distrib]; apply Fintype.sum_congr; intro i
+          rw [← Finset.sum_sub_distrib]
+          apply Fintype.sum_congr
+          intro i
           rw [← Finset.sum_sub_distrib]
     _ = ∑ i, (B i * A i - A i * B i) := by
-          apply Fintype.sum_congr; intro i
-          rw [Finset.sum_eq_single i]
-          · simp
-          · intro j _ hji; simp [hcross i j (Ne.symm hji)]
+          apply Fintype.sum_congr
+          intro i
+          apply Finset.sum_eq_single i
+          · intro j hj hji
+            rw [hcross i j (Ne.symm hji), sub_self]
           · simp
 
-private theorem total_commutator {m : ℕ} :
+/-- The total operators satisfy `[U,D] = weight`. -/
+private theorem total_commutator :
     upMap (m := m) * downMap - downMap * upMap = weightMap := by
+  classical
   calc
     upMap * downMap - downMap * upMap =
-        ∑ r : Fin m, (upAt r * downAt r - downAt r * upAt r) :=
-          sum_commutator downAt upAt (fun r s hrs => upAt_downAt_commute r s hrs)
-    _ = weightMap := by simp [weightMap, slot_commutator]
+        ∑ r : Fin m, (upAt r * downAt r - downAt r * upAt r) := by
+          exact sum_commutator downAt upAt (fun r s hrs => upAt_downAt_commute r s hrs)
+    _ = weightMap := by
+          simp [weightMap, slot_commutator]
 
-private theorem wordWeight_update_true_false {m : ℕ} (w : Word m) (r : Fin m)
+/-- Replacing one `t` by `e` lowers the word weight by exactly two. -/
+private theorem wordWeight_update_true_false (w : Word m) (r : Fin m)
     (h : w r = true) :
     wordWeight (Function.update w r false) = wordWeight w - 2 := by
+  classical
   unfold wordWeight slotWeight
   have hterm (j : Fin m) :
       (if (Function.update w r false) j = true then (1 : ℤ) else -1) =
         (if w j = true then 1 else -1) + if j = r then -2 else 0 := by
     by_cases hj : j = r
-    · subst j; simp [h]
-    · simp [Function.update_of_ne hj]
+    · subst j
+      simp [h]
+    · simp [hj]
   calc
-    (∑ j : Fin m, (if (Function.update w r false) j = true then (1 : ℤ) else -1)) =
-        ∑ j : Fin m, ((if w j = true then 1 else -1) + if j = r then -2 else 0) :=
-          Fintype.sum_congr _ _ hterm
-    _ = wordWeight w - 2 := by simp [wordWeight, Finset.sum_add_distrib]
+    (∑ j : Fin m,
+        (if (Function.update w r false) j = true then (1 : ℤ) else -1)) =
+      ∑ j : Fin m,
+        ((if w j = true then 1 else -1) + if j = r then -2 else 0) := by
+          apply Fintype.sum_congr
+          intro j
+          exact hterm j
+    _ = wordWeight w - 2 := by
+          simp [slotWeight, wordWeight, Finset.sum_add_distrib, sub_eq_add_neg]
 
-private theorem raising_cutoff {m : ℕ} (x : Word m → ℚ)
+/-- Raising moves weight up by two. Therefore a vector supported in weights
+`≤ -2` is killed at every output coordinate of positive weight. This is the
+cutoff lemma used in the OMA `CentralSlots.middle_cost` argument. -/
+private theorem raising_cutoff (x : Word m → ℚ)
     (hx : ∀ w, -2 < wordWeight w → x w = 0) :
     ∀ w, 0 < wordWeight w → upMap x w = 0 := by
+  classical
   intro w hw
   rw [upMap_apply]
   apply Finset.sum_eq_zero
-  intro r _
+  intro r hr
   by_cases h : w r = true
   · simp only [h, ↓reduceIte]
-    exact hx (Function.update w r false) (by rw [wordWeight_update_true_false w r h]; omega)
+    have hz := hx (Function.update w r false) (by
+      rw [wordWeight_update_true_false w r h]
+      omega)
+    exact hz
   · simp [h]
 
 abbrev TateFiberBase (m : ℕ) (u : ℕ → ℕ) :=
@@ -219,23 +326,41 @@ def tateWeight (m : ℕ) (u : ℕ → ℕ) (z : TateWordIndex m u) : ℤ :=
 noncomputable def tateD (m : ℕ) (u : ℕ → ℕ) :
     Module.End ℚ (TateWordIndex m u → ℚ) where
   toFun x z := downMap (fun w => x ⟨z.1, w⟩) z.2
-  map_add' x y := by funext z; simp
-  map_smul' c x := by funext z; simp
+  map_add' x y := by
+    funext z
+    change downMap ((fun w => x ⟨z.1, w⟩) + (fun w => y ⟨z.1, w⟩)) z.2 = _
+    rw [map_add]
+    rfl
+  map_smul' c x := by
+    funext z
+    change downMap (c • (fun w => x ⟨z.1, w⟩)) z.2 = _
+    rw [map_smul]
+    rfl
 
 noncomputable def tateU (m : ℕ) (u : ℕ → ℕ) :
     Module.End ℚ (TateWordIndex m u → ℚ) where
   toFun x z := upMap (fun w => x ⟨z.1, w⟩) z.2
-  map_add' x y := by funext z; simp
-  map_smul' c x := by funext z; simp
+  map_add' x y := by
+    funext z
+    change upMap ((fun w => x ⟨z.1, w⟩) + (fun w => y ⟨z.1, w⟩)) z.2 = _
+    rw [map_add]
+    rfl
+  map_smul' c x := by
+    funext z
+    change upMap (c • (fun w => x ⟨z.1, w⟩)) z.2 = _
+    rw [map_smul]
+    rfl
 
 private theorem tateD_adjoint (m : ℕ) (u : ℕ → ℕ)
     (x y : TateWordIndex m u → ℚ) :
     (∑ z : TateWordIndex m u, tateD m u x z * y z) =
       ∑ z : TateWordIndex m u, x z * tateU m u y z := by
-  simp only [Fintype.sum_sigma, tateD, tateU, LinearMap.coe_mk, AddHom.coe_mk]
+  simp only [Fintype.sum_sigma]
+  apply Fintype.sum_congr
+  intro i
   apply Fintype.sum_congr
   intro b
-  simpa [pairing] using (downMap_adjoint (fun w => x ⟨b, w⟩) (fun w => y ⟨b, w⟩))
+  simpa [pairing, tateD, tateU] using (downMap_adjoint (fun w => x ⟨⟨i, b⟩, w⟩) (fun w => y ⟨⟨i, b⟩, w⟩))
 
 private theorem tateCommutator_apply (m : ℕ) (u : ℕ → ℕ)
     (x : TateWordIndex m u → ℚ) (z : TateWordIndex m u) :
@@ -281,8 +406,8 @@ private theorem wordWeight_eq_count {m : ℕ} (w : Word m) :
 private theorem wordWeight_central_iff {m : ℕ} (w : Word m) :
     (-2 : ℤ) < wordWeight w ∧ wordWeight w ≤ 0 ↔ (positivePositions w).card = m / 2 := by
   rw [wordWeight_eq_count]
-  have hcard : (positivePositions w).card ≤ m :=
-    Finset.card_le_card (Finset.filter_subset _ _)
+  have hcard : (positivePositions w).card ≤ m := by
+    simpa [positivePositions] using Finset.card_le_card (Finset.filter_subset (fun r : Fin m => w r = true) Finset.univ)
   omega
 
 private def boolWordFinsetEquiv (m : ℕ) : Word m ≃ Finset (Fin m) where
@@ -298,7 +423,9 @@ private theorem centralWord_card (m : ℕ) :
       {s : Finset (Fin m) // s.card = m / 2} :=
     { toFun := fun w => ⟨positivePositions w.1, (wordWeight_central_iff w.1).mp w.2⟩
       invFun := fun s => ⟨(boolWordFinsetEquiv m).symm s.1,
-        (wordWeight_central_iff _).mpr (by simpa using s.2)⟩
+        (wordWeight_central_iff _).mpr (by
+          change (boolWordFinsetEquiv m ((boolWordFinsetEquiv m).symm s.1)).card = m / 2
+          rw [Equiv.apply_symm_apply]; exact s.2)⟩
       left_inv := fun w => Subtype.ext ((boolWordFinsetEquiv m).left_inv w.1)
       right_inv := fun s => Subtype.ext ((boolWordFinsetEquiv m).right_inv s.1) }
   rw [Fintype.card_congr e]
@@ -308,8 +435,11 @@ theorem tateWordIndex_card_range (m : ℕ) (u : ℕ → ℕ) :
     Fintype.card (TateWordIndex m u) =
       ∑ i ∈ Finset.range (m + 1), m.choose i * 2 ^ i * u (m - i) := by
   rw [← Fin.sum_univ_eq_sum_range]
-  simp [TateWordIndex, TateFiberBase, Fintype.card_sigma, Fintype.card_prod,
-    Fintype.card_fun, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  change Fintype.card (Σ b : TateFiberBase m u, Word b.1.1) = _
+  rw [Fintype.card_sigma, Fintype.sum_sigma]
+  apply Fintype.sum_congr
+  intro i
+  simp [Word, Fintype.card_prod, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
 
 theorem centralTateWordIndex_card_range (m : ℕ) (u : ℕ → ℕ) :
     Fintype.card {z : TateWordIndex m u // (-2 : ℤ) < tateWeight m u z ∧ tateWeight m u z ≤ 0} =
@@ -320,9 +450,10 @@ theorem centralTateWordIndex_card_range (m : ℕ) (u : ℕ → ℕ) :
       invFun := fun z => ⟨⟨z.1, z.2.1⟩, z.2.2⟩
       left_inv := fun ⟨⟨_, _⟩, _⟩ => rfl
       right_inv := fun ⟨_, ⟨_, _⟩⟩ => rfl }
-  rw [Fintype.card_congr e, ← Fin.sum_univ_eq_sum_range]
-  simp [TateFiberBase, Fintype.card_sigma, Fintype.card_prod, centralWord_card,
-    Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  rw [Fintype.card_congr e, ← Fin.sum_univ_eq_sum_range, Fintype.card_sigma, Fintype.sum_sigma]
+  apply Fintype.sum_congr
+  intro i
+  simp [centralWord_card, Fintype.card_prod, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
 
 end TwoTateCore
 
@@ -404,6 +535,26 @@ private theorem finrank_range_le_quot_add_map {V : Type*}
   have hrn_f := f.finrank_range_add_finrank_ker
   have hrn_g := g.finrank_range_add_finrank_ker
   rw [hker_dim, hrfg] at hrn_f
+  omega
+
+/-- Abstract detector rank bound; the large chain-space types are instantiated
+only after proving this linear algebra statement. -/
+private theorem finrank_le_of_linear_detector {V : Type*}
+    [AddCommGroup V] [Module ℚ V] [FiniteDimensional ℚ V]
+    (r : ℕ) (F : V →ₗ[ℚ] (Fin r → ℚ))
+    (h : ∀ v, F v = 0 → v = 0) : finrank ℚ V ≤ r := by
+  have hker : F.ker = ⊥ := by
+    ext x
+    simp only [LinearMap.mem_ker, Submodule.mem_bot]
+    constructor
+    · exact h x
+    · intro hx
+      rw [hx, map_zero]
+  have hrn := F.finrank_range_add_finrank_ker
+  rw [hker, finrank_bot, add_zero] at hrn
+  have hle := Submodule.finrank_le F.range
+  have hfin_r : finrank ℚ (Fin r → ℚ) = r := by
+    rw [Module.finrank_fintype_fun_eq_card]; simp
   omega
 
 end LinearAlgebraHelpers
@@ -499,7 +650,10 @@ def H2 : Prop :=
 
 set_option maxHeartbeats 1200000 in
 theorem main : H1 → H2 → OMA.R_wp_hodge_conjecture_R3_H2_R1_H3_R2_H2_R1.H2 := by
-  intro hKunneth hSlant n d X hX k hk hbase
+  intro hKunneth hSlant
+  unfold OMA.R_wp_hodge_conjecture_R3_H2_R1_H3_R2_H2_R1.H2
+  dsimp only
+  intro n d X hX k hk hbase
   let p := fun n d k (X : Set (HSpace n)) =>
     let C := Chain (2*k) (HSpace n)
     let W := span ℚ {x : C | ChainIn X x ∧ IsSmoothChain x ∧ IsCycle x ∧ ∀ η, OffDiagonalTest X d k η → period η x=0}
@@ -539,6 +693,7 @@ theorem main : H1 → H2 → OMA.R_wp_hodge_conjecture_R3_H2_R1_H3_R2_H2_R1.H2 :
   · -- 1. Rank bound from H2 + quotient rank-nullity + injective L ∘ Φ
     intro r hr
     obtain ⟨hfin, D_geom, hDle, Φ, hΦ_mem, hΦ_inj⟩ := hSlant n d X hX k hk hbase m hm
+    letI := hfin
     obtain ⟨L, hL⟩ := hr
     have hD_eq : finrank ℚ (LinearMap.range D) = finrank ℚ (LinearMap.range (tateD m u)) :=
       finrank_range_conj Φe (tateD m u)
@@ -556,27 +711,21 @@ theorem main : H1 → H2 → OMA.R_wp_hodge_conjecture_R3_H2_R1_H3_R2_H2_R1.H2 :
         (z m).2.1 + finrank ℚ (Submodule.map D_geom K) := by
       rw [← hq_dim]
       exact finrank_range_le_quot_add_map K D_geom
-    have hcomp_inj : Function.Injective (L.comp Φ) := by
-      intro v₁ v₂ hv
-      have hsub0 : L (Φ (v₁ - v₂)) = 0 := by
-        have : L.comp Φ (v₁ - v₂) = 0 := by rw [map_sub, hv, sub_self]
-        exact this
-      have hvan := hL (Φ (v₁ - v₂)) (hΦ_mem (v₁ - v₂)).1 (hΦ_mem (v₁ - v₂)).2 hsub0
-      exact sub_eq_zero.mp (hΦ_inj (v₁ - v₂) hvan)
-    have hker0 : LinearMap.ker (L.comp Φ) = ⊥ := LinearMap.ker_eq_bot.mpr hcomp_inj
-    have hrn := (L.comp Φ).finrank_range_add_finrank_ker
-    rw [hker0, finrank_bot, add_zero] at hrn
-    have hle_r : finrank ℚ (LinearMap.range (L.comp Φ)) ≤ finrank ℚ (Fin r → ℚ) :=
-      Submodule.finrank_le _
-    have hfin_r : finrank ℚ (Fin r → ℚ) = r := by
-      rw [Module.finrank_fintype_fun_eq_card]; simp
-    omega
+    let M := Submodule.map D_geom K
+    let F : M →ₗ[ℚ] (Fin r → ℚ) := L.comp Φ
+    have hmaprank : finrank ℚ M ≤ r := by
+      apply finrank_le_of_linear_detector (V := ↥M) r F
+      intro v hv
+      exact hΦ_inj v (hL (Φ v) (hΦ_mem v).1 (hΦ_mem v).2 hv)
+    change finrank ℚ (Submodule.map D_geom K) ≤ r at hmaprank
+    change finrank ℚ (LinearMap.range D) ≤ (z m).2.1 + r
+    exact hD_eq.le.trans (hDle.trans (hquot_bound.trans (Nat.add_le_add_left hmaprank _)))
   · -- 2. Adjointness
     intro x y
     calc
       (∑ i : I, D x i * y i) = ∑ i : I, tateD m u (Φe x) (e i) * (Φe y) (e i) := by
         apply Fintype.sum_congr; intro i; simp [D, Φe, coordEquiv]
-      _ = ∑ j : TateWordIndex m u, tateD m u (Φe x) j * (Φe y) j := Equiv.sum_comp e _
+      _ = ∑ j : TateWordIndex m u, tateD m u (Φe x) j * (Φe y) j := Equiv.sum_comp e (fun j : TateWordIndex m u => tateD m u (Φe x) j * (Φe y) j)
       _ = ∑ j : TateWordIndex m u, (Φe x) j * tateU m u (Φe y) j := tateD_adjoint m u (Φe x) (Φe y)
       _ = ∑ i : I, x i * U y i := by
         rw [← Equiv.sum_comp e (fun j => (Φe x) j * tateU m u (Φe y) j)]
