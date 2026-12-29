@@ -1,0 +1,263 @@
+private theorem omegaChain_sd2_z_oct (m : ℕ) :
+    omegaChain (sd2Chain^[m] z_oct) = -(2 * Real.pi) := by
+  have hoct : ∀ k : ℕ, ∀ s ∈ (sd2Chain^[k] z_oct).support,
+      ∃ s₀ s₁ s₂ : Bool, ∀ t : BarySimplex 2, s t ∈ octantSet s₀ s₁ s₂ := by
+    intro k
+    induction k with
+    | zero =>
+      intro s hs
+      have hmem : ∃ s₀ s₁ s₂ : Bool, s = octSimplex s₀ s₁ s₂ := by
+        by_contra h; push Not at h
+        apply Finsupp.mem_support_iff.mp hs
+        simp only [Function.iterate_zero, id_eq, z_oct, Finsupp.finset_sum_apply]
+        refine Finset.sum_eq_zero fun s₀ _ => Finset.sum_eq_zero fun s₁ _ =>
+          Finset.sum_eq_zero fun s₂ _ => Finsupp.single_eq_of_ne (Ne.symm (h s₀ s₁ s₂))
+      obtain ⟨s₀, s₁, s₂, rfl⟩ := hmem
+      exact ⟨s₀, s₁, s₂, octSimplex_mem_octant s₀ s₁ s₂⟩
+    | succ k ih =>
+      intro s hs
+      rw [Function.iterate_succ_apply'] at hs
+      obtain ⟨s', hs', v, rfl⟩ := sd2Chain_support_subset _ s hs
+      obtain ⟨s₀, s₁, s₂, hmem⟩ := ih s' hs'
+      exact ⟨s₀, s₁, s₂, fun t => hmem (affMap v t)⟩
+  induction m with
+  | zero => exact omegaChain_z_oct
+  | succ m ih =>
+    rw [Function.iterate_succ_apply']
+    have hcyc : boundary 1 (sd2Chain^[m] z_oct) = 0 := sd2Chain_isCycle_iter m z_oct_isCycle
+    have hstep := H2Chain_boundary (sd2Chain^[m] z_oct)
+    rw [hcyc, map_zero, sub_zero] at hstep
+    have hvan : omegaChain (boundary 2 (H2Chain (sd2Chain^[m] z_oct))) = 0 := by
+      have hsum : H2Chain (sd2Chain^[m] z_oct) =
+          ∑ τ ∈ (H2Chain (sd2Chain^[m] z_oct)).support,
+            Finsupp.single τ ((H2Chain (sd2Chain^[m] z_oct)) τ) :=
+        (Finsupp.sum_single _).symm
+      rw [hsum, map_sum, map_sum]
+      apply Finset.sum_eq_zero
+      intro τ hτ
+      obtain ⟨s, hs, v, rfl⟩ := H2Chain_support_subset _ τ hτ
+      obtain ⟨s₀, s₁, s₂, hmem⟩ := hoct m s hs
+      have hτ_oct : ∀ i : Fin 4, (s.comp (affMap v)) (baryVertex 3 i) ∈ octantSet s₀ s₁ s₂ :=
+        fun i => hmem (affMap v (baryVertex 3 i))
+      have hq : Finsupp.single (s.comp (affMap v))
+            ((H2Chain (sd2Chain^[m] z_oct)) (s.comp (affMap v))) =
+          ((H2Chain (sd2Chain^[m] z_oct)) (s.comp (affMap v))) •
+            Finsupp.single (s.comp (affMap v)) 1 := by
+        simp [Finsupp.smul_single]
+      rw [hq, map_smul, map_smul, omegaChain_boundary_single_eq_zero
+        (fun i => octantSet_subset_D (hτ_oct i))
+        (octantSet_re_pos (hτ_oct 1) (hτ_oct 2) (hτ_oct 3))
+        (octantSet_re_pos (hτ_oct 0) (hτ_oct 2) (hτ_oct 3))
+        (octantSet_re_pos (hτ_oct 0) (hτ_oct 1) (hτ_oct 3))
+        (octantSet_re_pos (hτ_oct 0) (hτ_oct 1) (hτ_oct 2)), smul_zero]
+    rw [hstep, map_sub, sub_eq_zero] at hvan
+    exact hvan.trans ih
+
+private theorem affMap_baryVertex {k m : ℕ} (w : Fin (k + 1) → BarySimplex m) (a : Fin (k + 1)) :
+    affMap w (baryVertex k a) = w a := by
+  apply Subtype.ext
+  funext r
+  change (∑ j : Fin (k + 1), (Pi.single a (1 : ℝ) : Fin (k + 1) → ℝ) j * (w j).val r) = (w a).val r
+  rw [Finset.sum_eq_single a]
+  · simp
+  · intro j _ hja; simp [Pi.single_eq_of_ne hja]
+  · intro ha; exact (ha (Finset.mem_univ a)).elim
+
+private theorem compactSpace_barySimplex3 : CompactSpace (BarySimplex 3) := by
+  have hsub : (_root_.stdSimplex ℝ (Fin 4) : Set (Fin 4 → ℝ)) ⊆
+      Set.pi Set.univ (fun _ : Fin 4 => Set.Icc (0 : ℝ) 1) := by
+    intro x hx i _
+    refine ⟨hx.1 i, ?_⟩
+    calc x i ≤ ∑ j : Fin 4, x j :=
+          Finset.single_le_sum (fun j _ => hx.1 j) (Finset.mem_univ i)
+      _ = 1 := hx.2
+  have hclosed : IsClosed (_root_.stdSimplex ℝ (Fin 4) : Set (Fin 4 → ℝ)) := by
+    have h1 : IsClosed {x : Fin 4 → ℝ | ∀ i : Fin 4, 0 ≤ x i} := by
+      have heq : {x : Fin 4 → ℝ | ∀ i : Fin 4, 0 ≤ x i} =
+          ⋂ i : Fin 4, {x : Fin 4 → ℝ | 0 ≤ x i} := by
+        ext x; simp
+      rw [heq]
+      exact isClosed_iInter fun i => isClosed_le continuous_const (continuous_apply i)
+    have h2 : IsClosed {x : Fin 4 → ℝ | ∑ i : Fin 4, x i = 1} :=
+      isClosed_eq (continuous_finset_sum_real Finset.univ (fun i x => x i)
+        fun i _ => continuous_apply i) continuous_const
+    exact h1.inter h2
+  have hcomp : IsCompact (_root_.stdSimplex ℝ (Fin 4) : Set (Fin 4 → ℝ)) :=
+    (isCompact_univ_pi fun _ => isCompact_Icc).of_isClosed_subset hclosed hsub
+  exact isCompact_iff_compactSpace.mp hcomp
+
+private theorem exists_iter_sd3_small (s₀ : Simplex 3 (HSpace 1)) :
+    ∃ M : ℕ, ∀ m ≥ M, ∀ τ ∈ (sd3Chain^[m] (Finsupp.single s₀ 1)).support,
+      ∀ a b : Fin 4, dist (τ (baryVertex 3 a)) (τ (baryVertex 3 b)) < (1 : ℝ) / 32 := by
+  haveI : CompactSpace (BarySimplex 3) := compactSpace_barySimplex3
+  have huc : UniformContinuous s₀ := CompactSpace.uniformContinuous_of_continuous s₀.continuous
+  obtain ⟨δ, hδ_pos, hδ⟩ := Metric.uniformContinuous_iff.mp huc ((1 : ℝ) / 32) (by norm_num)
+  obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one hδ_pos (by norm_num : (3 / 4 : ℝ) < 1)
+  refine ⟨M, fun m hm τ hτ a b => ?_⟩
+  obtain ⟨w, rfl, hw⟩ := sd3_contracts s₀ m τ hτ
+  have hpow : (3 / 4 : ℝ) ^ m ≤ (3 / 4 : ℝ) ^ M :=
+    pow_le_pow_of_le_one (by norm_num) (by norm_num) hm
+  have hdist : dist (w a) (w b) < δ := lt_of_le_of_lt ((hw a b).trans hpow) hM
+  simpa [ContinuousMap.comp_apply, affMap_baryVertex] using hδ hdist
+
+private theorem sd3Chain_iter_zero {E : Type*} [TopologicalSpace E] (m : ℕ) :
+    sd3Chain^[m] (0 : Chain 3 E) = 0 := by
+  induction m with
+  | zero => rfl
+  | succ m ih => rw [Function.iterate_succ_apply', ih, map_zero]
+
+private theorem sd3Chain_iter_add {E : Type*} [TopologicalSpace E] (m : ℕ) (x y : Chain 3 E) :
+    sd3Chain^[m] (x + y) = sd3Chain^[m] x + sd3Chain^[m] y := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
+      Function.iterate_succ_apply', ih, map_add]
+
+private theorem sd3Chain_iter_smul {E : Type*} [TopologicalSpace E] (m : ℕ)
+    (q : ℚ) (x : Chain 3 E) :
+    sd3Chain^[m] (q • x) = q • sd3Chain^[m] x := by
+  induction m with
+  | zero => rfl
+  | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, map_smul]
+
+private theorem sd3Chain_iter_sum {E : Type*} [TopologicalSpace E] {ι : Type*}
+    (m : ℕ) (s : Finset ι) (f : ι → Chain 3 E) :
+    sd3Chain^[m] (∑ i ∈ s, f i) = ∑ i ∈ s, sd3Chain^[m] (f i) := by
+  induction s using Finset.induction_on with
+  | empty => simp [sd3Chain_iter_zero]
+  | insert a s ha ih => simp [Finset.sum_insert ha, sd3Chain_iter_add, ih]
+
+private theorem exists_iter_sd3_omega_eq_zero (b : Chain 3 (HSpace 1)) (hb : ChainIn D b) :
+    ∃ M : ℕ, omegaChain (boundary 2 (sd3Chain^[M] b)) = 0 := by
+  let f : Simplex 3 (HSpace 1) → ℕ := fun s₀ => Classical.choose (exists_iter_sd3_small s₀)
+  let M : ℕ := b.support.sup f
+  refine ⟨M, ?_⟩
+  have hb_sum : b = ∑ s₀ ∈ b.support, (b s₀) • Finsupp.single s₀ (1 : ℚ) := by
+    conv_lhs => rw [← Finsupp.sum_single b]
+    change ∑ s₀ ∈ b.support, Finsupp.single s₀ (b s₀) = _
+    refine Finset.sum_congr rfl fun s₀ _ => ?_
+    simp [Finsupp.smul_single]
+  rw [hb_sum, sd3Chain_iter_sum, map_sum, map_sum]
+  apply Finset.sum_eq_zero
+  intro s₀ hs₀
+  rw [sd3Chain_iter_smul, map_smul, map_smul]
+  have hsingle_van : omegaChain (boundary 2 (sd3Chain^[M] (Finsupp.single s₀ 1))) = 0 := by
+    set c : Chain 3 (HSpace 1) := sd3Chain^[M] (Finsupp.single s₀ 1)
+    have hc_sum : c = ∑ τ ∈ c.support, (c τ) • Finsupp.single τ (1 : ℚ) := by
+      conv_lhs => rw [← Finsupp.sum_single c]
+      change ∑ τ ∈ c.support, Finsupp.single τ (c τ) = _
+      refine Finset.sum_congr rfl fun τ _ => ?_
+      simp [Finsupp.smul_single]
+    rw [hc_sum, map_sum, map_sum]
+    apply Finset.sum_eq_zero
+    intro τ hτ
+    rw [map_smul, map_smul]
+    obtain ⟨w, hτ_eq, _⟩ := sd3_contracts s₀ M τ hτ
+    have hD : ∀ i : Fin 4, τ (baryVertex 3 i) ∈ D := fun i => by
+      rw [hτ_eq]
+      exact hb s₀ (Finsupp.mem_support_iff.mp hs₀) (affMap w (baryVertex 3 i))
+    have hle : f s₀ ≤ M := Finset.le_sup (f := f) hs₀
+    have hsmall : ∀ a b : Fin 4,
+        dist (τ (baryVertex 3 a)) (τ (baryVertex 3 b)) < (1 : ℝ) / 32 :=
+      Classical.choose_spec (exists_iter_sd3_small s₀) M hle τ hτ
+    rw [omegaChain_boundary_single_eq_zero hD
+      (bargmannT_re_pos_of_small (hD 1) (hD 2) (hD 3) (hsmall 2 1) (hsmall 3 1))
+      (bargmannT_re_pos_of_small (hD 0) (hD 2) (hD 3) (hsmall 2 0) (hsmall 3 0))
+      (bargmannT_re_pos_of_small (hD 0) (hD 1) (hD 3) (hsmall 1 0) (hsmall 3 0))
+      (bargmannT_re_pos_of_small (hD 0) (hD 1) (hD 2) (hsmall 1 0) (hsmall 2 0)), smul_zero]
+  rw [hsingle_van, smul_zero]
+
+/-- **Obligation 1:** The 8-octant Bloch-sphere 2-cycle `z_oct` is not a boundary in `D`. -/
+theorem fundamental_cycle_not_boundary :
+    ∀ b : Chain 3 (HSpace 1), ChainIn D b → boundary 2 b ≠ z_oct := by
+  intro b hb hbd
+  obtain ⟨M, hM⟩ := exists_iter_sd3_omega_eq_zero b hb
+  have h1 : omegaChain (sd2Chain^[M] z_oct) = 0 := by
+    rw [← hbd, ← sd3Chain_boundary_iter, hM]
+  rw [omegaChain_sd2_z_oct M] at h1
+  linarith [Real.pi_pos]
+
+end Obligation1
+
+/-! ## Section 4. Obligation 2 — Rational Separation on `Chain 2 (HSpace 1) ⧸ B₂(D)` -/
+
+section Obligation2
+
+/-- The `ℚ`-submodule of 2-boundaries of 3-chains supported in `D`. -/
+def B2_D : Submodule ℚ (Chain 2 (HSpace 1)) where
+  carrier := {c | ∃ b : Chain 3 (HSpace 1), ChainIn D b ∧ boundary 2 b = c}
+  add_mem' := by
+    rintro c₁ c₂ ⟨b₁, hb₁, rfl⟩ ⟨b₂, hb₂, rfl⟩
+    refine ⟨b₁ + b₂, ?_, map_add _ _ _⟩
+    intro s hs t
+    have hne : b₁ s ≠ 0 ∨ b₂ s ≠ 0 := by
+      by_contra h; push Not at h
+      exact hs (by simp [h.1, h.2])
+    rcases hne with h1 | h2
+    · exact hb₁ s h1 t
+    · exact hb₂ s h2 t
+  zero_mem' := ⟨0, fun s hs => by simp at hs, map_zero _⟩
+  smul_mem' := by
+    rintro q c ⟨b, hb, rfl⟩
+    refine ⟨q • b, ?_, map_smul _ _ _⟩
+    intro s hs t
+    have hne : b s ≠ 0 := fun h0 => hs (by simp [h0])
+    exact hb s hne t
+
+/-- **Obligation 2:** Any 2-chain outside `B₂(D)` is separated from `B₂(D)` by a
+    `ℚ`-linear functional taking value `1` on `z`. -/
+theorem rational_separation_from_nonboundary (z : Chain 2 (HSpace 1))
+    (hz : ∀ b : Chain 3 (HSpace 1), ChainIn D b → boundary 2 b ≠ z) :
+    ∃ α : Chain 2 (HSpace 1) →ₗ[ℚ] ℚ,
+      (∀ b : Chain 3 (HSpace 1), ChainIn D b → α (boundary 2 b) = 0) ∧
+      α z = 1 := by
+  have hz_not : z ∉ B2_D := by
+    rintro ⟨b, hb, hbd⟩
+    exact hz b hb hbd
+  let q : Chain 2 (HSpace 1) →ₗ[ℚ] (Chain 2 (HSpace 1) ⧸ B2_D) := Submodule.mkQ B2_D
+  let x : Chain 2 (HSpace 1) ⧸ B2_D := q z
+  have hx : x ≠ 0 := fun h0 => hz_not ((Submodule.Quotient.mk_eq_zero B2_D).mp h0)
+  let φ : ℚ →ₗ[ℚ] (Chain 2 (HSpace 1) ⧸ B2_D) := LinearMap.toSpanSingleton ℚ _ x
+  have hφ_inj : Function.Injective φ := by
+    intro a b hab
+    have hsub : (a - b) • x = 0 := by
+      rw [sub_smul, sub_eq_zero]
+      exact hab
+    rcases smul_eq_zero.mp hsub with h0 | hx0
+    · exact sub_eq_zero.mp h0
+    · exact absurd hx0 hx
+  let e : ℚ ≃ₗ[ℚ] LinearMap.range φ := LinearEquiv.ofInjective φ hφ_inj
+  obtain ⟨g, hg⟩ := LinearMap.exists_extend e.symm.toLinearMap
+  refine ⟨g.comp q, ?_, ?_⟩
+  · intro b hb
+    have hmem : boundary 2 b ∈ B2_D := ⟨b, hb, rfl⟩
+    have hq0 : q (boundary 2 b) = 0 := (Submodule.Quotient.mk_eq_zero B2_D).mpr hmem
+    simp [hq0]
+  · have hx_eq : x = (LinearMap.range φ).subtype (e 1) := by
+      change x = φ 1
+      simp [φ]
+    change g x = 1
+    rw [hx_eq]
+    have hcomp := LinearMap.congr_fun hg (e 1)
+    simpa [LinearMap.comp_apply] using hcomp
+
+/-- Combined witness packaging Obligation 1 and Obligation 2. -/
+theorem p1_rational_orientation :
+    ∃ (z : Chain 2 (HSpace 1)) (α : Chain 2 (HSpace 1) →ₗ[ℚ] ℚ),
+      ChainIn D z ∧ IsCycle z ∧
+      (∀ b : Chain 3 (HSpace 1), ChainIn D b → α (boundary 2 b) = 0) ∧
+      α z ≠ 0 := by
+  obtain ⟨α, hα_bd, hα_one⟩ :=
+    rational_separation_from_nonboundary z_oct fundamental_cycle_not_boundary
+  exact ⟨z_oct, α, z_oct_chainIn, z_oct_isCycle, hα_bd, by rw [hα_one]; exact one_ne_zero⟩
+
+end Obligation2
+
+end WP.P1Orientation
+
+/-! ## Section 5. Proof of `OMA.R_wp_hodge_conjecture_R2_H3_R3_H1_R1.H1` -/
+
+theorem proof_H1 : OMA.R_wp_hodge_conjecture_R2_H3_R3_H1_R1.H1 := by
+  obtain ⟨z, α, hz_in, hz_cyc, hα_bd, hα_ne⟩ := WP.P1Orientation.p1_rational_orientation
+  exact ⟨z, hz_in, hz_cyc, α, hα_bd, hα_ne⟩
