@@ -122,3 +122,24 @@ name = "HodgeFrontierThreePillarsAndObstructions"
 
 [[lean_lib]]
 name = "ConicMasterSectionGrassmannianBridge"
+
+[[lean_lib]]
+name = "SetTheoreticAsymmetricPDEBridge"
+
+[[lean_lib]]
+name = "CliffordHexeractCertifiedPDEReduction"
+
+[[lean_lib]]
+name = "DetachedPDEGuidanceFirewallBridge"
+
+[[lean_lib]]
+name = "MultiPassDetachedCascadeSaturationBridge"
+
+[[lean_lib]]
+name = "InnovationGatePass1DegreeCapBridge"
+
+[[lean_lib]]
+name = "ZeroPointMacaulayApolarityMonadBridge"
+
+[[lean_lib]]
+name = "RamanujanMonadRegularityContinuationBridge"
