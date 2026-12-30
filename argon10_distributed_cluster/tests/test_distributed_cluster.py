@@ -104,6 +104,13 @@ def _build_unique_proposals() -> list[dict]:
             "target_variety": {"family": "quartic_sl6z", "dim": 4, "degree": 4, "poly": "x0^4 + 3*x1^4 + x2^4 + x3^4 + x4^4 + x5^4"},
             "params": {"fuel_budget": 2048},
         },
+        {
+            "experiment_kind": "symbolic_rational_pathfinder",
+            "title": "Symbolic Q + Q(sqrt(2)) + monotonic-clock thermostat escape + SL_6(Z) Schubert",
+            "priority": 98,
+            "target_variety": {"family": "quartic_sl6z_sheared", "dim": 4, "degree": 4, "poly": "7*x0^3 - 3*x0^2 - 14*x0 + 6"},
+            "params": {"seed": 2026, "x0": 1.45},
+        },
     ]
 
 
@@ -207,8 +214,8 @@ class TestDistributedCluster(unittest.TestCase):
                         else:
                             self.fail(f"Unexpected propose status {sc}: {resp}")
 
-                self.assertEqual(len(accepted_ids), 8, f"Expected 8 unique accepted, got {len(accepted_ids)}")
-                self.assertEqual(rejected_409, 12, f"Expected 12 duplicate 409 rejections, got {rejected_409}")
+                self.assertEqual(len(accepted_ids), 9, f"Expected 9 unique accepted, got {len(accepted_ids)}")
+                self.assertEqual(rejected_409, 13, f"Expected 13 duplicate 409 rejections, got {rejected_409}")
 
                 # --- Phase 2: Zombie Lease Expiry & Monotonic Fencing-Token Safety ---
                 zombie_client = clients[0]
@@ -279,7 +286,7 @@ class TestDistributedCluster(unittest.TestCase):
                         all_runs.extend(fut.result())
 
                 completed_runs = [r for r in all_runs if r["action"] == "COMPLETED"]
-                self.assertEqual(len(completed_runs), 7, f"Expected 7 remaining completed runs, got {len(completed_runs)}")
+                self.assertEqual(len(completed_runs), 8, f"Expected 8 remaining completed runs, got {len(completed_runs)}")
 
                 # --- Phase 5: Ledger Tamper Injection & Exact Neighbor XOR Parity Self-Heal ---
                 heal_report = clients[0].verify_or_heal_ledger(inject_tamper_idx=3, auto_heal=True)
@@ -290,14 +297,26 @@ class TestDistributedCluster(unittest.TestCase):
                 self.assertTrue(heal_report["after_report"]["chain_valid"])
 
                 final_state = clients[0].get_state(event_limit=80)
-                self.assertEqual(final_state["summary"]["queue_counts"]["VERIFIED"], 8)
+                self.assertEqual(final_state["summary"]["queue_counts"]["VERIFIED"], 9)
                 self.assertEqual(final_state["summary"]["queue_counts"]["QUEUED"], 0)
                 self.assertEqual(final_state["summary"]["queue_counts"]["LEASED"], 0)
-                self.assertEqual(final_state["summary"]["rejected_duplicates_total"], 12)
+                self.assertEqual(final_state["summary"]["rejected_duplicates_total"], 13)
                 self.assertEqual(final_state["summary"]["team_seats_online"], 4)
                 self.assertEqual(final_state["summary"]["workers_online"], 8)
                 self.assertEqual(final_state["summary"]["workers_outdated"], 0)
                 self.assertTrue(final_state["summary"]["ledger_valid"])
+
+                # Check Symbolic Rational Pathfinder & Monotonic-Clock Thermostat job!
+                sym_jobs = [e for e in final_state["experiments"] if e["experiment_kind"] == "symbolic_rational_pathfinder"]
+                self.assertEqual(len(sym_jobs), 1)
+                sr = sym_jobs[0]["result"]
+                self.assertTrue(sr["found_exact_rational"])
+                self.assertEqual(sr["exact_root_str"], "3/7")
+                self.assertEqual(sr["exact_q_residual"], "0/1")
+                self.assertTrue(sr["qsqrt2_exact_autograd_zero"])
+                self.assertTrue(sr["sl6z_all_exact_zero"])
+                self.assertTrue(sr["sub_fp64_exact_q_grad_nonzero"])
+                self.assertTrue(sr["sub_fp64_float64_grad_collapsed"])
 
                 # Check Tier-1 Gap-Closer Grassmannian polish results!
                 gr_jobs = [e for e in final_state["experiments"] if e["experiment_kind"] == "grassmann_cfm_polish"]

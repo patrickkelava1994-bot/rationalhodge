@@ -36,6 +36,15 @@ from argon10_manifold.grassmann_flow_alu import (  # noqa: E402
     SplicedContinuumFeatureBackbone,
     oblique_annihilator_deflate,
 )
+from argon10_manifold.symbolic_pathfinder import (  # noqa: E402
+    MonotonicClockThermostat,
+    RationalSchubertChart,
+    SymbolicAlgebraicNode,
+    SymbolicQLinearPadeNet,
+    SymbolicQScalar,
+    SymbolicQuadraticQ,
+    ToleranceFloorRationalPathfinder,
+)
 from argon10_manifold.wasm_plasticity import (  # noqa: E402
     Argon10HodgeRungRouter,
     ConeGuardedPlasticityController,
@@ -400,6 +409,95 @@ class Argon10ExperimentWorker:
             "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
 
+    def _exec_symbolic_rational_pathfinder(self, exp: Dict[str, Any], _scratch: Path) -> Dict[str, Any]:
+        """
+        Hybrid Symbolic-First + Monotonic-Clock Heated Traversal Benchmark:
+          1. Monotonic-clock temperature-annealed escape from irrational sqrt(2) float-zero trap
+             -> quenched T=0 exact symbolic Q lock onto 3/7 (0/1 residual).
+          2. Exact Q(sqrt(2)) symbolic reverse-mode autograd on (x^2 - 2)^2 at x = sqrt(2).
+          3. Extreme non-orthogonal SL_6(Z) unimodular shear (6 integer shears) solved via
+             square-root-free RationalSchubertChart (100% exact symbolic 0/1 entries).
+          4. Sub-float64 (1e-30) SymbolicQLinearPadeNet exact Q gradient vs collapsed 0.0 float64.
+        """
+        from fractions import Fraction
+
+        t0 = time.perf_counter()
+        params = exp.get("params", {})
+        seed = int(params.get("seed", 2026))
+        x0 = float(params.get("x0", 1.45))
+
+        # 1. Irrational sqrt(2) float-zero trap escape via monotonic-clock thermostat
+        pf = ToleranceFloorRationalPathfinder(repulsion_weight=2.0, default_radius=0.35)
+        pf_res = pf.optimize_polynomial_with_rational_detour(
+            coeffs=[Fraction(6), Fraction(-14), Fraction(-3), Fraction(7)],
+            x0_float=x0,
+            max_denom=1000,
+            tol_fp=1e-6,
+            max_ticks=400,
+            stall_threshold=8,
+            seed=seed,
+        )
+
+        # 2. Exact Q(sqrt(2)) symbolic arithmetic & autograd
+        x_sym = SymbolicAlgebraicNode(SymbolicQuadraticQ(0, 1, d=2))
+        f_sym = (x_sym ** 2 - 2) ** 2
+        f_sym.backward()
+        qsqrt2_ok = bool(f_sym.data.is_exact_zero() and x_sym.grad.is_exact_zero())
+
+        # 3. Severe non-orthogonal SL_6(Z) unimodular shear (cond >> 10^6!) solved by square-root-free Rational Schubert chart
+        S = [[1 if i == j else 0 for j in range(6)] for i in range(6)]
+        shears = [
+            (0, 1, 11), (1, 2, -13), (2, 3, 17), (3, 4, -19), (4, 5, 23),
+            (5, 0, 7), (0, 2, 19), (1, 3, -11), (2, 4, 13), (3, 5, -7),
+        ]
+        for r_i, c_i, k_v in shears:
+            S[r_i] = [S[r_i][j] + k_v * S[c_i][j] for j in range(6)]
+        A_base = [
+            [1, 0, 2, 0, -1, 3],
+            [0, 1, -1, 3, 2, -2],
+            [0, 0, 1, 1, -1, 2],
+            [0, 0, 0, 1, 2, -1],
+        ]
+        A_sheared = [[sum(A_base[i][t] * S[t][j] for t in range(6)) for j in range(6)] for i in range(4)]
+        sch_res = RationalSchubertChart.solve_exact_Q_kernel_schubert(A_sheared)
+        # Estimate float64 condition number of the sheared matrix for comparison
+        sv_sh = torch.linalg.svdvals(torch.tensor(A_sheared, dtype=torch.float64))
+        cond_est = float((sv_sh[0] / sv_sh[-1].clamp(min=1e-30)).item())
+
+        # 4. Sub-float64 (1e-30) exact Q reverse-mode autograd vs collapsed float64 catastrophic cancellation
+        net_q = SymbolicQLinearPadeNet(in_dim=2, hidden_dim=2, out_dim=1, b1=[0, 0], b2=[0])
+        net_fp = net_q.to_torch_float64()
+        eps_q = Fraction(1, 10**30)
+        y_q = net_q.forward_exact_q([eps_q, Fraction(0)])[0]
+        diff_q = (SymbolicQScalar(1) + y_q) - SymbolicQScalar(1)
+        loss_q = Fraction(1, 2) * diff_q * diff_q
+        loss_q.backward()
+        q_grad_nonzero = bool(net_q.W1[0][0].grad != 0)
+        y_fp = net_fp(torch.tensor([1e-30, 0.0], dtype=torch.float64))[0]
+        diff_fp = (1.0 + y_fp) - 1.0
+        loss_fp = 0.5 * diff_fp * diff_fp
+        loss_fp.backward()
+        fp64_grad_collapsed = bool(float(net_fp.lin1.weight.grad[0, 0].item()) == 0.0)
+
+        return {
+            "kind": "symbolic_rational_pathfinder",
+            "found_exact_rational": pf_res["found_exact_rational"],
+            "exact_root_str": pf_res["exact_root_str"],
+            "exact_q_residual": pf_res.get("exact_q_residual"),
+            "clock_ticks": pf_res["clock_ticks"],
+            "thermal_reheats": pf_res["thermal_reheats"],
+            "peak_temperature": pf_res["peak_temperature"],
+            "tabu_puddles_avoided": pf_res["tabu_puddles_avoided"],
+            "qsqrt2_exact_autograd_zero": qsqrt2_ok,
+            "sl6z_sheared_cond_est": round(cond_est, 1),
+            "sl6z_schubert_backend": sch_res["backend"],
+            "sl6z_all_exact_zero": sch_res["all_exact_zero"],
+            "sl6z_exact_q_entries": f"{sch_res['exact_q_zero_entries']}/{sch_res['total_entries']}",
+            "sub_fp64_exact_q_grad_nonzero": q_grad_nonzero,
+            "sub_fp64_float64_grad_collapsed": fp64_grad_collapsed,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+
     def execute_experiment(self, experiment: Dict[str, Any], scratch: Path) -> Dict[str, Any]:
         kind = str(experiment["experiment_kind"])
         with self._optional_gpu_lock():
@@ -411,6 +509,8 @@ class Argon10ExperimentWorker:
                 return self._exec_oblique_composite_deflation(experiment, scratch)
             if kind == "zero_oracle_wasm_cert":
                 return self._exec_zero_oracle_wasm_cert(experiment, scratch)
+            if kind == "symbolic_rational_pathfinder":
+                return self._exec_symbolic_rational_pathfinder(experiment, scratch)
             return {
                 "kind": kind,
                 "status": "COMPLETED_CUSTOM_PROBE",

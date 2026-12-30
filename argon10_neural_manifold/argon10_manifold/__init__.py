@@ -29,6 +29,16 @@ from .grassmann_flow_alu import (
     TorchFAISSWitnessIndex,
     oblique_annihilator_deflate,
 )
+from .symbolic_pathfinder import (
+    MonotonicClockThermostat,
+    RationalInterval,
+    RationalSchubertChart,
+    SymbolicAlgebraicNode,
+    SymbolicQLinearPadeNet,
+    SymbolicQScalar,
+    SymbolicQuadraticQ,
+    ToleranceFloorRationalPathfinder,
+)
 from .moe_optimizer import (
     CL33_SIGNATURE,
     CertifiedHybridManifoldOptimizer,
@@ -126,6 +136,14 @@ __all__ = [
     "oblique_annihilator_deflate",
     "TorchFAISSWitnessIndex",
     "Shake512BidirectionalWitnessLedger",
+    "RationalInterval",
+    "SymbolicQScalar",
+    "SymbolicQLinearPadeNet",
+    "SymbolicQuadraticQ",
+    "SymbolicAlgebraicNode",
+    "RationalSchubertChart",
+    "MonotonicClockThermostat",
+    "ToleranceFloorRationalPathfinder",
     "transfinite_fp",
     "transfinite_oplus_p",
     "select_transfinite_horizon_K_star",

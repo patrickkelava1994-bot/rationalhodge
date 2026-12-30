@@ -24,6 +24,7 @@ ALLOWED_EXPERIMENT_KINDS = frozenset(
         "grassmann_cfm_polish",
         "oblique_composite_deflation",
         "zero_oracle_wasm_cert",
+        "symbolic_rational_pathfinder",
         "custom_hodge_probe",
     }
 )

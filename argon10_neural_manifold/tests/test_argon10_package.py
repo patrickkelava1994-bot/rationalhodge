@@ -404,6 +404,139 @@ class TestArgon10Package(unittest.TestCase):
         self.assertTrue(ledger.heal_single_record(5))
         self.assertEqual(ledger.records[5]["payload"], saved)
 
+    def test_symbolic_q_pade_reverse_autograd_beyond_float64_underflow(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import SymbolicQLinearPadeNet, SymbolicQScalar
+
+        # Exact Q vs IEEE-754 float64 catastrophic cancellation at (1 + 1e-30) - 1!
+        net_q = SymbolicQLinearPadeNet(in_dim=2, hidden_dim=2, out_dim=1, b1=[0, 0], b2=[0])
+        net_fp = net_q.to_torch_float64()
+        eps_q = Fraction(1, 10**30)
+        y_q = net_q.forward_exact_q([eps_q, Fraction(0)])[0]
+        diff_q = (SymbolicQScalar(1) + y_q) - SymbolicQScalar(1)
+        loss_q = Fraction(1, 2) * diff_q * diff_q
+        loss_q.backward()
+        self.assertGreater(abs(net_q.W1[0][0].grad), 0)
+        self.assertGreater(abs(loss_q.data), 0)
+
+        x_fp = torch.tensor([1e-30, 0.0], dtype=torch.float64)
+        y_fp = net_fp(x_fp)[0]
+        diff_fp = (1.0 + y_fp) - 1.0
+        loss_fp = 0.5 * diff_fp * diff_fp
+        loss_fp.backward()
+        self.assertEqual(float(net_fp.lin1.weight.grad[0, 0].item()), 0.0)
+
+    def test_symbolic_quadratic_field_arithmetic_and_autograd(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import SymbolicAlgebraicNode, SymbolicQuadraticQ
+
+        rt2 = SymbolicQuadraticQ(0, 1, d=2)
+        # (1 + sqrt(2)) / (1 + sqrt(2)) == 1 exact, ((sqrt(2))^2 - 2) == 0 exact!
+        z = SymbolicQuadraticQ(1, 1, d=2)
+        self.assertEqual(z / z, SymbolicQuadraticQ(1, 0, d=2))
+        self.assertTrue((rt2 * rt2 - 2).is_exact_zero())
+
+        # Symbolic autograd on f(x) = (x^2 - 2)^2 at x = sqrt(2): f == 0, f' == 0 exactly!
+        x = SymbolicAlgebraicNode(rt2)
+        f = (x ** 2 - 2) ** 2
+        f.backward()
+        self.assertTrue(f.data.is_exact_zero())
+        self.assertTrue(x.grad.is_exact_zero())
+
+        # Nonzero exact slope on g(x) = (x - 1)^2 at x = sqrt(2): g' = 2*(sqrt(2) - 1) = -2 + 2*sqrt(2)
+        x2 = SymbolicAlgebraicNode(rt2)
+        g = (x2 - 1) ** 2
+        g.backward()
+        self.assertEqual(g.data, SymbolicQuadraticQ(3, -2, d=2))
+        self.assertEqual(x2.grad, SymbolicQuadraticQ(-2, 2, d=2))
+        self.assertEqual(x2.grad.a, Fraction(-2))
+        self.assertEqual(x2.grad.b, Fraction(2))
+
+    def test_monotonic_clock_thermostat_unsticks_saddle_and_irrational_sqrt2_trap(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import MonotonicClockThermostat, ToleranceFloorRationalPathfinder
+
+        thm = MonotonicClockThermostat(base_temp=0.02, spike_temp=0.5, reheat_growth=0.4, stall_threshold=4)
+        ticks = [thm.tick(1.0) for _ in range(5)]
+        self.assertEqual([t["clock_tick"] for t in ticks], [1, 2, 3, 4, 5])
+        self.assertTrue(ticks[4]["reheated"])
+        self.assertGreater(ticks[4]["temperature"], 0.5)
+        self.assertGreater(thm.effective_siegert_gamma(0.1), 0.1)
+
+        # P(x) = (x^2 - 2) * (7x - 3) = 7x^3 - 3x^2 - 14x + 6
+        # Starting at x0 = 1.45 traps naive float GD at irrational sqrt(2) (~1.41421356)!
+        pf = ToleranceFloorRationalPathfinder(repulsion_weight=2.0, default_radius=0.35)
+        res = pf.optimize_polynomial_with_rational_detour(
+            coeffs=[Fraction(6), Fraction(-14), Fraction(-3), Fraction(7)],
+            x0_float=1.45,
+            max_denom=1000,
+            tol_fp=1e-6,
+            max_ticks=400,
+            stall_threshold=8,
+            seed=2026,
+        )
+        self.assertTrue(res["found_exact_rational"], f"Failed to escape sqrt(2) trap: {res}")
+        self.assertEqual(res["exact_root_str"], "3/7")
+        self.assertEqual(res["exact_q_residual"], "0/1")
+        self.assertGreaterEqual(res["tabu_puddles_avoided"], 1)
+        self.assertGreater(res["thermal_reheats"], 0)
+        self.assertEqual(res["quenched_temp"], 0.0)
+
+    def test_rational_schubert_chart_cracks_ill_conditioned_sl6z_shear(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import RationalSchubertChart
+
+        # Exact sparse rank-4 system over Z^6 with extreme non-orthogonal integer shear!
+        A_base = [
+            [1, 0, 2, 0, -1, 3],
+            [0, 1, -1, 3, 2, -2],
+            [1, 1, 1, 3, 1, 1],
+            [2, -1, 5, -3, -4, 8],
+        ]
+        # Build unimodular upper/lower integer shears pushing cond(A) >> 10^6
+        S = [[1 if i == j else 0 for j in range(6)] for i in range(6)]
+        shears = [(0, 1, 5), (1, 2, -6), (2, 3, 7), (3, 4, -8), (4, 5, 9), (5, 0, 4)]
+        for r_i, c_i, k_v in shears:
+            new_row = [S[r_i][j] + k_v * S[c_i][j] for j in range(6)]
+            S[r_i] = new_row
+        # Multiply A_sheared = A_base * S (exact integer entries, huge condition number!)
+        A_sheared = [[sum(A_base[i][t] * S[t][j] for t in range(6)) for j in range(6)] for i in range(4)]
+
+        # Make rank 4 explicitly (swap last two rows for genuine independent 4x6 system)
+        A_base_full = [
+            [1, 0, 2, 0, -1, 3],
+            [0, 1, -1, 3, 2, -2],
+            [0, 0, 1, 1, -1, 2],
+            [0, 0, 0, 1, 2, -1],
+        ]
+        A_sheared_full = [[sum(A_base_full[i][t] * S[t][j] for t in range(6)) for j in range(6)] for i in range(4)]
+        out = RationalSchubertChart.solve_exact_Q_kernel_schubert(A_sheared_full)
+        self.assertEqual(out["kernel_dim_k"], 2)
+        self.assertTrue(out["all_exact_zero"])
+        self.assertEqual(out["exact_q_zero_entries"], 8)
+        self.assertEqual(len(out["pivot_rows"]), 2)
+
+        # Verify symbolic Gauss-Newton step solves J * delta = -r exactly
+        delta = RationalSchubertChart.symbolic_gauss_newton_step_Q(
+            [[Fraction(3), Fraction(1)], [Fraction(1), Fraction(2)]],
+            [Fraction(-7), Fraction(-4)],
+        )
+        self.assertEqual(delta, [Fraction(2), Fraction(1)])
+
+    def test_rational_interval_excludes_subtolerance_false_zero(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import RationalInterval
+
+        # Enclose sqrt(2) around 14142/10000 +/- 1/10000 and prove x^2 - 2 != 0 strictly!
+        iv = RationalInterval(Fraction(14141, 10000), Fraction(141415, 100000))
+        res_iv = iv.square() - RationalInterval(2)
+        self.assertFalse(res_iv.contains_zero())
+        self.assertTrue(res_iv.certify_nonzero())
+        # Zero-containing interval must NOT certify nonzero
+        iv_zero = RationalInterval(Fraction(-1, 1000), Fraction(1, 1000))
+        self.assertTrue(iv_zero.contains_zero())
+        self.assertFalse(iv_zero.certify_nonzero())
+
 
 if __name__ == "__main__":
     unittest.main()
