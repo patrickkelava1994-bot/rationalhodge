@@ -1,0 +1,168 @@
+{
+  "pillar_1_orphan_and_funnel": {
+    "orphan_intersection_dims": {
+      "ambient_P_S4": 125,
+      "NL_component_min_dim": 104,
+      "split_quadric_Sigma22_dim": 40,
+      "guaranteed_intersection_min_dim_Sigma22": 19,
+      "split_hyperplane_cubic_Sigma13_dim": 60,
+      "guaranteed_intersection_min_dim_Sigma13": 39
+    },
+    "max_grad_at_t0_double_locus": 0.0,
+    "t_grid": [
+      0.0,
+      0.005,
+      0.02,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "min_grad_on_Q1_cap_Q2": [
+      0.0,
+      0.0003420605794561821,
+      0.0013682423178247311,
+      0.0034206057945618254,
+      0.006841211589123651,
+      0.017103028972809128,
+      0.034206057945618255,
+      0.06841211589123651
+    ],
+    "mean_grad_on_Q1_cap_Q2": [
+      0.0,
+      0.001072550863987254,
+      0.004290203455949015,
+      0.010725508639872535,
+      0.02145101727974507,
+      0.05362754319936267,
+      0.10725508639872534,
+      0.2145101727974507
+    ]
+  },
+  "pillar_2_bloch_kernel_and_cancellation": {
+    "h13_X4": 21,
+    "tower_rows": [
+      {
+        "r": 1,
+        "matrix": "1x3",
+        "degree": 1,
+        "chi_O_Z_4": 15,
+        "hilb_dim_in_P5": 9,
+        "expected_codim_in_P125": 6,
+        "h13_cap": 21,
+        "forced_min_ker_bloch_if_NL_exists": 0
+      },
+      {
+        "r": 2,
+        "matrix": "2x4",
+        "degree": 4,
+        "chi_O_Z_4": 45,
+        "hilb_dim_in_P5": 29,
+        "expected_codim_in_P125": 16,
+        "h13_cap": 21,
+        "forced_min_ker_bloch_if_NL_exists": 0
+      },
+      {
+        "r": 3,
+        "matrix": "3x5",
+        "degree": 10,
+        "chi_O_Z_4": 81,
+        "hilb_dim_in_P5": 57,
+        "expected_codim_in_P125": 24,
+        "h13_cap": 21,
+        "forced_min_ker_bloch_if_NL_exists": 3
+      },
+      {
+        "r": 4,
+        "matrix": "4x6",
+        "degree": 20,
+        "chi_O_Z_4": 111,
+        "hilb_dim_in_P5": 93,
+        "expected_codim_in_P125": 18,
+        "h13_cap": 21,
+        "forced_min_ker_bloch_if_NL_exists": 0
+      },
+      {
+        "r": 5,
+        "matrix": "5x7",
+        "degree": 35,
+        "chi_O_Z_4": 126,
+        "hilb_dim_in_P5": 137,
+        "expected_codim_in_P125": -11,
+        "h13_cap": 21,
+        "forced_min_ker_bloch_if_NL_exists": 0
+      },
+      {
+        "r": 6,
+        "matrix": "6x8",
+        "degree": 56,
+        "chi_O_Z_4": 126,
+        "hilb_dim_in_P5": 189,
+        "expected_codim_in_P125": -63,
+        "h13_cap": 21,
+        "forced_min_ker_bloch_if_NL_exists": 0
+      }
+    ],
+    "seam_partner_demo": {
+      "H1_N_dim": 28,
+      "pi_Bloch_norm_on_u_ker": 2.1699553269669753e-15,
+      "ob_sum_with_seam_partner": 0.0
+    }
+  },
+  "pillar_3_chordal_sos_S47": {
+    "ambient_vars_N": 48,
+    "sphere_dim": 47,
+    "n_blocks": 8,
+    "block_gram_size": 21,
+    "dense_gram_dim_would_be": 1176,
+    "delta_true": 0.25,
+    "delta_raw_min_block": 0.24999809100136683,
+    "sum_coeff_l1_residual": 8.459504829685157e-05,
+    "delta_certified_global_floor": 0.24991349595306997,
+    "worst_Q_min_eig": -6.972688142426365e-16,
+    "elapsed_sec": 0.07726120948791504
+  },
+  "pillar_3_chordal_sos_S89": {
+    "ambient_vars_N": 90,
+    "sphere_dim": 89,
+    "n_blocks": 15,
+    "block_gram_size": 21,
+    "dense_gram_dim_would_be": 4095,
+    "delta_true": 0.25,
+    "delta_raw_min_block": 0.24999175997336165,
+    "sum_coeff_l1_residual": 0.00022256783950627516,
+    "delta_certified_global_floor": 0.24976919213385537,
+    "worst_Q_min_eig": -2.4202924223321743e-15,
+    "elapsed_sec": 0.13108491897583008
+  },
+  "pillar_3_cofactor_blowup_S89": {
+    "eps_grid": [
+      1.0,
+      0.3,
+      0.1,
+      0.03,
+      0.01,
+      0.003,
+      0.001
+    ],
+    "sigma_45_macaulay": [
+      0.00790300896143844,
+      0.0009005056811481517,
+      2.006746875849941e-05,
+      4.406682440899795e-07,
+      1.5374467718350163e-08,
+      4.0650964906530237e-10,
+      1.4966096480543723e-11
+    ],
+    "cofactor_norm_A_star": [
+      32.36383208069686,
+      235.29642808400166,
+      10224.887229892249,
+      463492.1241267075,
+      1.5634648389265898e+17,
+      8.687480590726323e+17,
+      1.7418617673842806e+18
+    ]
+  }
+}

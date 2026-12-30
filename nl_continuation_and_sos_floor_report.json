@@ -1,0 +1,97 @@
+{
+  "experiment_1_nl_continuation_r2": {
+    "r": 2,
+    "matrix_size": "2x4",
+    "K_steps": 8,
+    "total_chord_dist_M0_M1": 1.3226237306473037,
+    "per_step_true_delta": 0.18039607008171835,
+    "single_shot_residual": 0.03214481748659122,
+    "single_shot_nfev": 47,
+    "single_shot_sec": 1.0870118141174316,
+    "nl_cont_step_residuals": [
+      0.0,
+      2.0829014329451496e-15,
+      1.8960104458712193e-15,
+      4.458055623928278e-14,
+      2.920833566139442e-14,
+      2.2650593421301744e-14,
+      1.8840626525125463e-13,
+      4.288603567276991e-14,
+      3.920393997564503e-14
+    ],
+    "nl_cont_final_residual": 3.920393997564503e-14,
+    "nl_cont_exact_ls_residual": 1.946804277639401e-14,
+    "nl_cont_total_nfev": 157,
+    "nl_cont_sec": 2.921870708465576,
+    "nl_cont_locked_zero": true
+  },
+  "experiment_1_nl_continuation_r3": {
+    "r": 3,
+    "matrix_size": "3x5",
+    "K_steps": 8,
+    "total_chord_dist_M0_M1": 1.3226237306473037,
+    "per_step_true_delta": 0.1803960700817183,
+    "single_shot_residual": 0.05425739906510559,
+    "single_shot_nfev": 60,
+    "single_shot_sec": 1.3596034049987793,
+    "nl_cont_step_residuals": [
+      0.0,
+      3.3086185128476285e-15,
+      1.4764321503428355e-14,
+      1.2478525145922529e-14,
+      5.20098398512469e-15,
+      4.33767768837249e-14,
+      1.9739439562875177e-14,
+      2.993274899084898e-14,
+      1.979485295568871e-14
+    ],
+    "nl_cont_final_residual": 1.979485295568871e-14,
+    "nl_cont_exact_ls_residual": 3.7395601433800405e-15,
+    "nl_cont_total_nfev": 139,
+    "nl_cont_sec": 2.687378168106079,
+    "nl_cont_locked_zero": true
+  },
+  "experiment_2_straight_chord_homotopy_r3": {
+    "r": 3,
+    "target_chord_dists": [
+      0.3,
+      0.5,
+      0.7,
+      0.9,
+      1.1,
+      1.3
+    ],
+    "single_shot_residuals": [
+      2.396402778685928e-15,
+      5.623453464322212e-15,
+      0.07180478600026335,
+      0.07353001411041135,
+      0.09323521835535886,
+      0.07459707192751067
+    ],
+    "chord_5step_residuals": [
+      9.837455247341754e-15,
+      1.8586910893906233e-14,
+      7.310345400944324e-14,
+      0.0769454667761719,
+      0.08630634919669847,
+      0.11398780472812757
+    ]
+  },
+  "experiment_3_sphere_sos_gram_sdp_S3": {
+    "dim_v2_gram": 10,
+    "dim_S4_R4": 35,
+    "delta_true": 0.2,
+    "deceptive_axis_values": {
+      "(0,1,0,0)": 0.45,
+      "(1,0,0,0)": 2.45,
+      "(0,0,1,0)": 1.89,
+      "(0,0,0,1)": 0.45
+    },
+    "delta_raw_admm": 0.19998624421900357,
+    "coeff_residual_l1_bound_on_S3": 5.383583088655447e-06,
+    "delta_certified_global_floor": 0.19998086063591491,
+    "Q_min_eigenvalue": -1.6946672107184224e-17,
+    "elapsed_sec": 0.02043318748474121
+  }
+}

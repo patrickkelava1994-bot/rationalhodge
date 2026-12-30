@@ -1,0 +1,143 @@
+{
+  "test_A_hidden_r2_scroll": {
+    "rungs": [
+      {
+        "r": 1,
+        "matrix_size": "1x3",
+        "macaulay_rank": 111,
+        "best_E": 0.0003556409481718629,
+        "best_residual_norm": 0.02666986869753441,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 2,
+        "seeds_tried": 3,
+        "all_seed_final_E": [
+          0.0006445245512647532,
+          0.002162913725607208,
+          0.0003556409481718629
+        ],
+        "elapsed_sec": 2.2581825256347656
+      },
+      {
+        "r": 2,
+        "matrix_size": "2x4",
+        "macaulay_rank": 81,
+        "best_E": 0.002263989793739022,
+        "best_residual_norm": 0.06729026369006176,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 1,
+        "seeds_tried": 4,
+        "all_seed_final_E": [
+          0.0025237246923620307,
+          0.002263989793739022,
+          0.0030407099602199053,
+          0.0058616663704153206
+        ],
+        "elapsed_sec": 13.021644592285156
+      }
+    ],
+    "reconstructed_r2_ideal_residual": 0.06729026376358492
+  },
+  "test_B_hidden_r3_nonruled_g6": {
+    "rungs": [
+      {
+        "r": 1,
+        "matrix_size": "1x3",
+        "macaulay_rank": 111,
+        "best_E": 7.436253584041757e-05,
+        "best_residual_norm": 0.012195288913381066,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 0,
+        "seeds_tried": 3,
+        "all_seed_final_E": [
+          7.436253584041757e-05,
+          0.0008353301038455091,
+          0.0004999312347128507
+        ],
+        "elapsed_sec": 1.6354634761810303
+      },
+      {
+        "r": 2,
+        "matrix_size": "2x4",
+        "macaulay_rank": 81,
+        "best_E": 0.00017711894423243457,
+        "best_residual_norm": 0.018821208475144978,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 0,
+        "seeds_tried": 3,
+        "all_seed_final_E": [
+          0.00017711894423243457,
+          0.005629751644955181,
+          0.0002616249699212413
+        ],
+        "elapsed_sec": 5.556354284286499
+      },
+      {
+        "r": 3,
+        "matrix_size": "3x5",
+        "macaulay_rank": 45,
+        "best_E": 0.0008285390982277745,
+        "best_residual_norm": 0.04070722535933331,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 2,
+        "seeds_tried": 4,
+        "all_seed_final_E": [
+          0.0011495782713294499,
+          0.0009216627510992788,
+          0.0008285390982277745,
+          0.0010468269482711875
+        ],
+        "elapsed_sec": 13.586154222488403
+      }
+    ],
+    "reconstructed_r3_ideal_residual": 0.04070722535933322
+  },
+  "test_C_generic_obstructed": {
+    "rungs": [
+      {
+        "r": 1,
+        "matrix_size": "1x3",
+        "macaulay_rank": 111,
+        "best_E": 0.004757817881495823,
+        "best_residual_norm": 0.09754812024325044,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 0,
+        "seeds_tried": 2,
+        "all_seed_final_E": [
+          0.004757817881495823,
+          0.0047581653212777925
+        ],
+        "elapsed_sec": 1.2010657787322998
+      },
+      {
+        "r": 2,
+        "matrix_size": "2x4",
+        "macaulay_rank": 81,
+        "best_E": 0.015086468103450476,
+        "best_residual_norm": 0.17370358720216733,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 1,
+        "seeds_tried": 2,
+        "all_seed_final_E": [
+          0.018766839756092748,
+          0.015086468103450476
+        ],
+        "elapsed_sec": 4.955679655075073
+      },
+      {
+        "r": 3,
+        "matrix_size": "3x5",
+        "macaulay_rank": 45,
+        "best_E": 0.013862870134848274,
+        "best_residual_norm": 0.16651048096049856,
+        "certified_zero_global_min": false,
+        "winning_seed_idx": 0,
+        "seeds_tried": 2,
+        "all_seed_final_E": [
+          0.013862870134848274,
+          0.018810182348647328
+        ],
+        "elapsed_sec": 6.737041711807251
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "ambient_quartics_dim_S4_C6": 126,
+  "projective_quartic_space_dim": 125,
+  "griffiths_h31_X4": 21,
+  "tower_levels": [
+    {
+      "r": 1,
+      "matrix_size": "1x3",
+      "num_minors": 3,
+      "minor_degree": 1,
+      "surface_degree": 1,
+      "chi_O_Z": 1,
+      "sectional_genus": 0,
+      "theoretical_dim_I4": 111,
+      "theoretical_codim_I4": 15,
+      "dim_A_each": 56,
+      "macaulay_shape": [
+        126,
+        168
+      ],
+      "macaulay_rank_dim_I4": 111,
+      "macaulay_codim_S4_mod_I4": 15,
+      "num_M_params": 18,
+      "full_jacobian_shape": [
+        126,
+        186
+      ],
+      "nonlinear_tangent_dim_in_S4": 120,
+      "nonlinear_codim_in_P125": 6,
+      "sv_drop_ratio_at_rank": 6163630875.377075,
+      "beats_expected_nl_codim_21": true,
+      "hits_griffiths_31_generic_codim_21": false
+    },
+    {
+      "r": 2,
+      "matrix_size": "2x4",
+      "num_minors": 6,
+      "minor_degree": 2,
+      "surface_degree": 4,
+      "chi_O_Z": 1,
+      "sectional_genus": 0,
+      "theoretical_dim_I4": 81,
+      "theoretical_codim_I4": 45,
+      "dim_A_each": 21,
+      "macaulay_shape": [
+        126,
+        126
+      ],
+      "macaulay_rank_dim_I4": 81,
+      "macaulay_codim_S4_mod_I4": 45,
+      "num_M_params": 48,
+      "full_jacobian_shape": [
+        126,
+        174
+      ],
+      "nonlinear_tangent_dim_in_S4": 110,
+      "nonlinear_codim_in_P125": 16,
+      "sv_drop_ratio_at_rank": 373828679.74482965,
+      "beats_expected_nl_codim_21": true,
+      "hits_griffiths_31_generic_codim_21": false
+    },
+    {
+      "r": 3,
+      "matrix_size": "3x5",
+      "num_minors": 10,
+      "minor_degree": 3,
+      "surface_degree": 10,
+      "chi_O_Z": 1,
+      "sectional_genus": 6,
+      "theoretical_dim_I4": 45,
+      "theoretical_codim_I4": 81,
+      "dim_A_each": 6,
+      "macaulay_shape": [
+        126,
+        60
+      ],
+      "macaulay_rank_dim_I4": 45,
+      "macaulay_codim_S4_mod_I4": 81,
+      "num_M_params": 90,
+      "full_jacobian_shape": [
+        126,
+        150
+      ],
+      "nonlinear_tangent_dim_in_S4": 102,
+      "nonlinear_codim_in_P125": 24,
+      "sv_drop_ratio_at_rank": 109978070.85245013,
+      "beats_expected_nl_codim_21": false,
+      "hits_griffiths_31_generic_codim_21": false
+    },
+    {
+      "r": 4,
+      "matrix_size": "4x6",
+      "num_minors": 15,
+      "minor_degree": 4,
+      "surface_degree": 20,
+      "chi_O_Z": 1,
+      "sectional_genus": 26,
+      "theoretical_dim_I4": 15,
+      "theoretical_codim_I4": 111,
+      "dim_A_each": 1,
+      "macaulay_shape": [
+        126,
+        15
+      ],
+      "macaulay_rank_dim_I4": 15,
+      "macaulay_codim_S4_mod_I4": 111,
+      "num_M_params": 144,
+      "full_jacobian_shape": [
+        126,
+        159
+      ],
+      "nonlinear_tangent_dim_in_S4": 108,
+      "nonlinear_codim_in_P125": 18,
+      "sv_drop_ratio_at_rank": 24522917.90836377,
+      "beats_expected_nl_codim_21": true,
+      "hits_griffiths_31_generic_codim_21": false
+    }
+  ]
+}

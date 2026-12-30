@@ -1,0 +1,107 @@
+{
+  "module1_6_orders": {
+    "order1_zeta_sin_P": {
+      "z_star": 1.9447340264238995,
+      "residue_num": 0.11900734292477239,
+      "residue_exact_2Ppp_over_Pp3": 0.11900734292477239,
+      "err": 3.752386249073002e-51,
+      "verdict": "Stieltjes cancelled; exact algebraic residue at shifted transcendental root P(z*)=pi/2"
+    },
+    "order2a_zeta_1_plus_sin_P": {
+      "power_sums": [
+        3.0,
+        1.5,
+        2.75,
+        3.375
+      ],
+      "power_sum_max_err": 1.0810878471390794e-50,
+      "recovered_coeffs": [
+        "1",
+        "-3/2",
+        "-1/4",
+        "3/8"
+      ],
+      "verdict": "EXACT Q[z] recovery (phase-aligned simple poles at roots of P)"
+    },
+    "order2b_zeta_cos_P": {
+      "power_sums": [
+        3.0,
+        1.5,
+        2.75,
+        3.375
+      ],
+      "power_sum_max_err": 1.1904345131951725e-50,
+      "verdict": "EXACT Q[z] recovery with -1/2 double-pole factor"
+    },
+    "order3_sin_zeta_P": {
+      "residue_at_1": 0.8073990195215597,
+      "pslq_rational": null,
+      "verdict": "BLOCKED: essential singularity mixes cos(gamma_EM)"
+    },
+    "order4_P_zeta_sin": {
+      "top_moment_m5": -8.0,
+      "top_moment_exact": -8.0,
+      "top_moment_err": 4.073176466408994e-49,
+      "subleading_moment_m3": -1.0734120211816056,
+      "subleading_is_rational": false,
+      "verdict": "Leading coeff exact (-8 = (-2)^3 * c3); lower moments mix gamma_EM"
+    },
+    "order5_zeta_P_sin": {
+      "pullback_recovered_P_minus_1": [
+        "1",
+        "-3/2",
+        "-1/4",
+        "-5/8"
+      ],
+      "verdict": "Raw z-roots are arcsin-transcendental; w=sin(z) pullback recovers exact P(w)-1"
+    },
+    "order6_P_sin_zeta": {
+      "residue_at_1": -0.6826909620226345,
+      "pslq_rational": null,
+      "verdict": "BLOCKED: essential singularity mixes gamma_EM powers"
+    }
+  },
+  "module2_stripping": {
+    "raw_taylor_coeffs_float": [
+      0.375,
+      0.9280972450961724,
+      0.015924000491654287,
+      -1.892571537730865,
+      -4.282306639822827
+    ],
+    "raw_taylor_rational_hits": [
+      true,
+      false,
+      false,
+      false,
+      false
+    ],
+    "stripped_power_sums": [
+      3.0,
+      1.5,
+      2.75,
+      3.375
+    ],
+    "stripped_max_err": 3.550853445840449e-45,
+    "recovered_coeffs": [
+      "1",
+      "-3/2",
+      "-1/4",
+      "3/8"
+    ]
+  },
+  "module3_limits": {
+    "zero_free_max_moment_abs": 1.984336554863473e-49,
+    "zero_free_moments": [
+      1.1610291146336866e-50,
+      2.517618646756581e-50,
+      3.4254167540070367e-50,
+      7.952387406113583e-50,
+      1.984336554863473e-49
+    ],
+    "grothendieck_2d_m00": 1.0,
+    "grothendieck_2d_m10": 0.5,
+    "grothendieck_2d_m01": -0.75,
+    "grothendieck_max_err": 1.603682644081695e-50
+  }
+}

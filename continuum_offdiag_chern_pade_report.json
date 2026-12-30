@@ -1,0 +1,165 @@
+{
+  "module_1_offdiag_vs_calibration": {
+    "cases": [
+      {
+        "k": 1,
+        "bidegree": [
+          2,
+          0
+        ],
+        "m_abs_diff": 2,
+        "phase_z_a_zbar_b": [
+          -1.0,
+          1.2246467991473532e-16
+        ],
+        "real_det_circle_invariance_err": 1.1102230246251565e-16,
+        "fubini_study_calibration_kfac_over_pik": 0.3183098861837907
+      },
+      {
+        "k": 1,
+        "bidegree": [
+          0,
+          2
+        ],
+        "m_abs_diff": 2,
+        "phase_z_a_zbar_b": [
+          -1.0,
+          -1.2246467991473532e-16
+        ],
+        "real_det_circle_invariance_err": 1.1102230246251565e-16,
+        "fubini_study_calibration_kfac_over_pik": 0.3183098861837907
+      },
+      {
+        "k": 2,
+        "bidegree": [
+          3,
+          1
+        ],
+        "m_abs_diff": 2,
+        "phase_z_a_zbar_b": [
+          -1.0,
+          1.224646799147353e-16
+        ],
+        "real_det_circle_invariance_err": 6.481031422401875e-16,
+        "fubini_study_calibration_kfac_over_pik": 0.20264236728467555
+      },
+      {
+        "k": 2,
+        "bidegree": [
+          4,
+          0
+        ],
+        "m_abs_diff": 4,
+        "phase_z_a_zbar_b": [
+          -1.0,
+          4.440892098500626e-16
+        ],
+        "real_det_circle_invariance_err": 0.0,
+        "fubini_study_calibration_kfac_over_pik": 0.20264236728467555
+      },
+      {
+        "k": 3,
+        "bidegree": [
+          4,
+          2
+        ],
+        "m_abs_diff": 2,
+        "phase_z_a_zbar_b": [
+          -1.0,
+          1.2246467991473532e-16
+        ],
+        "real_det_circle_invariance_err": 0.0,
+        "fubini_study_calibration_kfac_over_pik": 0.19350920659919696
+      },
+      {
+        "k": 3,
+        "bidegree": [
+          5,
+          1
+        ],
+        "m_abs_diff": 4,
+        "phase_z_a_zbar_b": [
+          -1.0,
+          4.440892098500626e-16
+        ],
+        "real_det_circle_invariance_err": 5.699784919193525e-16,
+        "fubini_study_calibration_kfac_over_pik": 0.19350920659919696
+      }
+    ]
+  },
+  "module_2_bpst_instanton_c2": {
+    "rho": 1.0,
+    "max_F02_integrability_residual": 3.208835419612911e-11,
+    "min_nonabelian_wedge_norm": 0.04535147392290249,
+    "max_trace_F_c1_error": 1.962615573354719e-17,
+    "integrated_second_chern_c2": 0.9999988300774334,
+    "density_samples": [
+      {
+        "r2": 0.54,
+        "density_from_curvature": 0.10808579508664833,
+        "density_exact_bpst": 0.10808579509771762,
+        "err": 1.1069298255783622e-11
+      },
+      {
+        "r2": 2.4300000000000006,
+        "density_from_curvature": 0.0043921283686512,
+        "density_exact_bpst": 0.00439212836946339,
+        "err": 8.121897251966992e-13
+      },
+      {
+        "r2": 1.37,
+        "density_from_curvature": 0.01926895315779361,
+        "density_exact_bpst": 0.019268953156722293,
+        "err": 1.0713166465059487e-12
+      },
+      {
+        "r2": 0.05000000000000001,
+        "density_from_curvature": 0.5001431311866117,
+        "density_exact_bpst": 0.5001431311883641,
+        "err": 1.752376022068347e-12
+      }
+    ]
+  },
+  "module_3_polynomial_rigidity_wall": {
+    "true_degree": 5,
+    "lock_in_samples": 6,
+    "out_of_sample_max_err_at_true_deg": 6.821210263296962e-13,
+    "degree_cap_sweep": [
+      {
+        "deg_cap": 0,
+        "max_sample_residual": 178.11419984973705,
+        "refuted_at_cap": true
+      },
+      {
+        "deg_cap": 1,
+        "max_sample_residual": 92.14343282562669,
+        "refuted_at_cap": true
+      },
+      {
+        "deg_cap": 2,
+        "max_sample_residual": 55.98587137880898,
+        "refuted_at_cap": true
+      },
+      {
+        "deg_cap": 3,
+        "max_sample_residual": 10.485636759251932,
+        "refuted_at_cap": true
+      },
+      {
+        "deg_cap": 4,
+        "max_sample_residual": 7.248387156863455,
+        "refuted_at_cap": true
+      },
+      {
+        "deg_cap": 5,
+        "max_sample_residual": 1.1368683772161603e-13,
+        "refuted_at_cap": false
+      },
+      {
+        "deg_cap": 6,
+        "max_sample_residual": 1.7053025658242404e-13,
+        "refuted_at_cap": false
+      }
+    ]
+  }
+}
