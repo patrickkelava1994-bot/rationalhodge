@@ -30,6 +30,9 @@ from .grassmann_flow_alu import (
     oblique_annihilator_deflate,
 )
 from .symbolic_pathfinder import (
+    FINITE_GATE_CATALOG,
+    FiniteGateQuotientRouter,
+    IntervalCoverHaltingDecider,
     MonotonicClockThermostat,
     RationalInterval,
     RationalSchubertChart,
@@ -38,6 +41,7 @@ from .symbolic_pathfinder import (
     SymbolicQScalar,
     SymbolicQuadraticQ,
     ToleranceFloorRationalPathfinder,
+    sl6z_unimodular_norm_reduce,
 )
 from .moe_optimizer import (
     CL33_SIGNATURE,
@@ -144,6 +148,10 @@ __all__ = [
     "RationalSchubertChart",
     "MonotonicClockThermostat",
     "ToleranceFloorRationalPathfinder",
+    "IntervalCoverHaltingDecider",
+    "sl6z_unimodular_norm_reduce",
+    "FINITE_GATE_CATALOG",
+    "FiniteGateQuotientRouter",
     "transfinite_fp",
     "transfinite_oplus_p",
     "select_transfinite_horizon_K_star",

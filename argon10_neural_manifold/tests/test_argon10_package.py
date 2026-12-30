@@ -537,6 +537,136 @@ class TestArgon10Package(unittest.TestCase):
         self.assertTrue(iv_zero.contains_zero())
         self.assertFalse(iv_zero.certify_nonzero())
 
+    def test_interval_cover_decider_sat_exact_q(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import IntervalCoverHaltingDecider
+
+        # (x^2 - 2)(7x - 3) = 7x^3 - 3x^2 - 14x + 6 on [-2, 2]
+        res = IntervalCoverHaltingDecider.decide_polynomial_on_interval(
+            [Fraction(6), Fraction(-14), Fraction(-3), Fraction(7)],
+            lo=Fraction(-2),
+            hi=Fraction(2),
+            max_denom=1000,
+        )
+        self.assertEqual(res["verdict"], "DECIDED_SAT_EXACT_Q")
+        self.assertEqual(res["exact_root"], "3/7")
+        self.assertEqual(res["exact_q_residual"], "0/1")
+
+    def test_interval_cover_decider_unsat_global_cover(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import IntervalCoverHaltingDecider
+
+        # x^4 - 2x^2 + 3 = (x^2 - 1)^2 + 2 >= 2 > 0 everywhere
+        res = IntervalCoverHaltingDecider.decide_polynomial_on_interval(
+            [Fraction(3), Fraction(0), Fraction(-2), Fraction(0), Fraction(1)],
+            lo=Fraction(-3),
+            hi=Fraction(3),
+            max_denom=1000,
+        )
+        self.assertEqual(res["verdict"], "DECIDED_UNSAT_GLOBAL_COVER")
+        self.assertGreaterEqual(res["pruned_unsat_boxes"], 1)
+
+    def test_farey_cauchy_decider_refutes_sqrt2_up_to_height_10000(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import IntervalCoverHaltingDecider
+
+        # x^2 - 2 on [1, 2]: contains NO rational root with denominator <= 10,000!
+        res = IntervalCoverHaltingDecider.decide_polynomial_on_interval(
+            [Fraction(-2), Fraction(0), Fraction(1)],
+            lo=Fraction(1),
+            hi=Fraction(2),
+            max_denom=10000,
+        )
+        self.assertEqual(res["verdict"], "DECIDED_NO_RATIONAL_ROOT_UP_TO_HEIGHT")
+        self.assertEqual(res["pruned_farey_boxes"], 1)
+        self.assertLess(res["nodes_visited"], 120)
+        self.assertLessEqual(res["max_depth_seen"], res["a_priori_max_depth"])
+
+    def test_sl6z_unimodular_norm_reduce_recovers_scrambled_quartics(self) -> None:
+        import numpy as np
+        from argon10_manifold import sl6z_unimodular_norm_reduce
+        from argon10_manifold.symbolic_pathfinder import _apply_sl6_to_poly4_np
+
+        rng = np.random.default_rng(777)
+        hits = 0
+        for _ in range(4):
+            G0 = rng.normal(size=126)
+            G0 /= np.linalg.norm(G0)
+            A = np.eye(6, dtype=np.int64)
+            for _s in range(3):
+                a, b = rng.choice(6, size=2, replace=False)
+                A[a] += int(rng.choice([-1, 1])) * A[b]
+            G_scr = _apply_sl6_to_poly4_np(G0, A)
+            red = sl6z_unimodular_norm_reduce(G_scr, max_steps=30, two_step_lookahead=True)
+            self.assertEqual(red["det_U"], 1)
+            self.assertLessEqual(red["norm_end"], red["norm_start"])
+            prod = A @ red["U_sl6_int"]
+            is_perm = bool(
+                np.all(np.sum(np.abs(prod) > 0, axis=0) == 1)
+                and np.all(np.sum(np.abs(prod) > 0, axis=1) == 1)
+            )
+            if is_perm:
+                hits += 1
+        self.assertEqual(hits, 4)
+
+    def test_finite_gate_quotient_router_collapses_diverse_inputs_to_bounded_dags(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import FINITE_GATE_CATALOG, FiniteGateQuotientRouter
+
+        router = FiniteGateQuotientRouter()
+        # Feed 50 diverse inputs (linear Q systems, rational/irrational polynomials, and unknown strata!)
+        for i in range(20):
+            r = router.route_and_execute(
+                {
+                    "problem_type": "linear_schubert_kernel",
+                    "A_rows": [[1, i + 1, 2, -1], [0, 1, -(i % 5 + 1), 3]],
+                }
+            )
+            self.assertEqual(r["verdict"], "DECIDED_EXACT_Q_KERNEL")
+            self.assertTrue(r["always_halts"])
+            self.assertTrue(r["result"]["all_exact_zero"])
+        for i in range(20):
+            r = router.route_and_execute(
+                {
+                    "problem_type": "univariate_poly_decide",
+                    "coeffs": [Fraction(-(i + 1)), Fraction(i + 2)],
+                    "lo": Fraction(-5),
+                    "hi": Fraction(5),
+                    "max_denom": 200,
+                }
+            )
+            self.assertEqual(r["verdict"], "DECIDED_SAT_EXACT_Q")
+            self.assertTrue(r["always_halts"])
+        for i in range(10):
+            r = router.route_and_execute({"problem_type": f"unseen_exotic_hodge_stratum_{i}"})
+            self.assertEqual(r["verdict"], "NOVEL_STRATUM_NEEDS_NEW_GATE")
+            self.assertTrue(r["always_halts"])
+
+        # 50 diverse inputs collapsed strictly onto <= len(FINITE_GATE_CATALOG) == 5 gate combinations!
+        self.assertLessEqual(len(router.routed_counts), len(FINITE_GATE_CATALOG))
+        self.assertEqual(sum(router.routed_counts.values()), 50)
+
+    def test_bounded_tape_pigeonhole_cycle_detector_decides_non_halting_loop(self) -> None:
+        from argon10_manifold import FiniteGateQuotientRouter
+
+        # Non-halting finite-tape transition: x -> (x + 3) mod 7 (period 7)
+        cyc = FiniteGateQuotientRouter.execute_bounded_state_machine(
+            lambda s: (s + 3) % 7,
+            s0=0,
+            max_states=64,
+        )
+        self.assertEqual(cyc["verdict"], "DECIDED_CYCLE_DETECTED")
+        self.assertEqual(cyc["cycle_period"], 7)
+
+        # Halting finite transition: countdown to None
+        hlt = FiniteGateQuotientRouter.execute_bounded_state_machine(
+            lambda s: None if s <= 0 else s - 1,
+            s0=5,
+            max_states=64,
+        )
+        self.assertEqual(hlt["verdict"], "DECIDED_HALTED")
+        self.assertEqual(hlt["steps"], 6)
+
 
 if __name__ == "__main__":
     unittest.main()
