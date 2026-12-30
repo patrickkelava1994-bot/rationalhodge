@@ -64,6 +64,14 @@ from .rational_instant_transducer import (
     SchubertChartSemanticAtlas,
     certify_multivariate_rational_stratum_grid,
 )
+from .signed_liaison_descent import (
+    CANONICAL_QUARTIC_SURFACES,
+    ExactQProjectiveColonLiaisonEngine,
+    LiaisonSurfaceRecord,
+    SignedVirtualCycleLiaisonPeeler,
+    quartic_surface_self_intersection_and_discriminant,
+    scan_discriminant_to_degree_frontier,
+)
 from .moe_optimizer import (
     CL33_SIGNATURE,
     CertifiedHybridManifoldOptimizer,
@@ -190,6 +198,12 @@ __all__ = [
     "RecursiveToMEpistemicMask",
     "SchubertChartSemanticAtlas",
     "certify_multivariate_rational_stratum_grid",
+    "CANONICAL_QUARTIC_SURFACES",
+    "ExactQProjectiveColonLiaisonEngine",
+    "LiaisonSurfaceRecord",
+    "SignedVirtualCycleLiaisonPeeler",
+    "quartic_surface_self_intersection_and_discriminant",
+    "scan_discriminant_to_degree_frontier",
     "transfinite_fp",
     "transfinite_oplus_p",
     "select_transfinite_horizon_K_star",

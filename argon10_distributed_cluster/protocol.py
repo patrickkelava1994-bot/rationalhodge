@@ -26,6 +26,7 @@ ALLOWED_EXPERIMENT_KINDS = frozenset(
         "zero_oracle_wasm_cert",
         "symbolic_rational_pathfinder",
         "apu_infinite_pattern_cert",
+        "signed_liaison_degree_descent",
         "custom_hodge_probe",
     }
 )

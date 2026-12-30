@@ -1,0 +1,801 @@
+{
+  "campaign_ok": true,
+  "elapsed_sec": 0.601,
+  "jobs_unique_accepted": 12,
+  "duplicates_rejected_409": 4,
+  "jobs_verified": 12,
+  "all_strict_monotone": true,
+  "all_delta_invariant": true,
+  "all_colon_certified": true,
+  "max_start_deg_sum": 168,
+  "min_end_deg_sum": 3,
+  "experiments": [
+    {
+      "title": "CI_vs_S22 signed liaison peeling (sched=[3, 7, 15, 31])",
+      "pair_label": "CI_vs_S22",
+      "schedule": [
+        3,
+        7,
+        15,
+        31
+      ],
+      "deg_pos_start": 84,
+      "deg_neg_start": 84,
+      "deg_sum_start": 168,
+      "deg_sum_end": 8,
+      "deg_pos_end": 4,
+      "deg_neg_end": 4,
+      "delta_pos": 0,
+      "delta_neg": 64,
+      "steps_taken": 4,
+      "trajectory": [
+        {
+          "deg_neg": 84,
+          "deg_pos": 84,
+          "deg_sum": 168,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 0
+        },
+        {
+          "deg_neg": 40,
+          "deg_pos": 40,
+          "deg_sum": 80,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 1
+        },
+        {
+          "deg_neg": 20,
+          "deg_pos": 20,
+          "deg_sum": 40,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 2
+        },
+        {
+          "deg_neg": 8,
+          "deg_pos": 8,
+          "deg_sum": 16,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 3
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 4,
+          "deg_sum": 8,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "title": "CI_vs_S22 signed liaison peeling (sched=[2, 5, 11, 23])",
+      "pair_label": "CI_vs_S22",
+      "schedule": [
+        2,
+        5,
+        11,
+        23
+      ],
+      "deg_pos_start": 64,
+      "deg_neg_start": 64,
+      "deg_sum_start": 128,
+      "deg_sum_end": 8,
+      "deg_pos_end": 4,
+      "deg_neg_end": 4,
+      "delta_pos": 0,
+      "delta_neg": 64,
+      "steps_taken": 3,
+      "trajectory": [
+        {
+          "deg_neg": 64,
+          "deg_pos": 64,
+          "deg_sum": 128,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 0
+        },
+        {
+          "deg_neg": 28,
+          "deg_pos": 28,
+          "deg_sum": 56,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 1
+        },
+        {
+          "deg_neg": 16,
+          "deg_pos": 16,
+          "deg_sum": 32,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 2
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 4,
+          "deg_sum": 8,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "title": "CI_vs_S22 signed liaison peeling (sched=[2, 5, 11])",
+      "pair_label": "CI_vs_S22",
+      "schedule": [
+        2,
+        5,
+        11
+      ],
+      "deg_pos_start": 28,
+      "deg_neg_start": 28,
+      "deg_sum_start": 56,
+      "deg_sum_end": 8,
+      "deg_pos_end": 4,
+      "deg_neg_end": 4,
+      "delta_pos": 0,
+      "delta_neg": 64,
+      "steps_taken": 2,
+      "trajectory": [
+        {
+          "deg_neg": 28,
+          "deg_pos": 28,
+          "deg_sum": 56,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 0
+        },
+        {
+          "deg_neg": 16,
+          "deg_pos": 16,
+          "deg_sum": 32,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 1
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 4,
+          "deg_sum": 8,
+          "delta_neg": 64,
+          "delta_pos": 0,
+          "net_signed_deg": 0,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "title": "Q2_vs_S22 signed liaison peeling (sched=[3, 7, 15, 31])",
+      "pair_label": "Q2_vs_S22",
+      "schedule": [
+        3,
+        7,
+        15,
+        31
+      ],
+      "deg_pos_start": 82,
+      "deg_neg_start": 84,
+      "deg_sum_start": 166,
+      "deg_sum_end": 6,
+      "deg_pos_end": 2,
+      "deg_neg_end": 4,
+      "delta_pos": 36,
+      "delta_neg": 64,
+      "steps_taken": 4,
+      "trajectory": [
+        {
+          "deg_neg": 84,
+          "deg_pos": 82,
+          "deg_sum": 166,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 0
+        },
+        {
+          "deg_neg": 40,
+          "deg_pos": 42,
+          "deg_sum": 82,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 1
+        },
+        {
+          "deg_neg": 20,
+          "deg_pos": 18,
+          "deg_sum": 38,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 2
+        },
+        {
+          "deg_neg": 8,
+          "deg_pos": 10,
+          "deg_sum": 18,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 3
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 2,
+          "deg_sum": 6,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "title": "Q2_vs_S22 signed liaison peeling (sched=[2, 5, 11, 23])",
+      "pair_label": "Q2_vs_S22",
+      "schedule": [
+        2,
+        5,
+        11,
+        23
+      ],
+      "deg_pos_start": 62,
+      "deg_neg_start": 64,
+      "deg_sum_start": 126,
+      "deg_sum_end": 6,
+      "deg_pos_end": 2,
+      "deg_neg_end": 4,
+      "delta_pos": 36,
+      "delta_neg": 64,
+      "steps_taken": 4,
+      "trajectory": [
+        {
+          "deg_neg": 64,
+          "deg_pos": 62,
+          "deg_sum": 126,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 0
+        },
+        {
+          "deg_neg": 28,
+          "deg_pos": 30,
+          "deg_sum": 58,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 1
+        },
+        {
+          "deg_neg": 16,
+          "deg_pos": 14,
+          "deg_sum": 30,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 2
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 6,
+          "deg_sum": 10,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 3
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 2,
+          "deg_sum": 6,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": 6,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "title": "Q2_vs_S22 signed liaison peeling (sched=[2, 5, 11])",
+      "pair_label": "Q2_vs_S22",
+      "schedule": [
+        2,
+        5,
+        11
+      ],
+      "deg_pos_start": 30,
+      "deg_neg_start": 28,
+      "deg_sum_start": 58,
+      "deg_sum_end": 6,
+      "deg_pos_end": 2,
+      "deg_neg_end": 4,
+      "delta_pos": 36,
+      "delta_neg": 64,
+      "steps_taken": 3,
+      "trajectory": [
+        {
+          "deg_neg": 28,
+          "deg_pos": 30,
+          "deg_sum": 58,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 0
+        },
+        {
+          "deg_neg": 16,
+          "deg_pos": 14,
+          "deg_sum": 30,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 1
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 6,
+          "deg_sum": 10,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": -2,
+          "step": 2
+        },
+        {
+          "deg_neg": 4,
+          "deg_pos": 2,
+          "deg_sum": 6,
+          "delta_neg": 64,
+          "delta_pos": 36,
+          "net_signed_deg": 6,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "title": "P2_vs_S12 signed liaison peeling (sched=[3, 7, 15, 31])",
+      "pair_label": "P2_vs_S12",
+      "schedule": [
+        3,
+        7,
+        15,
+        31
+      ],
+      "deg_pos_start": 81,
+      "deg_neg_start": 83,
+      "deg_sum_start": 164,
+      "deg_sum_end": 4,
+      "deg_pos_end": 1,
+      "deg_neg_end": 3,
+      "delta_pos": 27,
+      "delta_neg": 51,
+      "steps_taken": 4,
+      "trajectory": [
+        {
+          "deg_neg": 83,
+          "deg_pos": 81,
+          "deg_sum": 164,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 0
+        },
+        {
+          "deg_neg": 41,
+          "deg_pos": 43,
+          "deg_sum": 84,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 1
+        },
+        {
+          "deg_neg": 19,
+          "deg_pos": 17,
+          "deg_sum": 36,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 2
+        },
+        {
+          "deg_neg": 9,
+          "deg_pos": 11,
+          "deg_sum": 20,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 3
+        },
+        {
+          "deg_neg": 3,
+          "deg_pos": 1,
+          "deg_sum": 4,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "title": "P2_vs_S12 signed liaison peeling (sched=[2, 5, 11, 23])",
+      "pair_label": "P2_vs_S12",
+      "schedule": [
+        2,
+        5,
+        11,
+        23
+      ],
+      "deg_pos_start": 61,
+      "deg_neg_start": 63,
+      "deg_sum_start": 124,
+      "deg_sum_end": 4,
+      "deg_pos_end": 1,
+      "deg_neg_end": 3,
+      "delta_pos": 27,
+      "delta_neg": 51,
+      "steps_taken": 4,
+      "trajectory": [
+        {
+          "deg_neg": 63,
+          "deg_pos": 61,
+          "deg_sum": 124,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 0
+        },
+        {
+          "deg_neg": 29,
+          "deg_pos": 31,
+          "deg_sum": 60,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 1
+        },
+        {
+          "deg_neg": 15,
+          "deg_pos": 13,
+          "deg_sum": 28,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 2
+        },
+        {
+          "deg_neg": 5,
+          "deg_pos": 7,
+          "deg_sum": 12,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 3
+        },
+        {
+          "deg_neg": 3,
+          "deg_pos": 1,
+          "deg_sum": 4,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "title": "P2_vs_S12 signed liaison peeling (sched=[2, 5, 11])",
+      "pair_label": "P2_vs_S12",
+      "schedule": [
+        2,
+        5,
+        11
+      ],
+      "deg_pos_start": 31,
+      "deg_neg_start": 29,
+      "deg_sum_start": 60,
+      "deg_sum_end": 4,
+      "deg_pos_end": 1,
+      "deg_neg_end": 3,
+      "delta_pos": 27,
+      "delta_neg": 51,
+      "steps_taken": 3,
+      "trajectory": [
+        {
+          "deg_neg": 29,
+          "deg_pos": 31,
+          "deg_sum": 60,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 0
+        },
+        {
+          "deg_neg": 15,
+          "deg_pos": 13,
+          "deg_sum": 28,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 1
+        },
+        {
+          "deg_neg": 5,
+          "deg_pos": 7,
+          "deg_sum": 12,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 2
+        },
+        {
+          "deg_neg": 3,
+          "deg_pos": 1,
+          "deg_sum": 4,
+          "delta_neg": 51,
+          "delta_pos": 27,
+          "net_signed_deg": -2,
+          "step": 3
+        }
+      ]
+    },
+    {
+      "title": "P2_vs_Q2 signed liaison peeling (sched=[3, 7, 15, 31])",
+      "pair_label": "P2_vs_Q2",
+      "schedule": [
+        3,
+        7,
+        15,
+        31
+      ],
+      "deg_pos_start": 81,
+      "deg_neg_start": 82,
+      "deg_sum_start": 163,
+      "deg_sum_end": 3,
+      "deg_pos_end": 1,
+      "deg_neg_end": 2,
+      "delta_pos": 27,
+      "delta_neg": 36,
+      "steps_taken": 4,
+      "trajectory": [
+        {
+          "deg_neg": 82,
+          "deg_pos": 81,
+          "deg_sum": 163,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 0
+        },
+        {
+          "deg_neg": 42,
+          "deg_pos": 43,
+          "deg_sum": 85,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 1
+        },
+        {
+          "deg_neg": 18,
+          "deg_pos": 17,
+          "deg_sum": 35,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 2
+        },
+        {
+          "deg_neg": 10,
+          "deg_pos": 11,
+          "deg_sum": 21,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 3
+        },
+        {
+          "deg_neg": 2,
+          "deg_pos": 1,
+          "deg_sum": 3,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "title": "P2_vs_Q2 signed liaison peeling (sched=[2, 5, 11, 23])",
+      "pair_label": "P2_vs_Q2",
+      "schedule": [
+        2,
+        5,
+        11,
+        23
+      ],
+      "deg_pos_start": 61,
+      "deg_neg_start": 62,
+      "deg_sum_start": 123,
+      "deg_sum_end": 3,
+      "deg_pos_end": 1,
+      "deg_neg_end": 2,
+      "delta_pos": 27,
+      "delta_neg": 36,
+      "steps_taken": 4,
+      "trajectory": [
+        {
+          "deg_neg": 62,
+          "deg_pos": 61,
+          "deg_sum": 123,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 0
+        },
+        {
+          "deg_neg": 30,
+          "deg_pos": 31,
+          "deg_sum": 61,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 1
+        },
+        {
+          "deg_neg": 14,
+          "deg_pos": 13,
+          "deg_sum": 27,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 2
+        },
+        {
+          "deg_neg": 6,
+          "deg_pos": 7,
+          "deg_sum": 13,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 3
+        },
+        {
+          "deg_neg": 2,
+          "deg_pos": 1,
+          "deg_sum": 3,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 4
+        }
+      ]
+    },
+    {
+      "title": "P2_vs_Q2 signed liaison peeling (sched=[2, 5, 11])",
+      "pair_label": "P2_vs_Q2",
+      "schedule": [
+        2,
+        5,
+        11
+      ],
+      "deg_pos_start": 31,
+      "deg_neg_start": 30,
+      "deg_sum_start": 61,
+      "deg_sum_end": 3,
+      "deg_pos_end": 1,
+      "deg_neg_end": 2,
+      "delta_pos": 27,
+      "delta_neg": 36,
+      "steps_taken": 3,
+      "trajectory": [
+        {
+          "deg_neg": 30,
+          "deg_pos": 31,
+          "deg_sum": 61,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 0
+        },
+        {
+          "deg_neg": 14,
+          "deg_pos": 13,
+          "deg_sum": 27,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 1
+        },
+        {
+          "deg_neg": 6,
+          "deg_pos": 7,
+          "deg_sum": 13,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 2
+        },
+        {
+          "deg_neg": 2,
+          "deg_pos": 1,
+          "deg_sum": 3,
+          "delta_neg": 36,
+          "delta_pos": 27,
+          "net_signed_deg": -1,
+          "step": 3
+        }
+      ]
+    }
+  ],
+  "frontier_summary": {
+    "canonical_surfaces": [
+      {
+        "name": "CI_K3",
+        "deg_s": 4,
+        "h_dot_k": 0,
+        "k_sq": 0,
+        "euler_e": 24,
+        "self_int": 4,
+        "discriminant_delta": 0
+      },
+      {
+        "name": "P2_plane",
+        "deg_s": 1,
+        "h_dot_k": -3,
+        "k_sq": 9,
+        "euler_e": 3,
+        "self_int": 7,
+        "discriminant_delta": 27
+      },
+      {
+        "name": "Q2_quadric",
+        "deg_s": 2,
+        "h_dot_k": -4,
+        "k_sq": 8,
+        "euler_e": 4,
+        "self_int": 10,
+        "discriminant_delta": 36
+      },
+      {
+        "name": "S12_cubic_scroll",
+        "deg_s": 3,
+        "h_dot_k": -5,
+        "k_sq": 8,
+        "euler_e": 4,
+        "self_int": 15,
+        "discriminant_delta": 51
+      },
+      {
+        "name": "S22_quartic_scroll",
+        "deg_s": 4,
+        "h_dot_k": -6,
+        "k_sq": 8,
+        "euler_e": 4,
+        "self_int": 20,
+        "discriminant_delta": 64
+      }
+    ],
+    "regime_a_max_delta": 5824,
+    "regime_a_max_component_deg": 4,
+    "regime_b_peak_delta": 100,
+    "regime_b_peak_deg": 10
+  }
+}

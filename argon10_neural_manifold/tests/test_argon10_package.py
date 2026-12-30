@@ -1166,6 +1166,98 @@ class TestArgon10Package(unittest.TestCase):
                 out_pt = apu.execute(in_pt)
                 self.assertEqual(res_2var(in_pt, out_pt).val, Fraction(0))
 
+    def test_quartic_fourfold_chern_self_intersection_and_liaison_discriminant_invariance(self) -> None:
+        from argon10_manifold import (
+            LiaisonSurfaceRecord,
+            SignedVirtualCycleLiaisonPeeler,
+            quartic_surface_self_intersection_and_discriminant,
+        )
+
+        cases = [
+            (4, 0, 0, 24, 4, 0),    # CI K3
+            (1, -3, 9, 3, 7, 27),   # P^2
+            (2, -4, 8, 4, 10, 36),  # Q_2
+            (3, -5, 8, 4, 15, 51),  # S(1,2)
+            (4, -6, 8, 4, 20, 64),  # S(2,2)
+        ]
+        for d, hk, ksq, e, exp_s, exp_delta in cases:
+            out = quartic_surface_self_intersection_and_discriminant(d, hk, ksq, e)
+            self.assertEqual(out["self_int"], exp_s)
+            self.assertEqual(out["discriminant_delta"], exp_delta)
+            rec = LiaisonSurfaceRecord("test", d, exp_s, exp_delta, 1, ())
+            linked = SignedVirtualCycleLiaisonPeeler.link_surface(rec, k_ci=max(d, 2))
+            self.assertEqual(linked.discriminant_delta, exp_delta)
+
+    def test_exact_q_macaulay_colon_ideal_recovers_residual_surface_generators(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import ExactQProjectiveColonLiaisonEngine
+
+        # In P^3 (z0, z1, z2, z3):
+        # Complete intersection I_CI = (z0, z1*z2) (a union of two lines L1: z0=z1=0 and L2: z0=z2=0).
+        # Macaulay colon (I_CI : I_{L1})_1 must equal span{z2} (exact residual line L2)!
+        eng = ExactQProjectiveColonLiaisonEngine(n_vars=4)
+        f_z0 = [Fraction(0)] * 4
+        f_z0[eng.index_of(1, (1, 0, 0, 0))] = Fraction(1)
+        f_z1z2 = [Fraction(0)] * 10
+        f_z1z2[eng.index_of(2, (0, 1, 1, 0))] = Fraction(1)
+        f_z1 = [Fraction(0)] * 4
+        f_z1[eng.index_of(1, (0, 1, 0, 0))] = Fraction(1)
+
+        res = eng.colon_ideal_degree_basis_exact_q(
+            ci_gens=[(1, f_z0), (2, f_z1z2)],
+            target_z_gens=[(1, f_z0), (1, f_z1)],
+            query_deg=1,
+        )
+        self.assertTrue(res["hadamard_certified"])
+        self.assertTrue(res["all_exact_zero_nullspace"])
+        # Degree-1 part of (z0, z2) in P^3 has dimension 2: span{z0, z2}!
+        self.assertEqual(res["colon_dim_q"], 2)
+        idx_z0 = eng.index_of(1, (1, 0, 0, 0))
+        idx_z2 = eng.index_of(1, (0, 0, 1, 0))
+        expected_basis = [
+            [Fraction(1 if i == idx_z0 else 0) for i in range(4)],
+            [Fraction(1 if i == idx_z2 else 0) for i in range(4)],
+        ]
+        self.assertEqual(res["colon_basis_q"], expected_basis)
+
+    def test_signed_virtual_cycle_liaison_peeler_deflates_degree_60_cancellation_monotonically(self) -> None:
+        from argon10_manifold import SignedVirtualCycleLiaisonPeeler
+
+        # Inflate P^2 (d=1, Delta=27) and Q_2 (d=2, Delta=36) past degree 60 via CI links!
+        base_p2 = {"name": "P2", "deg_s": 1, "h_dot_k": -3, "k_sq": 9, "euler_e": 3}
+        base_q2 = {"name": "Q2", "deg_s": 2, "h_dot_k": -4, "k_sq": 8, "euler_e": 4}
+        pos_hi, neg_hi = SignedVirtualCycleLiaisonPeeler.build_inflated_signed_liaison_pair(
+            base_p2, base_q2, link_schedule_k_ci=[2, 5, 11, 23]
+        )
+        self.assertGreater(pos_hi.deg, 50)
+        self.assertGreater(neg_hi.deg, 50)
+        self.assertEqual(pos_hi.discriminant_delta, 27)
+        self.assertEqual(neg_hi.discriminant_delta, 36)
+
+        peel = SignedVirtualCycleLiaisonPeeler.peel_signed_pair_to_minimal_floor(pos_hi, neg_hi)
+        self.assertTrue(peel["strict_monotone_descent"])
+        self.assertTrue(peel["delta_invariant_all_steps"])
+        self.assertTrue(peel["net_signed_deg_mod4_preserved"])
+        self.assertTrue(peel["reached_minimal_floor"])
+        self.assertEqual(peel["deg_pos_end"], 1)
+        self.assertEqual(peel["deg_neg_end"], 2)
+        self.assertLess(peel["deg_sum_end"], peel["deg_sum_start"])
+
+    def test_discriminant_to_degree_frontier_separates_multi_component_weights_from_sqrt_delta_floor(self) -> None:
+        from argon10_manifold import scan_discriminant_to_degree_frontier
+
+        scan = scan_discriminant_to_degree_frontier(max_coeff=6)
+        self.assertEqual(len(scan["canonical_surfaces"]), 5)
+        # Regime A grows |Delta| > 3000 while component degree stays capped at 4
+        self.assertGreater(scan["regime_a_max_delta"], 3000)
+        self.assertEqual(scan["regime_a_max_component_deg"], 4)
+        # Regime B smooth rational scrolls peak at d=10, Delta=100
+        self.assertEqual(scan["regime_b_peak_delta"], 100)
+        self.assertEqual(scan["regime_b_peak_deg"], 10)
+        # Regime C quadratic envelope enforces d_min >= ceil(sqrt(Delta / 3))
+        for pt in scan["regime_c_quadratic_envelope"]:
+            self.assertEqual(pt["d_min_lower_bound"], pt["deg_s"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -55,6 +55,11 @@ from argon10_manifold.apu_transducer import (  # noqa: E402
     compute_hilbert_burch_2x4_minors_exact_q,
     verify_forced_output_cofactor_memory_exact_q,
 )
+from argon10_manifold.signed_liaison_descent import (  # noqa: E402
+    ExactQProjectiveColonLiaisonEngine,
+    SignedVirtualCycleLiaisonPeeler,
+    scan_discriminant_to_degree_frontier,
+)
 from argon10_manifold.wasm_plasticity import (  # noqa: E402
     Argon10HodgeRungRouter,
     ConeGuardedPlasticityController,
@@ -606,6 +611,71 @@ class Argon10ExperimentWorker:
             "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
 
+    def _exec_signed_liaison_degree_descent(self, exp: Dict[str, Any], _scratch: Path) -> Dict[str, Any]:
+        """
+        Signed-Cancellation Liaison Peeling & Discriminant-to-Degree Frontier Worker:
+        inflates a signed pair `[Z+] - [Z-]` through a caller-supplied CI link schedule,
+        runs greedy residual liaison peeling verifying strict monotonicity and exact
+        discriminant invariance, and executes a live exact-Q Macaulay colon-ideal check.
+        """
+        from fractions import Fraction
+
+        t0 = time.perf_counter()
+        params = exp.get("params", {})
+        base_pos = params.get(
+            "base_pos", {"name": "P2", "deg_s": 1, "h_dot_k": -3, "k_sq": 9, "euler_e": 3}
+        )
+        base_neg = params.get(
+            "base_neg", {"name": "Q2", "deg_s": 2, "h_dot_k": -4, "k_sq": 8, "euler_e": 4}
+        )
+        schedule = [int(x) for x in params.get("link_schedule_k_ci", [2, 5, 11, 23])]
+
+        pos_hi, neg_hi = SignedVirtualCycleLiaisonPeeler.build_inflated_signed_liaison_pair(
+            base_pos, base_neg, schedule
+        )
+        peel = SignedVirtualCycleLiaisonPeeler.peel_signed_pair_to_minimal_floor(pos_hi, neg_hi)
+
+        # Live exact-Q Macaulay colon-ideal residual check on (z0, z1*z2) : (z0, z1) in P^3
+        eng = ExactQProjectiveColonLiaisonEngine(n_vars=4)
+        f_z0 = [Fraction(0)] * 4
+        f_z0[eng.index_of(1, (1, 0, 0, 0))] = Fraction(1)
+        f_z1z2 = [Fraction(0)] * 10
+        f_z1z2[eng.index_of(2, (0, 1, 1, 0))] = Fraction(1)
+        f_z1 = [Fraction(0)] * 4
+        f_z1[eng.index_of(1, (0, 1, 0, 0))] = Fraction(1)
+        colon_res = eng.colon_ideal_degree_basis_exact_q(
+            ci_gens=[(1, f_z0), (2, f_z1z2)],
+            target_z_gens=[(1, f_z0), (1, f_z1)],
+            query_deg=1,
+        )
+
+        out: Dict[str, Any] = {
+            "kind": "signed_liaison_degree_descent",
+            "link_schedule_k_ci": schedule,
+            "deg_pos_start": pos_hi.deg,
+            "deg_neg_start": neg_hi.deg,
+            "deg_sum_start": peel["deg_sum_start"],
+            "deg_sum_end": peel["deg_sum_end"],
+            "deg_pos_end": peel["deg_pos_end"],
+            "deg_neg_end": peel["deg_neg_end"],
+            "delta_pos": peel["delta_pos"],
+            "delta_neg": peel["delta_neg"],
+            "steps_taken": peel["steps_taken"],
+            "strict_monotone_descent": peel["strict_monotone_descent"],
+            "delta_invariant_all_steps": peel["delta_invariant_all_steps"],
+            "net_signed_deg_mod4_preserved": peel["net_signed_deg_mod4_preserved"],
+            "reached_minimal_floor": peel["reached_minimal_floor"],
+            "colon_dim_q": colon_res["colon_dim_q"],
+            "colon_hadamard_certified": colon_res["hadamard_certified"],
+            "trajectory": peel["trajectory"],
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+        if bool(params.get("include_frontier_scan", False)):
+            out["frontier_scan"] = scan_discriminant_to_degree_frontier(
+                max_coeff=int(params.get("max_coeff", 8))
+            )
+        return out
+
     def execute_experiment(self, experiment: Dict[str, Any], scratch: Path) -> Dict[str, Any]:
         kind = str(experiment["experiment_kind"])
         with self._optional_gpu_lock():
@@ -621,6 +691,8 @@ class Argon10ExperimentWorker:
                 return self._exec_symbolic_rational_pathfinder(experiment, scratch)
             if kind == "apu_infinite_pattern_cert":
                 return self._exec_apu_infinite_pattern_cert(experiment, scratch)
+            if kind == "signed_liaison_degree_descent":
+                return self._exec_signed_liaison_degree_descent(experiment, scratch)
             return {
                 "kind": kind,
                 "status": "COMPLETED_CUSTOM_PROBE",

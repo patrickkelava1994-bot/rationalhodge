@@ -161,6 +161,45 @@ class TestDistributedCluster(unittest.TestCase):
         self.assertEqual(rep["D_graft"], 3)
         self.assertEqual(rep["samples_evaluated"], 4)
 
+    def test_signed_liaison_degree_descent_cluster_campaign(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="argon10_liaison_test_") as tmp_str:
+            db = ClusterCoordinatorDB(
+                db_path=Path(tmp_str) / "liaison.sqlite",
+                manifest_watcher=CodeManifestWatcher(workspace_root=_WORKSPACE_ROOT),
+                offline_timeout_sec=30.0,
+                strict_code_sync=False,
+            )
+            srv = ClusterHTTPServer(("127.0.0.1", 0), db)
+            t = threading.Thread(target=srv.serve_forever, daemon=True)
+            t.start()
+            try:
+                cl = Argon10ClusterClient(srv.base_url, "pat", "agent-1", device_info="RTX-5070")
+                sc, _ = cl.propose_experiment(
+                    {
+                        "experiment_kind": "signed_liaison_degree_descent",
+                        "title": "P2-Q2 degree-60+ signed liaison peeling",
+                        "target_variety": {"family": "quartic_fourfold", "dim": 4, "degree": 4},
+                        "params": {"link_schedule_k_ci": [2, 5, 11, 23], "include_frontier_scan": True},
+                    }
+                )
+                self.assertEqual(sc, 201)
+                worker = Argon10ExperimentWorker(cl)
+                run = worker.run_once()
+                self.assertEqual(run["action"], "COMPLETED")
+                res = run["result"]
+                self.assertTrue(res["strict_monotone_descent"])
+                self.assertTrue(res["delta_invariant_all_steps"])
+                self.assertTrue(res["net_signed_deg_mod4_preserved"])
+                self.assertTrue(res["reached_minimal_floor"])
+                self.assertEqual(res["colon_dim_q"], 2)
+                self.assertTrue(res["colon_hadamard_certified"])
+                self.assertGreater(res["deg_pos_start"], 50)
+                self.assertEqual(res["deg_pos_end"], 1)
+                self.assertEqual(res["deg_neg_end"], 2)
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
     def test_four_programmer_eight_agent_concurrent_orchestrator(self) -> None:
         with tempfile.TemporaryDirectory(prefix="argon10_cluster_test_") as tmp_str:
             tmp_dir = Path(tmp_str)
