@@ -95,6 +95,8 @@ WAVE1_FILES = [
     "reductions/wp-hodge-conjecture.R2.H1.R1.H2.R2.H4.R1.lean",
     "proofs/wp-hodge-conjecture.R2.H3.R2.H1.lean",
     "reductions/wp-hodge-conjecture.R3.H2.R1.H3.R2.H3.R1.H3.R1.lean",
+    "proofs/wp-hodge-conjecture.R2.H3.R3.H1.R1.H2.R1.H1.R1.H2.lean",
+    "proofs/wp-hodge-conjecture.R2.H3.R3.H1.R1.H2.R1.H1.R1.H3.lean",
 ]
 
 WAVE2_FILES = [
@@ -326,6 +328,10 @@ def main() -> int:
             continue
         prereq = prerequisite_of(rel)
         if not is_on_upstream_main(prereq):
+            if rel.startswith("proofs/") and prereq in to_submit:
+                print(f"      [READY-BATCH] {rel} ({(STAGE_ROOT / rel).stat().st_size} bytes; travels with {prereq})")
+                to_submit.append(rel)
+                continue
             print(f"      [DEFER]       {rel} (waiting for parent {prereq} on main)")
             deferred.append(rel)
             continue
