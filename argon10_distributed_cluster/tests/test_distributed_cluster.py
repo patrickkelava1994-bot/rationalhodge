@@ -440,6 +440,52 @@ class TestDistributedCluster(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
+    def test_gorenstein_biliaison_lll_and_non_overlap_spiral_campaign(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_str:
+            tmp_dir = Path(tmp_str)
+            db = ClusterCoordinatorDB(
+                db_path=tmp_dir / "gor_lll.sqlite",
+                manifest_watcher=CodeManifestWatcher(workspace_root=_WORKSPACE_ROOT),
+                offline_timeout_sec=30.0,
+                strict_code_sync=False,
+            )
+            srv = ClusterHTTPServer(("127.0.0.1", 0), db)
+            th = threading.Thread(target=srv.serve_forever, daemon=True)
+            th.start()
+            try:
+                cl = Argon10ClusterClient(srv.base_url, "pat", "gor-agent-1", device_info="seat-pat")
+                cl.heartbeat()
+                sc, _ = cl.propose_experiment(
+                    {
+                        "experiment_kind": "gorenstein_biliaison_lll_descent",
+                        "target_variety": {"name": "X4_quartic", "poly": "x0^4+x1^4+x2^4+x3^4+x4^4+x5^4", "dimension": 4, "codimension": 2},
+                        "params": {"start_deg": 25, "start_self_int": 250, "d_cap": 200, "seed": 42},
+                        "title": "2D Gorenstein+CI descent & exact-Q LLL",
+                    }
+                )
+                self.assertEqual(sc, 201)
+                w = Argon10ExperimentWorker(cl, lease_ttl_sec=30.0)
+                run_res = w.run_once()
+                self.assertEqual(run_res["action"], "COMPLETED")
+                out = run_res["result"]
+                self.assertTrue(out["strict_lex_potential_descent"])
+                self.assertTrue(out["used_gorenstein_delta_drop"])
+                self.assertTrue(out["reached_canonical_anchor"])
+                self.assertEqual(out["end_delta"], 0)
+                self.assertTrue(out["lll_is_unimodular"])
+                self.assertTrue(out["lll_det_preserved"])
+                self.assertTrue(out["lll_congruence_exact"])
+                self.assertTrue(out["det_colon_certified"])
+                self.assertGreater(out["lll_max_diag_before"], 50000)
+                self.assertLessEqual(out["lll_max_diag_after"], 100)
+                self.assertEqual(
+                    out["non_overlap_cutoffs"],
+                    {"P2_plane": 13, "Q2_quadric": 8, "S12_cubic_scroll": 8, "S22_quartic_scroll": 7},
+                )
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

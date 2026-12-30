@@ -72,6 +72,16 @@ from .signed_liaison_descent import (
     quartic_surface_self_intersection_and_discriminant,
     scan_discriminant_to_degree_frontier,
 )
+from .gorenstein_lll_descent import (
+    Argon10GorensteinDeltaMoveRouter,
+    ExactQHodgeLatticeLLLPeeler,
+    GorensteinCarrierMove,
+    analyze_non_overlap_spiral_union_cutoff,
+    classify_rank2_hassett_quartic_discriminant,
+    gorenstein_non_ci_link_transition,
+    scan_non_overlap_spiral_union_regimes,
+    verify_non_ci_determinantal_colon_link_exact_q,
+)
 from .moe_optimizer import (
     CL33_SIGNATURE,
     CertifiedHybridManifoldOptimizer,
@@ -204,6 +214,14 @@ __all__ = [
     "SignedVirtualCycleLiaisonPeeler",
     "quartic_surface_self_intersection_and_discriminant",
     "scan_discriminant_to_degree_frontier",
+    "Argon10GorensteinDeltaMoveRouter",
+    "ExactQHodgeLatticeLLLPeeler",
+    "GorensteinCarrierMove",
+    "analyze_non_overlap_spiral_union_cutoff",
+    "classify_rank2_hassett_quartic_discriminant",
+    "gorenstein_non_ci_link_transition",
+    "scan_non_overlap_spiral_union_regimes",
+    "verify_non_ci_determinantal_colon_link_exact_q",
     "transfinite_fp",
     "transfinite_oplus_p",
     "select_transfinite_horizon_K_star",

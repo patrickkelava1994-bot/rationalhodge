@@ -27,6 +27,7 @@ ALLOWED_EXPERIMENT_KINDS = frozenset(
         "symbolic_rational_pathfinder",
         "apu_infinite_pattern_cert",
         "signed_liaison_degree_descent",
+        "gorenstein_biliaison_lll_descent",
         "custom_hodge_probe",
     }
 )

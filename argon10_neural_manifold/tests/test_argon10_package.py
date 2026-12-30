@@ -1258,6 +1258,110 @@ class TestArgon10Package(unittest.TestCase):
         for pt in scan["regime_c_quadratic_envelope"]:
             self.assertEqual(pt["d_min_lower_bound"], pt["deg_s"])
 
+    def test_gorenstein_non_ci_link_discriminant_shift_and_ci_vanishing(self) -> None:
+        from argon10_manifold import gorenstein_non_ci_link_transition
+
+        # CI link on P^2 (d=1, s=7, Delta=27) with k_CI=1 (d_G=4, s_G=4, iota=1) has zero shift!
+        ci_tr = gorenstein_non_ci_link_transition(1, 7, 4, 4, 1)
+        self.assertTrue(ci_tr["is_ci_invariant"])
+        self.assertEqual(ci_tr["delta_shift"], 0)
+        self.assertEqual(ci_tr["delta_after"], 27)
+        self.assertEqual(ci_tr["deg_after"], 3)
+
+        # Non-CI Gorenstein chain matching Lean Theorem 6: Delta = 115 -> 64 -> 27 -> 0
+        s1 = gorenstein_non_ci_link_transition(5, 35, 9, 73, 44)
+        self.assertTrue(s1["is_strict_delta_drop"])
+        self.assertEqual(s1["delta_before"], 115)
+        self.assertEqual(s1["delta_after"], 64)
+        s2 = gorenstein_non_ci_link_transition(s1["deg_after"], s1["self_int_after"], 5, 27, 20)
+        self.assertTrue(s2["is_strict_delta_drop"])
+        self.assertEqual(s2["delta_after"], 27)
+        s3 = gorenstein_non_ci_link_transition(s2["deg_after"], s2["self_int_after"], 5, 11, 7)
+        self.assertTrue(s3["is_strict_delta_drop"])
+        self.assertEqual(s3["delta_after"], 0)
+
+    def test_non_ci_determinantal_hilbert_burch_colon_link_exact_q(self) -> None:
+        from argon10_manifold import verify_non_ci_determinantal_colon_link_exact_q
+
+        cert = verify_non_ci_determinantal_colon_link_exact_q()
+        self.assertTrue(cert["is_non_ci_hilbert_burch"])
+        self.assertEqual(cert["num_minimal_quadric_generators"], 3)
+        self.assertEqual(cert["colon_deg1_dim_q"], 1)
+        self.assertEqual(cert["colon_deg2_dim_q"], 5)
+        self.assertTrue(cert["recovers_exact_x3_plane"])
+        self.assertTrue(cert["certified_ok"])
+
+    def test_exact_q_hodge_lattice_lll_peeler_collapses_scrambled_rank4_gram(self) -> None:
+        from argon10_manifold import ExactQHodgeLatticeLLLPeeler
+
+        # Start from canonical 4x4 positive-definite Gram matrix with small diagonals (27..64)
+        G0 = [
+            [27, 6, 4, 2],
+            [6, 36, 8, 5],
+            [4, 8, 51, 10],
+            [2, 5, 10, 64],
+        ]
+        # Scramble with a unimodular SL_4(Z) matrix T (det = 1) -> max diag > 50,000
+        T = [
+            [1, 0, 0, 0],
+            [30, 1, 0, 0],
+            [19, 22, 1, 0],
+            [16, 25, 14, 1],
+        ]
+        def mm(A, B):
+            return [[sum(A[i][k] * B[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+        Tt = [[T[j][i] for j in range(4)] for i in range(4)]
+        G_scr = mm(mm(T, G0), Tt)
+
+        peeler = ExactQHodgeLatticeLLLPeeler()
+        res = peeler.peel_high_delta_vector(G_scr, [1, 0, 0, 1])
+        self.assertTrue(res["is_unimodular"])
+        self.assertTrue(res["det_preserved"])
+        self.assertTrue(res["congruence_exact"])
+        self.assertTrue(res["norm_preserved"])
+        self.assertGreater(res["max_diag_before"], 50000)
+        self.assertLessEqual(res["max_diag_after"], 100)
+
+    def test_argon10_gorenstein_delta_move_router_drops_2d_potential_to_anchor(self) -> None:
+        from argon10_manifold import Argon10GorensteinDeltaMoveRouter, classify_rank2_hassett_quartic_discriminant
+
+        router = Argon10GorensteinDeltaMoveRouter(d_cap=200, seed=42)
+        res = router.route_2d_descent(start_deg=25, start_self_int=250, max_steps=6)
+        self.assertTrue(res["strict_lex_potential_descent"])
+        self.assertTrue(res["used_gorenstein_delta_drop"])
+        self.assertTrue(res["reached_canonical_anchor"])
+        self.assertEqual(res["end_delta"], 0)
+        self.assertLess(res["end_delta"], res["start_delta"])
+        self.assertTrue(classify_rank2_hassett_quartic_discriminant(0)["has_known_algebraic_seed"])
+        self.assertTrue(classify_rank2_hassett_quartic_discriminant(64)["has_known_algebraic_seed"])
+        self.assertFalse(classify_rank2_hassett_quartic_discriminant(115)["has_known_algebraic_seed"])
+
+    def test_non_overlap_inward_spiral_union_cutoff_dichotomy(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            analyze_non_overlap_spiral_union_cutoff,
+            scan_non_overlap_spiral_union_regimes,
+        )
+
+        # P^2 (d=1, s=7, Delta=27) inside k_CI=1 link (d'=3) requires negative nu = -6 < 0!
+        r_p2_ci = analyze_non_overlap_spiral_union_cutoff(1, 7, 3, 9, nu_overlap=0)
+        self.assertEqual(r_p2_ci["ci_required_nu_exact_q"], Fraction(-6))
+        self.assertTrue(r_p2_ci["strict_delta_drop_at_nu"])
+
+        # S(2,2) (d=4, s=20, Delta=64): drops at d'=7, reverses at d'=8!
+        r_s22_7 = analyze_non_overlap_spiral_union_cutoff(4, 20, 7, 30, nu_overlap=0)
+        r_s22_8 = analyze_non_overlap_spiral_union_cutoff(4, 20, 8, 32, nu_overlap=0)
+        self.assertTrue(r_s22_7["strict_delta_drop_at_nu"])
+        self.assertFalse(r_s22_8["strict_delta_drop_at_nu"])
+        self.assertEqual(r_s22_8["delta_shift_peeling_s"], 0)
+        self.assertGreaterEqual(r_s22_8["min_positive_nu_for_drop"], 1)
+
+        scan = scan_non_overlap_spiral_union_regimes(max_deg_partner=16)
+        self.assertEqual(
+            scan["cutoffs"],
+            {"P2_plane": 13, "Q2_quadric": 8, "S12_cubic_scroll": 8, "S22_quartic_scroll": 7},
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

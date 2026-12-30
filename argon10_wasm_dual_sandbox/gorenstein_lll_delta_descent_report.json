@@ -1,0 +1,564 @@
+{
+  "campaign_ok": true,
+  "elapsed_sec": 0.859,
+  "jobs_unique_accepted": 12,
+  "duplicates_rejected_409": 4,
+  "jobs_verified": 12,
+  "all_strict_lex_descent": true,
+  "all_gorenstein_delta_drop": true,
+  "all_reached_anchor": true,
+  "all_lll_unimodular": true,
+  "all_det_colon_certified": true,
+  "max_start_delta": 1120,
+  "min_end_delta": 0,
+  "max_lll_diag_before": 77956,
+  "max_lll_diag_after": 64,
+  "non_overlap_cutoffs": {
+    "P2_plane": 13,
+    "Q2_quadric": 8,
+    "S12_cubic_scroll": 8,
+    "S22_quartic_scroll": 7
+  },
+  "experiments": [
+    {
+      "label": "S_40_d1120",
+      "start_deg": 40,
+      "start_delta": 1120,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 77956,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 40,
+          "delta": 1120,
+          "kind": "init",
+          "lex_potential": 225160,
+          "move_name": "start",
+          "self_int": 680,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.9,
+          "deg": 4,
+          "delta": 1120,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 225124,
+          "move_name": "CI_k11",
+          "prim_pairing_4": 0,
+          "self_int": 284,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -1120,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 1120,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_40_d1120",
+      "start_deg": 40,
+      "start_delta": 1120,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 77956,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 40,
+          "delta": 1120,
+          "kind": "init",
+          "lex_potential": 225160,
+          "move_name": "start",
+          "self_int": 680,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.9,
+          "deg": 4,
+          "delta": 1120,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 225124,
+          "move_name": "CI_k11",
+          "prim_pairing_4": 0,
+          "self_int": 284,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -1120,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 1120,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_40_d1120",
+      "start_deg": 40,
+      "start_delta": 1120,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 77956,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 40,
+          "delta": 1120,
+          "kind": "init",
+          "lex_potential": 225160,
+          "move_name": "start",
+          "self_int": 680,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.9,
+          "deg": 4,
+          "delta": 1120,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 225124,
+          "move_name": "CI_k11",
+          "prim_pairing_4": 0,
+          "self_int": 284,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -1120,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 1120,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_32_d656",
+      "start_deg": 32,
+      "start_delta": 656,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 52258,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 32,
+          "delta": 656,
+          "kind": "init",
+          "lex_potential": 131888,
+          "move_name": "start",
+          "self_int": 420,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.875,
+          "deg": 4,
+          "delta": 656,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 131860,
+          "move_name": "CI_k9",
+          "prim_pairing_4": 0,
+          "self_int": 168,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -656,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 656,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_32_d656",
+      "start_deg": 32,
+      "start_delta": 656,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 52258,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 32,
+          "delta": 656,
+          "kind": "init",
+          "lex_potential": 131888,
+          "move_name": "start",
+          "self_int": 420,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.875,
+          "deg": 4,
+          "delta": 656,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 131860,
+          "move_name": "CI_k9",
+          "prim_pairing_4": 0,
+          "self_int": 168,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -656,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 656,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_32_d656",
+      "start_deg": 32,
+      "start_delta": 656,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 52258,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 32,
+          "delta": 656,
+          "kind": "init",
+          "lex_potential": 131888,
+          "move_name": "start",
+          "self_int": 420,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.875,
+          "deg": 4,
+          "delta": 656,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 131860,
+          "move_name": "CI_k9",
+          "prim_pairing_4": 0,
+          "self_int": 168,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -656,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 656,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_25_d375",
+      "start_deg": 25,
+      "start_delta": 375,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 28289,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 25,
+          "delta": 375,
+          "kind": "init",
+          "lex_potential": 75400,
+          "move_name": "start",
+          "self_int": 250,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.88,
+          "deg": 3,
+          "delta": 375,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 75378,
+          "move_name": "CI_k7",
+          "prim_pairing_4": 0,
+          "self_int": 96,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -375,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 375,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_25_d375",
+      "start_deg": 25,
+      "start_delta": 375,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 28289,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 25,
+          "delta": 375,
+          "kind": "init",
+          "lex_potential": 75400,
+          "move_name": "start",
+          "self_int": 250,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.88,
+          "deg": 3,
+          "delta": 375,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 75378,
+          "move_name": "CI_k7",
+          "prim_pairing_4": 0,
+          "self_int": 96,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -375,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 375,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_25_d375",
+      "start_deg": 25,
+      "start_delta": 375,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 28289,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 25,
+          "delta": 375,
+          "kind": "init",
+          "lex_potential": 75400,
+          "move_name": "start",
+          "self_int": 250,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.88,
+          "deg": 3,
+          "delta": 375,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 75378,
+          "move_name": "CI_k7",
+          "prim_pairing_4": 0,
+          "self_int": 96,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -375,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 375,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_18_d156",
+      "start_deg": 18,
+      "start_delta": 156,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 19439,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 18,
+          "delta": 156,
+          "kind": "init",
+          "lex_potential": 31374,
+          "move_name": "start",
+          "self_int": 120,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.888889,
+          "deg": 2,
+          "delta": 156,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 31358,
+          "move_name": "CI_k5",
+          "prim_pairing_4": 0,
+          "self_int": 40,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -156,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 156,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_18_d156",
+      "start_deg": 18,
+      "start_delta": 156,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 19439,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 18,
+          "delta": 156,
+          "kind": "init",
+          "lex_potential": 31374,
+          "move_name": "start",
+          "self_int": 120,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.888889,
+          "deg": 2,
+          "delta": 156,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 31358,
+          "move_name": "CI_k5",
+          "prim_pairing_4": 0,
+          "self_int": 40,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -156,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 156,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    },
+    {
+      "label": "S_18_d156",
+      "start_deg": 18,
+      "start_delta": 156,
+      "end_deg": 4,
+      "end_delta": 0,
+      "lll_max_diag_before": 19439,
+      "lll_max_diag_after": 64,
+      "trajectory": [
+        {
+          "argon10_score": 0.0,
+          "deg": 18,
+          "delta": 156,
+          "kind": "init",
+          "lex_potential": 31374,
+          "move_name": "start",
+          "self_int": 120,
+          "step": 0
+        },
+        {
+          "argon10_score": 2.888889,
+          "deg": 2,
+          "delta": 156,
+          "delta_shift": 0,
+          "kind": "ci_link",
+          "lex_potential": 31358,
+          "move_name": "CI_k5",
+          "prim_pairing_4": 0,
+          "self_int": 40,
+          "step": 1
+        },
+        {
+          "argon10_score": 2.0,
+          "deg": 4,
+          "delta": 0,
+          "delta_shift": -156,
+          "kind": "gorenstein_non_ci",
+          "lex_potential": 4,
+          "move_name": "Gorenstein_to_CI_K3",
+          "prim_pairing_4": 156,
+          "self_int": 4,
+          "step": 2
+        }
+      ]
+    }
+  ]
+}

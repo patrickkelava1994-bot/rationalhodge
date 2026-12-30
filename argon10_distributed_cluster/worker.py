@@ -60,6 +60,15 @@ from argon10_manifold.signed_liaison_descent import (  # noqa: E402
     SignedVirtualCycleLiaisonPeeler,
     scan_discriminant_to_degree_frontier,
 )
+from argon10_manifold.gorenstein_lll_descent import (  # noqa: E402
+    Argon10GorensteinDeltaMoveRouter,
+    ExactQHodgeLatticeLLLPeeler,
+    analyze_non_overlap_spiral_union_cutoff,
+    classify_rank2_hassett_quartic_discriminant,
+    gorenstein_non_ci_link_transition,
+    scan_non_overlap_spiral_union_regimes,
+    verify_non_ci_determinantal_colon_link_exact_q,
+)
 from argon10_manifold.wasm_plasticity import (  # noqa: E402
     Argon10HodgeRungRouter,
     ConeGuardedPlasticityController,
@@ -676,6 +685,73 @@ class Argon10ExperimentWorker:
             )
         return out
 
+    def _exec_gorenstein_biliaison_lll_descent(self, experiment: Dict[str, Any], scratch: Path) -> Dict[str, Any]:
+        t0 = time.perf_counter()
+        params = dict(experiment.get("params") or {})
+        start_deg = int(params.get("start_deg", 25))
+        start_self_int = int(params.get("start_self_int", 250))
+        d_cap = int(params.get("d_cap", 200))
+        seed = int(params.get("seed", 42))
+
+        router = Argon10GorensteinDeltaMoveRouter(d_cap=d_cap, seed=seed)
+        explicit_moves = params.get("explicit_chain_moves")
+        descent = router.route_2d_descent(
+            start_deg=start_deg,
+            start_self_int=start_self_int,
+            max_steps=int(params.get("max_steps", 8)),
+            explicit_chain_moves=explicit_moves,
+        )
+
+        # Exact-Q LLL reduction on scrambled SL_4(Z) Hodge Gram matrix
+        gram_base = params.get("gram_base") or [
+            [27, 6, 4, 2],
+            [6, 36, 8, 5],
+            [4, 8, 51, 10],
+            [2, 5, 10, 64],
+        ]
+        scramble_T = params.get("scramble_T") or [
+            [1, 0, 0, 0],
+            [30, 1, 0, 0],
+            [19, 22, 1, 0],
+            [16, 25, 14, 1],
+        ]
+        n = len(gram_base)
+        def _mm(A, B):
+            return [[sum(int(A[i][k]) * int(B[k][j]) for k in range(n)) for j in range(n)] for i in range(n)]
+        Tt = [[scramble_T[j][i] for j in range(n)] for i in range(n)]
+        gram_scr = _mm(_mm(scramble_T, gram_base), Tt)
+        target_vec = [int(x) for x in params.get("target_coeffs", [1, 0, 0, 1])]
+        lll = ExactQHodgeLatticeLLLPeeler().peel_high_delta_vector(gram_scr, target_vec)
+
+        det_colon = verify_non_ci_determinantal_colon_link_exact_q()
+        non_ov = scan_non_overlap_spiral_union_regimes(max_deg_partner=int(params.get("max_deg_partner", 16)))
+
+        return {
+            "kind": "gorenstein_biliaison_lll_descent",
+            "start_deg": descent["start_deg"],
+            "start_delta": descent["start_delta"],
+            "end_deg": descent["end_deg"],
+            "end_delta": descent["end_delta"],
+            "steps_taken": descent["steps_taken"],
+            "strict_lex_potential_descent": descent["strict_lex_potential_descent"],
+            "used_gorenstein_delta_drop": descent["used_gorenstein_delta_drop"],
+            "reached_canonical_anchor": descent["reached_canonical_anchor"],
+            "trajectory": descent["trajectory"],
+            "lll_is_unimodular": lll["is_unimodular"],
+            "lll_det_preserved": lll["det_preserved"],
+            "lll_congruence_exact": lll["congruence_exact"],
+            "lll_norm_preserved": lll["norm_preserved"],
+            "lll_max_diag_before": lll["max_diag_before"],
+            "lll_max_diag_after": lll["max_diag_after"],
+            "lll_swaps": lll["swaps"],
+            "det_colon_certified": det_colon["certified_ok"],
+            "det_colon_deg1_dim_q": det_colon["colon_deg1_dim_q"],
+            "det_colon_deg2_dim_q": det_colon["colon_deg2_dim_q"],
+            "non_overlap_cutoffs": non_ov["cutoffs"],
+            "non_overlap_summary": non_ov,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+
     def execute_experiment(self, experiment: Dict[str, Any], scratch: Path) -> Dict[str, Any]:
         kind = str(experiment["experiment_kind"])
         with self._optional_gpu_lock():
@@ -693,6 +769,8 @@ class Argon10ExperimentWorker:
                 return self._exec_apu_infinite_pattern_cert(experiment, scratch)
             if kind == "signed_liaison_degree_descent":
                 return self._exec_signed_liaison_degree_descent(experiment, scratch)
+            if kind == "gorenstein_biliaison_lll_descent":
+                return self._exec_gorenstein_biliaison_lll_descent(experiment, scratch)
             return {
                 "kind": kind,
                 "status": "COMPLETED_CUSTOM_PROBE",

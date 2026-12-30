@@ -4,8 +4,8 @@ submit_oma_batch_no_clone.py
 ============================
 Zero-clone GitHub Git Data API batch merger & PR creator for Left to Solve (OMA).
 
-Supports all 29 kernel-verified OMA Hodge (`wp-hodge-conjecture`) reductions and proofs:
-  - Wave 1 (14 files whose immediate parent reduction is already merged on upstream `main`):
+Supports all 31 kernel-verified OMA Hodge (`wp-hodge-conjecture`) reductions and proofs:
+  - Wave 1 (15 files whose immediate parent reduction is already merged on upstream `main`):
       1. proofs/wp-hodge-conjecture.R3.H1.lean
       2. reductions/wp-hodge-conjecture.R3.H2.R1.H1.R1.lean
       3. reductions/wp-hodge-conjecture.R3.H2.R1.H2.R1.lean
@@ -20,6 +20,7 @@ Supports all 29 kernel-verified OMA Hodge (`wp-hodge-conjecture`) reductions and
      12. reductions/wp-hodge-conjecture.R2.H1.R1.H2.R2.H1.R1.lean
      13. reductions/wp-hodge-conjecture.R2.H1.R1.H2.R2.H4.R1.lean
      14. proofs/wp-hodge-conjecture.R2.H3.R2.H1.lean
+     15. reductions/wp-hodge-conjecture.R3.H2.R1.H3.R2.H3.R1.H3.R1.lean
   - Wave 2 (11 child proofs/reductions ready once their Wave-1 parent reductions merge):
      14. proofs/wp-hodge-conjecture.R3.H2.R1.H1.R1.H1.lean
      15. proofs/wp-hodge-conjecture.R3.H2.R1.H1.R1.H2.lean
@@ -93,6 +94,7 @@ WAVE1_FILES = [
     "reductions/wp-hodge-conjecture.R2.H1.R1.H2.R2.H1.R1.lean",
     "reductions/wp-hodge-conjecture.R2.H1.R1.H2.R2.H4.R1.lean",
     "proofs/wp-hodge-conjecture.R2.H3.R2.H1.lean",
+    "reductions/wp-hodge-conjecture.R3.H2.R1.H3.R2.H3.R1.H3.R1.lean",
 ]
 
 WAVE2_FILES = [
@@ -110,6 +112,7 @@ WAVE2_FILES = [
     "reductions/wp-hodge-conjecture.R2.H3.R3.H3.R1.H2.R1.lean",
     "proofs/wp-hodge-conjecture.R2.H1.R1.H2.R2.H1.R1.H1.lean",
     "proofs/wp-hodge-conjecture.R2.H1.R1.H2.R2.H4.R1.H1.lean",
+    "proofs/wp-hodge-conjecture.R3.H2.R1.H3.R2.H3.R1.H3.R1.H1.lean",
 ]
 
 WAVE3_FILES = [
