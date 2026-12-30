@@ -45,6 +45,16 @@ from argon10_manifold.symbolic_pathfinder import (  # noqa: E402
     SymbolicQuadraticQ,
     ToleranceFloorRationalPathfinder,
 )
+from argon10_manifold.apu_transducer import (  # noqa: E402
+    HODGE_TRANSDUCTION_BANDWIDTH_SPEC,
+    APUViolationError,
+    AccessProtectionUnitEnvelope,
+    GraftedGateValue,
+    InfiniteContextPatternCertifier,
+    _MUL_2_2,
+    compute_hilbert_burch_2x4_minors_exact_q,
+    verify_forced_output_cofactor_memory_exact_q,
+)
 from argon10_manifold.wasm_plasticity import (  # noqa: E402
     Argon10HodgeRungRouter,
     ConeGuardedPlasticityController,
@@ -498,6 +508,104 @@ class Argon10ExperimentWorker:
             "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
 
+    def _exec_apu_infinite_pattern_cert(self, exp: Dict[str, Any], _scratch: Path) -> Dict[str, Any]:
+        """
+        APU-Bounded Memoryless Algebraic Transducer & Gate-Grafted Infinite-Context Pattern Certifier:
+          1. Certifies an unmodified memoryless Padé-SOS rational transducer across an infinite
+             1D rational context family `{x(t) : t in Q}` from `D_graft + 1` exact Q samples,
+             then stress-checks 64 out-of-sample large-height rational points (64/64 exact 0/1).
+          2. Verifies the exact `B_in = 267 -> B_out = 175` forced-output Hilbert-Burch
+             `(M_48, Lambda_126, alpha_1)` cofactor bilinear witness (`126/126` monomials exact 0/1).
+          3. Probes a hidden-state cheating closure and confirms APU blocks it (`S_persist = 0`).
+        """
+        from fractions import Fraction
+
+        t0 = time.perf_counter()
+
+        def learned_transducer(xs):
+            t = xs[0]
+            num = t * t + 2 * t + 3
+            return (GraftedGateValue.pade_sos_div(num, [t]),)
+
+        def input_family(t_param):
+            return (t_param,)
+
+        def residual_fn(xs, ys):
+            t = xs[0]
+            y = ys[0]
+            return y * (1 + t * t) - (t * t + 2 * t + 3)
+
+        apu = AccessProtectionUnitEnvelope(learned_transducer, max_gates=256, expected_b_in=1, expected_b_out=1)
+        cert = InfiniteContextPatternCertifier.certify_1d_rational_family(
+            apu, input_family, residual_fn, input_deg_t=1
+        )
+
+        # 64 out-of-sample large-height rational stress checks
+        oos_hits = 0
+        for k in range(1, 65):
+            t_ext = Fraction((k * 1009) - 32000, (k % 29) + 1)
+            in_k = input_family(GraftedGateValue.param(t_ext, deg_t=1))
+            out_k = apu.execute(in_k)
+            if residual_fn(in_k, out_k).val == 0:
+                oos_hits += 1
+
+        # Exact B_in = 267 -> B_out = 175 forced-output Hilbert-Burch cofactor witness
+        M_48 = [Fraction(0)] * 48
+        for r, c, v in [
+            (0, 0, 0), (0, 1, 1), (0, 2, 2), (0, 3, 3),
+            (1, 0, 1), (1, 1, 2), (1, 2, 4), (1, 3, 5),
+        ]:
+            M_48[(r * 4 + c) * 6 + v] = Fraction(1)
+        minors = compute_hilbert_burch_2x4_minors_exact_q(M_48)
+        Lambda_126 = [Fraction(0)] * 126
+        for k in range(6):
+            Lambda_126[k * 21 + ((k * 3) % 21)] = Fraction(k + 1, 2 if k % 2 == 0 else 1)
+        G_126 = [Fraction(0)] * 126
+        for k in range(6):
+            for i in range(21):
+                li = Lambda_126[k * 21 + i]
+                if li == 0:
+                    continue
+                for j in range(21):
+                    dj = minors[k][j]
+                    if dj != 0:
+                        G_126[_MUL_2_2[i][j]] += li * dj
+        bw_ver = verify_forced_output_cofactor_memory_exact_q(
+            G_126, [{"M_48": M_48, "Lambda_126": Lambda_126, "alpha": Fraction(1)}]
+        )
+
+        # Hidden-state cheat probe
+        hidden = {"n": 0}
+
+        def cheater(xs):
+            hidden["n"] += 1
+            return (xs[0] + GraftedGateValue.const(hidden["n"]),)
+
+        cheat_blocked = False
+        try:
+            AccessProtectionUnitEnvelope(cheater, max_gates=64).assert_memoryless_invariance(
+                (GraftedGateValue.param(3),)
+            )
+        except APUViolationError as exc:
+            cheat_blocked = (exc.reason_code == "HIDDEN_PERSISTENT_MEMORY_DETECTED")
+
+        return {
+            "kind": "apu_infinite_pattern_cert",
+            "verdict": cert["verdict"],
+            "certified_infinite_family": cert["certified_infinite_family"],
+            "D_graft": cert.get("D_graft"),
+            "samples_required_and_checked": cert.get("samples_required_and_checked"),
+            "out_of_sample_exact_zero_hits": oos_hits,
+            "out_of_sample_total": 64,
+            "B_in": HODGE_TRANSDUCTION_BANDWIDTH_SPEC["B_in_total_q_registers"],
+            "B_out_per_component": HODGE_TRANSDUCTION_BANDWIDTH_SPEC["B_out_per_component_q_registers"],
+            "S_persist_registers": HODGE_TRANSDUCTION_BANDWIDTH_SPEC["S_persist_internal_state_registers"],
+            "cofactor_witness_verified": bw_ver["verified"],
+            "cofactor_monomials_matched": bw_ver["component_reports"][0]["exact_q_monomials_matched"],
+            "hidden_state_cheat_blocked": cheat_blocked,
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+
     def execute_experiment(self, experiment: Dict[str, Any], scratch: Path) -> Dict[str, Any]:
         kind = str(experiment["experiment_kind"])
         with self._optional_gpu_lock():
@@ -511,6 +619,8 @@ class Argon10ExperimentWorker:
                 return self._exec_zero_oracle_wasm_cert(experiment, scratch)
             if kind == "symbolic_rational_pathfinder":
                 return self._exec_symbolic_rational_pathfinder(experiment, scratch)
+            if kind == "apu_infinite_pattern_cert":
+                return self._exec_apu_infinite_pattern_cert(experiment, scratch)
             return {
                 "kind": kind,
                 "status": "COMPLETED_CUSTOM_PROBE",

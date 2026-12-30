@@ -1,31 +1,31 @@
 {
   "verification_passed": true,
-  "timestamp": 1798633900.2295399,
+  "timestamp": 1798636789.7179627,
   "stress_summary": {
     "programmers_online": 4,
     "agents_online": 8,
-    "total_storm_proposals": 22,
-    "unique_accepted": 9,
-    "duplicates_rejected_409": 13,
+    "total_storm_proposals": 24,
+    "unique_accepted": 10,
+    "duplicates_rejected_409": 14,
     "zombie_stale_token_rejected_409": true,
     "stale_code_claim_blocked_426": true,
     "python_update_bundle_synced_seq": 2,
-    "python_update_bundle_bytes": 89536,
-    "python_update_files_extracted": 25,
-    "ledger_tamper_flagged": 9,
+    "python_update_bundle_bytes": 105882,
+    "python_update_files_extracted": 26,
+    "ledger_tamper_flagged": 10,
     "ledger_xor_healed_bit_exact": true
   },
   "state_snapshot": {
-    "server_time": 1798633900.2281616,
+    "server_time": 1798636789.7152293,
     "code_manifest": {
       "version_seq": 2,
-      "code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+      "code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
       "changed_files": [
         "<synthetic-release-bump>"
       ],
       "note": "Tier-1 O(6) equivariant Gr(6,21) polish update",
-      "file_count": 24,
-      "updated_at": 1798633899.3711426
+      "file_count": 25,
+      "updated_at": 1798636787.77895
     },
     "summary": {
       "team_seats_total": 4,
@@ -36,13 +36,13 @@
       "queue_counts": {
         "QUEUED": 0,
         "LEASED": 0,
-        "VERIFIED": 9,
+        "VERIFIED": 10,
         "FAILED": 0
       },
-      "rejected_duplicates_total": 13,
-      "faiss_indexed": 9,
+      "rejected_duplicates_total": 14,
+      "faiss_indexed": 10,
       "ledger_valid": true,
-      "ledger_records": 9
+      "ledger_records": 10
     },
     "team_roster": [
       {
@@ -62,14 +62,14 @@
             "agent_id": "agent-1",
             "hostname": "sandbox",
             "device_info": "RTX-5070-Laptop",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
             "jobs_completed": 1,
-            "last_heartbeat": 1798633899.5715501,
+            "last_heartbeat": 1798636788.9889994,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.66,
+            "heartbeat_age_sec": 0.73,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           },
@@ -79,14 +79,14 @@
             "agent_id": "agent-2",
             "hostname": "sandbox",
             "device_info": "RTX-5070-Laptop",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
             "jobs_completed": 1,
-            "last_heartbeat": 1798633899.4965377,
+            "last_heartbeat": 1798636788.0562644,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.73,
+            "heartbeat_age_sec": 1.66,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           }
@@ -100,7 +100,7 @@
         "online": true,
         "agent_count": 2,
         "online_agents": 2,
-        "jobs_completed": 3,
+        "jobs_completed": 4,
         "update_available": false,
         "agents": [
           {
@@ -109,14 +109,14 @@
             "agent_id": "agent-1",
             "hostname": "sandbox",
             "device_info": "RTX-4090-Desk",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
             "jobs_completed": 2,
-            "last_heartbeat": 1798633899.6157966,
+            "last_heartbeat": 1798636788.1564937,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.61,
+            "heartbeat_age_sec": 1.56,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           },
@@ -126,14 +126,14 @@
             "agent_id": "agent-2",
             "hostname": "sandbox",
             "device_info": "RTX-4090-Desk",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
-            "jobs_completed": 1,
-            "last_heartbeat": 1798633899.9819343,
+            "jobs_completed": 2,
+            "last_heartbeat": 1798636788.0121555,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.25,
+            "heartbeat_age_sec": 1.7,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           }
@@ -156,14 +156,14 @@
             "agent_id": "agent-1",
             "hostname": "sandbox",
             "device_info": "A100-Node",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
             "jobs_completed": 1,
-            "last_heartbeat": 1798633899.6395535,
+            "last_heartbeat": 1798636788.0667286,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.59,
+            "heartbeat_age_sec": 1.65,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           },
@@ -173,14 +173,14 @@
             "agent_id": "agent-2",
             "hostname": "sandbox",
             "device_info": "A100-Node",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
             "jobs_completed": 1,
-            "last_heartbeat": 1798633900.137839,
+            "last_heartbeat": 1798636789.705547,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.09,
+            "heartbeat_age_sec": 0.01,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           }
@@ -203,14 +203,14 @@
             "agent_id": "agent-1",
             "hostname": "sandbox",
             "device_info": "CPU-WASM-Rig",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
             "jobs_completed": 1,
-            "last_heartbeat": 1798633899.5317664,
+            "last_heartbeat": 1798636789.294484,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.7,
+            "heartbeat_age_sec": 0.42,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           },
@@ -220,14 +220,14 @@
             "agent_id": "agent-2",
             "hostname": "sandbox",
             "device_info": "CPU-WASM-Rig",
-            "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+            "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
             "client_code_seq": 2,
             "active_experiment_id": null,
             "jobs_completed": 1,
-            "last_heartbeat": 1798633899.6098397,
+            "last_heartbeat": 1798636788.0818975,
             "status": "ONLINE_IDLE",
             "online": true,
-            "heartbeat_age_sec": 0.62,
+            "heartbeat_age_sec": 1.63,
             "update_available": false,
             "effective_status": "ONLINE_IDLE"
           }
@@ -241,14 +241,14 @@
         "agent_id": "agent-1",
         "hostname": "sandbox",
         "device_info": "RTX-4090-Desk",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
         "jobs_completed": 2,
-        "last_heartbeat": 1798633899.6157966,
+        "last_heartbeat": 1798636788.1564937,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.61,
+        "heartbeat_age_sec": 1.56,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       },
@@ -258,14 +258,14 @@
         "agent_id": "agent-2",
         "hostname": "sandbox",
         "device_info": "RTX-4090-Desk",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
-        "jobs_completed": 1,
-        "last_heartbeat": 1798633899.9819343,
+        "jobs_completed": 2,
+        "last_heartbeat": 1798636788.0121555,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.25,
+        "heartbeat_age_sec": 1.7,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       },
@@ -275,14 +275,14 @@
         "agent_id": "agent-1",
         "hostname": "sandbox",
         "device_info": "A100-Node",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
         "jobs_completed": 1,
-        "last_heartbeat": 1798633899.6395535,
+        "last_heartbeat": 1798636788.0667286,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.59,
+        "heartbeat_age_sec": 1.65,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       },
@@ -292,14 +292,14 @@
         "agent_id": "agent-2",
         "hostname": "sandbox",
         "device_info": "A100-Node",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
         "jobs_completed": 1,
-        "last_heartbeat": 1798633900.137839,
+        "last_heartbeat": 1798636789.705547,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.09,
+        "heartbeat_age_sec": 0.01,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       },
@@ -309,14 +309,14 @@
         "agent_id": "agent-1",
         "hostname": "sandbox",
         "device_info": "CPU-WASM-Rig",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
         "jobs_completed": 1,
-        "last_heartbeat": 1798633899.5317664,
+        "last_heartbeat": 1798636789.294484,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.7,
+        "heartbeat_age_sec": 0.42,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       },
@@ -326,14 +326,14 @@
         "agent_id": "agent-2",
         "hostname": "sandbox",
         "device_info": "CPU-WASM-Rig",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
         "jobs_completed": 1,
-        "last_heartbeat": 1798633899.6098397,
+        "last_heartbeat": 1798636788.0818975,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.62,
+        "heartbeat_age_sec": 1.63,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       },
@@ -343,14 +343,14 @@
         "agent_id": "agent-1",
         "hostname": "sandbox",
         "device_info": "RTX-5070-Laptop",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
         "jobs_completed": 1,
-        "last_heartbeat": 1798633899.5715501,
+        "last_heartbeat": 1798636788.9889994,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.66,
+        "heartbeat_age_sec": 0.73,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       },
@@ -360,21 +360,67 @@
         "agent_id": "agent-2",
         "hostname": "sandbox",
         "device_info": "RTX-5070-Laptop",
-        "client_code_hash": "f1b37c6b9a73a539a2bc6d960a2a560eb043bf06454f2f0f7fbf6881e47a7d8e",
+        "client_code_hash": "dc8dbeff364d9f66d16b5fcdde638475f6dda4c95a6557b81683f58f385d6a11",
         "client_code_seq": 2,
         "active_experiment_id": null,
         "jobs_completed": 1,
-        "last_heartbeat": 1798633899.4965377,
+        "last_heartbeat": 1798636788.0562644,
         "status": "ONLINE_IDLE",
         "online": true,
-        "heartbeat_age_sec": 0.73,
+        "heartbeat_age_sec": 1.66,
         "update_available": false,
         "effective_status": "ONLINE_IDLE"
       }
     ],
     "experiments": [
       {
-        "experiment_id": "exp_5650c1c936",
+        "experiment_id": "exp_fe296c849d",
+        "canonical_dedup_hash": "35251450fe50e453cf2eaaca1ebd80b14e7518de93cf92d64a4346d65990dcab",
+        "experiment_kind": "apu_infinite_pattern_cert",
+        "title": "APU memoryless gate-grafted infinite-context Rice-bypass certification",
+        "proposer_programmer": "pat",
+        "proposer_agent": "agent-2",
+        "priority": 99,
+        "target_variety": {
+          "degree": 4,
+          "dim": 4,
+          "family": "quartic_hilbert_burch_scroll_family",
+          "poly": "x0*x2-x1^2"
+        },
+        "params": {
+          "bandwidth_in": 267,
+          "bandwidth_out": 175,
+          "seed": 2027
+        },
+        "status": "VERIFIED",
+        "leased_by": "dev-2:agent-1",
+        "lease_expires_at": null,
+        "fencing_token": 2,
+        "exec_code_seq": 1,
+        "result": {
+          "B_in": 267,
+          "B_out_per_component": 175,
+          "D_graft": 4,
+          "S_persist_registers": 0,
+          "certified_infinite_family": true,
+          "cofactor_monomials_matched": 126,
+          "cofactor_witness_verified": true,
+          "elapsed_ms": 1.88,
+          "hidden_state_cheat_blocked": true,
+          "kind": "apu_infinite_pattern_cert",
+          "out_of_sample_exact_zero_hits": 64,
+          "out_of_sample_total": 64,
+          "samples_required_and_checked": 5,
+          "verdict": "INFINITE_CONTEXT_PATTERN_CERTIFIED"
+        },
+        "ledger_idx": 0,
+        "ledger_seal_hex": "152eac3392d3991319f3df35e71ba0a22c558ab596264edec4f1b27c841e744889ba33eedaf08f74b726f1a070b4ec13e03adc39977be2518f95db8d5da38297",
+        "error_msg": null,
+        "created_at": 1798636786.895387,
+        "updated_at": 1798636787.7743118
+      },
+      {
+        "experiment_id": "exp_017cd1b0b6",
         "canonical_dedup_hash": "4a77d11c3919677052aeb541ff729562c8f3886850b9ec2e182e6097b5cd2a30",
         "experiment_kind": "symbolic_rational_pathfinder",
         "title": "Symbolic Q + Q(sqrt(2)) + monotonic-clock thermostat escape + SL_6(Z) Schubert",
@@ -392,13 +438,13 @@
           "x0": 1.45
         },
         "status": "VERIFIED",
-        "leased_by": "dev-2:agent-1",
+        "leased_by": "pat:agent-1",
         "lease_expires_at": null,
-        "fencing_token": 2,
-        "exec_code_seq": 1,
+        "fencing_token": 1,
+        "exec_code_seq": 2,
         "result": {
           "clock_ticks": 32,
-          "elapsed_ms": 1083.38,
+          "elapsed_ms": 1125.85,
           "exact_q_residual": "0/1",
           "exact_root_str": "3/7",
           "found_exact_rational": true,
@@ -414,14 +460,14 @@
           "tabu_puddles_avoided": 1,
           "thermal_reheats": 2
         },
-        "ledger_idx": 0,
-        "ledger_seal_hex": "68723418ab406db33e9494c90b62f62e9d8ccf6f810cac783e561cd2aa0acd1bbfb40bed9b123d772601a87da519c3f6fd4602021a8b179f39a9b0536c66bdac",
+        "ledger_idx": 7,
+        "ledger_seal_hex": "d51ce62f52ea701cbc704f63d4f2bad30c7b83f30b10fed33d78790b41deb69a12df85dccfbaa56267e762d0a275db7c7300e6d23f324961d02a0ad9082794d1",
         "error_msg": null,
-        "created_at": 1798633897.4096456,
-        "updated_at": 1798633899.363032
+        "created_at": 1798636786.8880882,
+        "updated_at": 1798636788.9858546
       },
       {
-        "experiment_id": "exp_c9efbf5f4f",
+        "experiment_id": "exp_a3ab2c2746",
         "canonical_dedup_hash": "a0da84c09e1eae2f6d9dc3880cdbbc76184d6e6c9301523425b1d547f6eea657",
         "experiment_kind": "zero_oracle_wasm_cert",
         "title": "Zero-Oracle v2 WASM instantiation check (fuel 2048)",
@@ -438,29 +484,29 @@
           "fuel_budget": 2048
         },
         "status": "VERIFIED",
-        "leased_by": "dev-4:agent-2",
+        "leased_by": "pat:agent-2",
         "lease_expires_at": null,
         "fencing_token": 1,
         "exec_code_seq": 2,
         "result": {
-          "elapsed_ms": 109.79,
+          "elapsed_ms": 123.09,
           "fuel_budget": 2048,
           "imports_l1": 0,
           "imports_l2": 0,
-          "isolated_scratch": "argon10_exp_c9efbf5f4f_v4xrz2z4",
+          "isolated_scratch": "argon10_exp_a3ab2c2746_h1q_ic1j",
           "kind": "zero_oracle_wasm_cert",
           "l1_bytes": 1810,
           "l2_bytes": 3384,
           "wasm_verified": true
         },
-        "ledger_idx": 4,
-        "ledger_seal_hex": "8edcc1cd5054348f111179af230493aeefd8e041dc9a91b073f8eb883f49ac0c03a4be970469fa1f8a4f199326d329e4778d419ac4e0828aa57f65c32cc4970a",
+        "ledger_idx": 3,
+        "ledger_seal_hex": "594e3dce572d7e1078d3759fb7b9f3f8ef72a9086748a43b572577b3e620c0a5b51540c606d8472624b932ddcc4e1b2d8f6ac0060a7c048f7ccc0bd6a4dc0069",
         "error_msg": null,
-        "created_at": 1798633897.4073627,
-        "updated_at": 1798633899.5952508
+        "created_at": 1798636786.8848903,
+        "updated_at": 1798636788.0524297
       },
       {
-        "experiment_id": "exp_cad9f97a68",
+        "experiment_id": "exp_0dd5e79181",
         "canonical_dedup_hash": "442bf6fb4fad9c18822aaba7c8b2bd4a772483a31596aac0d771572704731aea",
         "experiment_kind": "zero_oracle_wasm_cert",
         "title": "Zero-Oracle v2 WASM instantiation check (fuel 1024)",
@@ -482,24 +528,24 @@
         "fencing_token": 1,
         "exec_code_seq": 2,
         "result": {
-          "elapsed_ms": 158.43,
+          "elapsed_ms": 146.44,
           "fuel_budget": 1024,
           "imports_l1": 0,
           "imports_l2": 0,
-          "isolated_scratch": "argon10_exp_cad9f97a68_z_zsgwtt",
+          "isolated_scratch": "argon10_exp_0dd5e79181_79cqq4pp",
           "kind": "zero_oracle_wasm_cert",
           "l1_bytes": 1810,
           "l2_bytes": 3384,
           "wasm_verified": true
         },
-        "ledger_idx": 6,
-        "ledger_seal_hex": "cbd8220dac9ee9677d92ea4023635892cb9e3562e46344d5201a4eb9de131b8d9bbef08bfc5ff136057229717afb0003e7676c01d12aba20c9e8fadd99f01a91",
+        "ledger_idx": 4,
+        "ledger_seal_hex": "3a11310a921e575c579c1f3e3c0303b7e1d62edd659a3aa500991155737a2838d47cc833d6ca250895c95cbf3e85f3322a5695b453d2eda906c882d7ec40dbd4",
         "error_msg": null,
-        "created_at": 1798633897.404781,
-        "updated_at": 1798633899.6382856
+        "created_at": 1798636786.8739192,
+        "updated_at": 1798636788.0645905
       },
       {
-        "experiment_id": "exp_636cc1fbd5",
+        "experiment_id": "exp_704c7eaa30",
         "canonical_dedup_hash": "77a0ce34f441ff1477a7fe82d2714cf457331f296b4dfc164826ae779d94d010",
         "experiment_kind": "argon10_rung_routing",
         "title": "Argon-10 SPG rung router (seed 99)",
@@ -517,29 +563,29 @@
           "seed": 99
         },
         "status": "VERIFIED",
-        "leased_by": "dev-3:agent-2",
+        "leased_by": "dev-4:agent-1",
         "lease_expires_at": null,
         "fencing_token": 1,
         "exec_code_seq": 2,
         "result": {
           "cone_ok_ratio": 1.0,
-          "cos_sim_mean": 0.99718,
-          "elapsed_ms": 663.37,
+          "cos_sim_mean": 0.99865,
+          "elapsed_ms": 1395.91,
           "hidden_dim": 64,
           "kind": "argon10_rung_routing",
-          "loss_end": 0.87957,
-          "loss_start": 1.16719,
+          "loss_end": 0.82394,
+          "loss_start": 1.16302,
           "n_samples": 64,
           "wasm_fuel_est_saved_pct": 33.33
         },
         "ledger_idx": 8,
-        "ledger_seal_hex": "98b480091da1d06ba94efe2dc8423a4a7426177d9298e4b7a1ee4c5f14893119902fb5522609156a8292fd5a2301aa4181c3a0ba3452e9d66971d922182b4d61",
+        "ledger_seal_hex": "fb43efbcead9f46488b907dfd441523186a690eef55c9a5bd71972bd75b6b31d646fcf3f49d3c4d40832d29cec4dffe1ca0f8427365e4ad0d376fab52d1c5886",
         "error_msg": null,
-        "created_at": 1798633897.4034705,
-        "updated_at": 1798633900.1359394
+        "created_at": 1798636786.8698497,
+        "updated_at": 1798636789.2929487
       },
       {
-        "experiment_id": "exp_9a6e663211",
+        "experiment_id": "exp_ae6c8a459f",
         "canonical_dedup_hash": "fc9ea011ce20ffd09a094f1e77483089eedb221f12fa1385a7f487c7323f9729",
         "experiment_kind": "argon10_rung_routing",
         "title": "Argon-10 SPG rung router (seed 42)",
@@ -557,29 +603,29 @@
           "seed": 42
         },
         "status": "VERIFIED",
-        "leased_by": "dev-2:agent-2",
+        "leased_by": "dev-3:agent-2",
         "lease_expires_at": null,
         "fencing_token": 1,
         "exec_code_seq": 2,
         "result": {
           "cone_ok_ratio": 1.0,
-          "cos_sim_mean": 0.99604,
-          "elapsed_ms": 507.84,
+          "cos_sim_mean": 0.99722,
+          "elapsed_ms": 1818.48,
           "hidden_dim": 64,
           "kind": "argon10_rung_routing",
-          "loss_end": 0.86329,
-          "loss_start": 1.14859,
+          "loss_end": 0.91177,
+          "loss_start": 1.21629,
           "n_samples": 64,
           "wasm_fuel_est_saved_pct": 33.33
         },
-        "ledger_idx": 7,
-        "ledger_seal_hex": "dd8a4d910fd1d81cae173cd3e1a9ba9a174437f3b363d973d2a185ba074d175d422663cf27006107402c469b7c28f122c10946bbbc67f8fe84e6dec4ec5d88b6",
+        "ledger_idx": 9,
+        "ledger_seal_hex": "28703d698887b50fc3cfbb2338de0f0e45ef7ec0b8d8db811cc3defa2b4a6946d28886e69e656b2fa851418ff47d4f25aab8e4f484e6df95d4e3472f1592a77f",
         "error_msg": null,
-        "created_at": 1798633897.4000115,
-        "updated_at": 1798633899.9789298
+        "created_at": 1798636786.8668547,
+        "updated_at": 1798636789.7033613
       },
       {
-        "experiment_id": "exp_e3fb997cc2",
+        "experiment_id": "exp_8db5021f97",
         "canonical_dedup_hash": "b84975094fc431cf060295509d514eedbb4fe702a3224b9ad2a302eb67112587",
         "experiment_kind": "oblique_composite_deflation",
         "title": "Oblique composite peeling (0.9, 2.4)",
@@ -612,14 +658,14 @@
           ]
         },
         "status": "VERIFIED",
-        "leased_by": "pat:agent-2",
+        "leased_by": "dev-2:agent-2",
         "lease_expires_at": null,
         "fencing_token": 1,
         "exec_code_seq": 2,
         "result": {
           "alpha_ratio_hidden": 2.666667,
           "chord_err": 2.0822299944263454e-15,
-          "elapsed_ms": 20.89,
+          "elapsed_ms": 50.14,
           "exact_zero_blindness": true,
           "kind": "oblique_composite_deflation",
           "min_sv_tail": 9.843799372678718e-16,
@@ -627,13 +673,13 @@
           "sv_gap": 1454655512473176.0
         },
         "ledger_idx": 1,
-        "ledger_seal_hex": "d5f8d69ab2144ecc4f9554303221c8c6bdeed03ace5cbbebc27a0326d273c35ee694b37dadcbffcc86cbcf2261a77738d55c62eda18877a47680341024c00ae3",
+        "ledger_seal_hex": "3fcb01ad4f8e1c9de54736b7c88088dd0a5e09c043f0c71fa9f042c6e5439c9910c6abe6035c141f1dc590bc9736c2701b532e441cf4bca9c617c83bcf1152fe",
         "error_msg": null,
-        "created_at": 1798633897.398436,
-        "updated_at": 1798633899.4906418
+        "created_at": 1798636786.8647118,
+        "updated_at": 1798636787.9347506
       },
       {
-        "experiment_id": "exp_bef5665b48",
+        "experiment_id": "exp_c0e12f2256",
         "canonical_dedup_hash": "5e29fe4c04adc6e5b74c3a809ab5b72ce8f283fc091b238f41e59510b5fbb14d",
         "experiment_kind": "oblique_composite_deflation",
         "title": "COPY-2-Oblique composite peeling (1.7, -3.1)",
@@ -666,14 +712,14 @@
           ]
         },
         "status": "VERIFIED",
-        "leased_by": "dev-4:agent-1",
+        "leased_by": "dev-2:agent-2",
         "lease_expires_at": null,
         "fencing_token": 1,
         "exec_code_seq": 2,
         "result": {
           "alpha_ratio_hidden": -1.823529,
           "chord_err": 2.411167427411195e-15,
-          "elapsed_ms": 20.45,
+          "elapsed_ms": 32.03,
           "exact_zero_blindness": true,
           "kind": "oblique_composite_deflation",
           "min_sv_tail": 6.765906888156752e-16,
@@ -681,13 +727,13 @@
           "sv_gap": 1461099479330799.2
         },
         "ledger_idx": 2,
-        "ledger_seal_hex": "3a63ce2927262ec21c06e9d2e536e09da545bc0e12bacc98f623bd9f5bfef6a2b6c61d6e66c996f6665e7acad59241913113172fdb99e42dbaa3998216708f3f",
+        "ledger_seal_hex": "f3f47fddfc90eed8089fc3c551c91cf073f73d07f6691fe5fff6f23b7e1e5f3330a6cdc889a67772026838a2d8c146e2ea3fa991b05ded8fac471dfa90586314",
         "error_msg": null,
-        "created_at": 1798633897.3980813,
-        "updated_at": 1798633899.5192735
+        "created_at": 1798636786.863809,
+        "updated_at": 1798636787.9948661
       },
       {
-        "experiment_id": "exp_4b79bffb77",
+        "experiment_id": "exp_bcda8b5e9f",
         "canonical_dedup_hash": "4eee7c27f6df6a842ceac097ef3894dfda6b46b0a28653607e87421ef9cca9d6",
         "experiment_kind": "grassmann_cfm_polish",
         "title": "Gr(6,21) O(6) canonicalized polish (seed 202)",
@@ -714,18 +760,18 @@
         "exec_code_seq": 2,
         "result": {
           "ambient_n": 21,
-          "ap2_residual_norm": 1.2998831373024684e-15,
+          "ap2_residual_norm": 1.4050354409194926e-15,
           "cold_haar_chord": 2.053302,
-          "elapsed_ms": 143.93,
+          "elapsed_ms": 260.26,
           "frame_scramble_chord": 2.088243,
           "kind": "grassmann_cfm_polish",
           "o6_canonicalized_chord": 0.0,
           "polish_curve": [
-            2.07045636,
-            0.98673107449464,
-            0.00244694434477,
-            1.5251487e-07,
-            1.43e-12,
+            2.03564508,
+            0.01608133461122,
+            5.30844265e-06,
+            3.0267e-10,
+            0.0,
             0.0,
             0.0,
             0.0,
@@ -738,19 +784,19 @@
             0.0,
             0.0
           ],
-          "polished_chord": 1.4236135854594413e-15,
+          "polished_chord": 1.5022698572642772e-15,
           "subspace_k": 6,
           "tight_snap_achieved": true,
-          "unaligned_flow_chord": 2.070456
+          "unaligned_flow_chord": 2.035645
         },
-        "ledger_idx": 5,
-        "ledger_seal_hex": "e3ef29007924448ece09f01152f2e0086b0984b4f71f89b252d05c14ac33570dbbd5bc1493812aceddb9f7f85f38ba54d7753947d14efcdc482eb3c72eccfd3f",
+        "ledger_idx": 6,
+        "ledger_seal_hex": "c588bd08d95d8d6af70ddbcd078f1f5d4a1e77e6c35d43670ee6a52db81c814b5816a2473aa866925021186031625102467a326bd72e289678031cf6e40c38b5",
         "error_msg": null,
-        "created_at": 1798633897.396659,
-        "updated_at": 1798633899.6041749
+        "created_at": 1798636786.8626375,
+        "updated_at": 1798636788.1460226
       },
       {
-        "experiment_id": "exp_c540216e01",
+        "experiment_id": "exp_88984ee8d3",
         "canonical_dedup_hash": "c199d940e6fba8641b55e69a33879820270e6e70136d5fb56db92176768faee3",
         "experiment_kind": "grassmann_cfm_polish",
         "title": "Gr(6,21) O(6) canonicalized polish (seed 101)",
@@ -771,24 +817,24 @@
           "subspace_k": 6
         },
         "status": "VERIFIED",
-        "leased_by": "pat:agent-1",
+        "leased_by": "dev-4:agent-2",
         "lease_expires_at": null,
         "fencing_token": 1,
         "exec_code_seq": 2,
         "result": {
           "ambient_n": 21,
-          "ap2_residual_norm": 1.1849186978314008e-15,
+          "ap2_residual_norm": 1.1793701966406489e-15,
           "cold_haar_chord": 2.085538,
-          "elapsed_ms": 110.39,
+          "elapsed_ms": 219.97,
           "frame_scramble_chord": 2.079617,
           "kind": "grassmann_cfm_polish",
           "o6_canonicalized_chord": 0.0,
           "polish_curve": [
-            2.01513539,
-            0.00738580678414,
-            2.54526204e-06,
-            1.539e-10,
-            0.0,
+            2.06496398,
+            0.02505509036736,
+            8.65461578e-06,
+            5.2179e-10,
+            1e-14,
             0.0,
             0.0,
             0.0,
@@ -801,62 +847,73 @@
             0.0,
             0.0
           ],
-          "polished_chord": 1.4901494313668325e-15,
+          "polished_chord": 1.5416472447388052e-15,
           "subspace_k": 6,
           "tight_snap_achieved": true,
-          "unaligned_flow_chord": 2.015135
+          "unaligned_flow_chord": 2.064964
         },
-        "ledger_idx": 3,
-        "ledger_seal_hex": "a6b150e83324878200d379206b6c9f983db53cc6ae911ca41027bd41f6adfbf8d4b8a6717a6db6a748f809d12b7522c837314f02c6dff9207db0a11c8a1aa647",
+        "ledger_idx": 5,
+        "ledger_seal_hex": "4641d16526a973efd9f23e03a9db38492acabc676c862e5b881bba3680ac7c9490fac33b3f99c4f883811127a4983d5c2546c04e62d853c48777c605da606a85",
         "error_msg": null,
-        "created_at": 1798633897.395309,
-        "updated_at": 1798633899.5672235
+        "created_at": 1798636786.8612309,
+        "updated_at": 1798636788.0791254
       }
     ],
     "rejected_proposals": [
       {
-        "reject_id": 13,
+        "reject_id": 14,
         "proposer_programmer": "dev-4",
         "proposer_agent": "agent-2",
         "title": "Negative rescaled composite cycle",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_bef5665b48",
+        "conflict_experiment_id": "exp_c0e12f2256",
         "similarity": 1.0,
         "canonical_dedup_hash": "5e29fe4c04adc6e5b74c3a809ab5b72ce8f283fc091b238f41e59510b5fbb14d",
-        "created_at": 1798633897.4152966
+        "created_at": 1798636786.9037924
       },
       {
-        "reject_id": 12,
+        "reject_id": 13,
         "proposer_programmer": "pat",
         "proposer_agent": "agent-2",
         "title": "Swapped & rescaled composite cycle",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_bef5665b48",
+        "conflict_experiment_id": "exp_c0e12f2256",
         "similarity": 1.0,
         "canonical_dedup_hash": "5e29fe4c04adc6e5b74c3a809ab5b72ce8f283fc091b238f41e59510b5fbb14d",
-        "created_at": 1798633897.4144216
+        "created_at": 1798636786.9035249
       },
       {
-        "reject_id": 11,
+        "reject_id": 12,
         "proposer_programmer": "dev-4",
         "proposer_agent": "agent-1",
         "title": "Reordered 2x poly duplicate",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_4b79bffb77",
+        "conflict_experiment_id": "exp_bcda8b5e9f",
         "similarity": 1.0,
         "canonical_dedup_hash": "4eee7c27f6df6a842ceac097ef3894dfda6b46b0a28653607e87421ef9cca9d6",
-        "created_at": 1798633897.4133043
+        "created_at": 1798636786.9010746
       },
       {
-        "reject_id": 10,
+        "reject_id": 11,
         "proposer_programmer": "dev-3",
         "proposer_agent": "agent-2",
         "title": "Scaled negative poly duplicate",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_c540216e01",
+        "conflict_experiment_id": "exp_88984ee8d3",
         "similarity": 1.0,
         "canonical_dedup_hash": "c199d940e6fba8641b55e69a33879820270e6e70136d5fb56db92176768faee3",
-        "created_at": 1798633897.4118621
+        "created_at": 1798636786.8999379
+      },
+      {
+        "reject_id": 10,
+        "proposer_programmer": "dev-3",
+        "proposer_agent": "agent-1",
+        "title": "COPY-9-APU memoryless gate-grafted infinite-context Rice-bypass certification",
+        "reason_code": "DUPLICATE_CANONICAL_HASH",
+        "conflict_experiment_id": "exp_fe296c849d",
+        "similarity": 1.0,
+        "canonical_dedup_hash": "35251450fe50e453cf2eaaca1ebd80b14e7518de93cf92d64a4346d65990dcab",
+        "created_at": 1798636786.8957815
       },
       {
         "reject_id": 9,
@@ -864,10 +921,10 @@
         "proposer_agent": "agent-2",
         "title": "COPY-8-Symbolic Q + Q(sqrt(2)) + monotonic-clock thermostat escape + SL_6(Z) Schubert",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_5650c1c936",
+        "conflict_experiment_id": "exp_017cd1b0b6",
         "similarity": 1.0,
         "canonical_dedup_hash": "4a77d11c3919677052aeb541ff729562c8f3886850b9ec2e182e6097b5cd2a30",
-        "created_at": 1798633897.4102347
+        "created_at": 1798636786.8909743
       },
       {
         "reject_id": 8,
@@ -875,10 +932,10 @@
         "proposer_agent": "agent-1",
         "title": "COPY-7-Zero-Oracle v2 WASM instantiation check (fuel 2048)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_c9efbf5f4f",
+        "conflict_experiment_id": "exp_a3ab2c2746",
         "similarity": 1.0,
         "canonical_dedup_hash": "a0da84c09e1eae2f6d9dc3880cdbbc76184d6e6c9301523425b1d547f6eea657",
-        "created_at": 1798633897.4083936
+        "created_at": 1798636786.8868923
       },
       {
         "reject_id": 7,
@@ -886,10 +943,10 @@
         "proposer_agent": "agent-2",
         "title": "COPY-6-Zero-Oracle v2 WASM instantiation check (fuel 1024)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_cad9f97a68",
+        "conflict_experiment_id": "exp_0dd5e79181",
         "similarity": 1.0,
         "canonical_dedup_hash": "442bf6fb4fad9c18822aaba7c8b2bd4a772483a31596aac0d771572704731aea",
-        "created_at": 1798633897.40589
+        "created_at": 1798636786.876618
       },
       {
         "reject_id": 6,
@@ -897,10 +954,10 @@
         "proposer_agent": "agent-1",
         "title": "COPY-5-Argon-10 SPG rung router (seed 99)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_636cc1fbd5",
+        "conflict_experiment_id": "exp_704c7eaa30",
         "similarity": 1.0,
         "canonical_dedup_hash": "77a0ce34f441ff1477a7fe82d2714cf457331f296b4dfc164826ae779d94d010",
-        "created_at": 1798633897.4042127
+        "created_at": 1798636786.8714783
       },
       {
         "reject_id": 5,
@@ -908,10 +965,10 @@
         "proposer_agent": "agent-2",
         "title": "COPY-4-Argon-10 SPG rung router (seed 42)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_9a6e663211",
+        "conflict_experiment_id": "exp_ae6c8a459f",
         "similarity": 1.0,
         "canonical_dedup_hash": "fc9ea011ce20ffd09a094f1e77483089eedb221f12fa1385a7f487c7323f9729",
-        "created_at": 1798633897.4023793
+        "created_at": 1798636786.868415
       },
       {
         "reject_id": 4,
@@ -919,10 +976,10 @@
         "proposer_agent": "agent-1",
         "title": "COPY-3-Oblique composite peeling (0.9, 2.4)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_e3fb997cc2",
+        "conflict_experiment_id": "exp_8db5021f97",
         "similarity": 1.0,
         "canonical_dedup_hash": "b84975094fc431cf060295509d514eedbb4fe702a3224b9ad2a302eb67112587",
-        "created_at": 1798633897.3987312
+        "created_at": 1798636786.8652344
       },
       {
         "reject_id": 3,
@@ -930,10 +987,10 @@
         "proposer_agent": "agent-1",
         "title": "Oblique composite peeling (1.7, -3.1)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_bef5665b48",
+        "conflict_experiment_id": "exp_c0e12f2256",
         "similarity": 1.0,
         "canonical_dedup_hash": "5e29fe4c04adc6e5b74c3a809ab5b72ce8f283fc091b238f41e59510b5fbb14d",
-        "created_at": 1798633897.3978305
+        "created_at": 1798636786.8643646
       },
       {
         "reject_id": 2,
@@ -941,10 +998,10 @@
         "proposer_agent": "agent-1",
         "title": "COPY-1-Gr(6,21) O(6) canonicalized polish (seed 202)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_4b79bffb77",
+        "conflict_experiment_id": "exp_bcda8b5e9f",
         "similarity": 1.0,
         "canonical_dedup_hash": "4eee7c27f6df6a842ceac097ef3894dfda6b46b0a28653607e87421ef9cca9d6",
-        "created_at": 1798633897.3971105
+        "created_at": 1798636786.8635101
       },
       {
         "reject_id": 1,
@@ -952,299 +1009,331 @@
         "proposer_agent": "agent-2",
         "title": "COPY-0-Gr(6,21) O(6) canonicalized polish (seed 101)",
         "reason_code": "DUPLICATE_CANONICAL_HASH",
-        "conflict_experiment_id": "exp_c540216e01",
+        "conflict_experiment_id": "exp_88984ee8d3",
         "similarity": 1.0,
         "canonical_dedup_hash": "c199d940e6fba8641b55e69a33879820270e6e70136d5fb56db92176768faee3",
-        "created_at": 1798633897.396191
+        "created_at": 1798636786.8619876
       }
     ],
     "ledger_status": {
       "chain_valid": true,
-      "num_records": 9,
+      "num_records": 10,
       "corrupted_count": 0,
       "bad_indices": []
     },
     "ledger_records": [
       {
         "idx": 0,
-        "label": "exp_5650c1c936",
-        "fwd_hash": "a4a3d1ac9035429c",
-        "bwd_hash": "04a835bdc7cd5cac",
-        "seal_512": "46bd104d676d9990c008",
-        "parity": "8c0aa846ff618b25"
+        "label": "exp_fe296c849d",
+        "fwd_hash": "dae8e204d398fbfa",
+        "bwd_hash": "025180a081c29df4",
+        "seal_512": "9a68294fb21ebea88e30",
+        "parity": "43a73b508eb62dd4"
       },
       {
         "idx": 1,
-        "label": "exp_e3fb997cc2",
-        "fwd_hash": "08398bb4821f3573",
-        "bwd_hash": "ad60fdcee32ae3cf",
-        "seal_512": "46a8f3dc6c4c7e9ebdb1",
-        "parity": "66fb88caee5ddaa4"
+        "label": "exp_8db5021f97",
+        "fwd_hash": "be4367fc78198298",
+        "bwd_hash": "2b03a28803a5dd03",
+        "seal_512": "2d1bac3b254f2c9cb4cf",
+        "parity": "4eeaf4c325ec2964"
       },
       {
         "idx": 2,
-        "label": "exp_bef5665b48",
-        "fwd_hash": "43d730f6c406a363",
-        "bwd_hash": "c80834cecb0c969b",
-        "seal_512": "f9865e42649b2128a11f",
-        "parity": "f62b6c0761a39406"
+        "label": "exp_c0e12f2256",
+        "fwd_hash": "3f39b8c385c8befd",
+        "bwd_hash": "43ede2fca7eeb37a",
+        "seal_512": "0fd4b75e05a7125caad1",
+        "parity": "3e23ffebda3dd5f6"
       },
       {
         "idx": 3,
-        "label": "exp_c540216e01",
-        "fwd_hash": "5da4c7b6d1190438",
-        "bwd_hash": "f833fc9749a67872",
-        "seal_512": "78e49d6bb6973387c81e",
-        "parity": "f7e3b7cd51a159eb"
+        "label": "exp_a3ab2c2746",
+        "fwd_hash": "166a695bf9de25d6",
+        "bwd_hash": "dd10b1ad9ba7aba6",
+        "seal_512": "8db748a10d9bf51b3710",
+        "parity": "00849224ac0d50f5"
       },
       {
         "idx": 4,
-        "label": "exp_c9efbf5f4f",
-        "fwd_hash": "cf805bf0f96fa775",
-        "bwd_hash": "961af22bd87f6995",
-        "seal_512": "1e15e3d33e70080604f4",
-        "parity": "6d737e61e41a5529"
+        "label": "exp_0dd5e79181",
+        "fwd_hash": "38bf3895e7ec2241",
+        "bwd_hash": "ec536a515d8b1877",
+        "seal_512": "140354edc2bc313ed81f",
+        "parity": "6ec11650d6ab0acc"
       },
       {
         "idx": 5,
-        "label": "exp_4b79bffb77",
-        "fwd_hash": "03d3c5edbf9b7dca",
-        "bwd_hash": "275c579257aa1d48",
-        "seal_512": "5b8660a2507ce65e24b1",
-        "parity": "d3cea53d62dd4f20"
+        "label": "exp_88984ee8d3",
+        "fwd_hash": "86a4f41ad51bfb5e",
+        "bwd_hash": "5dc314344f73dac1",
+        "seal_512": "73b0772846448bd8413b",
+        "parity": "77c3416e856bb6a5"
       },
       {
         "idx": 6,
-        "label": "exp_cad9f97a68",
-        "fwd_hash": "e5ca2caec2a8f88c",
-        "bwd_hash": "e17891055f3d3d3e",
-        "seal_512": "162a929ff4301275f733",
-        "parity": "efab6478df0ac700"
+        "label": "exp_bcda8b5e9f",
+        "fwd_hash": "60c39aa2e893db72",
+        "bwd_hash": "9349419a23373802",
+        "seal_512": "2f90399f74178838d5e9",
+        "parity": "f4237433ebd0aa94"
       },
       {
         "idx": 7,
-        "label": "exp_9a6e663211",
-        "fwd_hash": "bee27577a6f17985",
-        "bwd_hash": "6412f84987b5e69d",
-        "seal_512": "f162f8c33002186c7806",
-        "parity": "405ed77ab353a29e"
+        "label": "exp_017cd1b0b6",
+        "fwd_hash": "d8725359ef0cb653",
+        "bwd_hash": "7d591a9e0c02663a",
+        "seal_512": "88532076a74e890dd9a0",
+        "parity": "e0d99ff2a39aebbe"
       },
       {
         "idx": 8,
-        "label": "exp_636cc1fbd5",
-        "fwd_hash": "40f2afeb539d8afe",
-        "bwd_hash": "6d7c005a3e0631c3",
-        "seal_512": "98b480091da1d06ba94e",
-        "parity": "070621a75a2d72f5"
+        "label": "exp_704c7eaa30",
+        "fwd_hash": "8b24530c85dec1ef",
+        "bwd_hash": "473ac64075950b5d",
+        "seal_512": "6f034e471595f879ab8a",
+        "parity": "6bd204dccefdca26"
+      },
+      {
+        "idx": 9,
+        "label": "exp_ae6c8a459f",
+        "fwd_hash": "066056f8e486293e",
+        "bwd_hash": "9199ba0384bd6ad0",
+        "seal_512": "28703d698887b50fc3cf",
+        "parity": "5ef86d43246476f8"
       }
     ],
     "events": [
       {
-        "event_id": 46,
+        "event_id": 50,
         "kind": "LEDGER_TAMPER_HEALED",
         "actor": "coordinator",
-        "summary": "Detected tamper at ledger #3 (9 flagged) -> XOR parity healed=True, bit_exact=True",
+        "summary": "Detected tamper at ledger #3 (10 flagged) -> XOR parity healed=True, bit_exact=True",
         "payload": {
           "bit_exact": true,
-          "flagged": 9,
+          "flagged": 10,
           "idx": 3
         },
-        "created_at": 1798633900.2274854
+        "created_at": 1798636789.7141192
+      },
+      {
+        "event_id": 49,
+        "kind": "EXPERIMENT_VERIFIED",
+        "actor": "dev-3:agent-2",
+        "summary": "Verified exp_ae6c8a459f (tok=1, ledger #9, seal=28703d698887...)",
+        "payload": {
+          "experiment_id": "exp_ae6c8a459f",
+          "fencing_token": 1,
+          "ledger_idx": 9
+        },
+        "created_at": 1798636789.7041464
+      },
+      {
+        "event_id": 48,
+        "kind": "EXPERIMENT_VERIFIED",
+        "actor": "dev-4:agent-1",
+        "summary": "Verified exp_704c7eaa30 (tok=1, ledger #8, seal=fb43efbcead9...)",
+        "payload": {
+          "experiment_id": "exp_704c7eaa30",
+          "fencing_token": 1,
+          "ledger_idx": 8
+        },
+        "created_at": 1798636789.2939174
+      },
+      {
+        "event_id": 47,
+        "kind": "EXPERIMENT_VERIFIED",
+        "actor": "pat:agent-1",
+        "summary": "Verified exp_017cd1b0b6 (tok=1, ledger #7, seal=d51ce62f52ea...)",
+        "payload": {
+          "experiment_id": "exp_017cd1b0b6",
+          "fencing_token": 1,
+          "ledger_idx": 7
+        },
+        "created_at": 1798636788.9877198
+      },
+      {
+        "event_id": 46,
+        "kind": "EXPERIMENT_VERIFIED",
+        "actor": "dev-2:agent-1",
+        "summary": "Verified exp_bcda8b5e9f (tok=1, ledger #6, seal=c588bd08d95d...)",
+        "payload": {
+          "experiment_id": "exp_bcda8b5e9f",
+          "fencing_token": 1,
+          "ledger_idx": 6
+        },
+        "created_at": 1798636788.1481574
       },
       {
         "event_id": 45,
         "kind": "EXPERIMENT_VERIFIED",
-        "actor": "dev-3:agent-2",
-        "summary": "Verified exp_636cc1fbd5 (tok=1, ledger #8, seal=98b480091da1...)",
+        "actor": "dev-4:agent-2",
+        "summary": "Verified exp_88984ee8d3 (tok=1, ledger #5, seal=4641d16526a9...)",
         "payload": {
-          "experiment_id": "exp_636cc1fbd5",
+          "experiment_id": "exp_88984ee8d3",
           "fencing_token": 1,
-          "ledger_idx": 8
+          "ledger_idx": 5
         },
-        "created_at": 1798633900.13701
+        "created_at": 1798636788.0802631
       },
       {
         "event_id": 44,
         "kind": "EXPERIMENT_VERIFIED",
-        "actor": "dev-2:agent-2",
-        "summary": "Verified exp_9a6e663211 (tok=1, ledger #7, seal=dd8a4d910fd1...)",
+        "actor": "dev-3:agent-1",
+        "summary": "Verified exp_0dd5e79181 (tok=1, ledger #4, seal=3a11310a921e...)",
         "payload": {
-          "experiment_id": "exp_9a6e663211",
+          "experiment_id": "exp_0dd5e79181",
           "fencing_token": 1,
-          "ledger_idx": 7
+          "ledger_idx": 4
         },
-        "created_at": 1798633899.9798498
+        "created_at": 1798636788.0659974
       },
       {
         "event_id": 43,
         "kind": "EXPERIMENT_VERIFIED",
-        "actor": "dev-3:agent-1",
-        "summary": "Verified exp_cad9f97a68 (tok=1, ledger #6, seal=cbd8220dac9e...)",
+        "actor": "pat:agent-2",
+        "summary": "Verified exp_a3ab2c2746 (tok=1, ledger #3, seal=594e3dce572d...)",
         "payload": {
-          "experiment_id": "exp_cad9f97a68",
+          "experiment_id": "exp_a3ab2c2746",
           "fencing_token": 1,
-          "ledger_idx": 6
+          "ledger_idx": 3
         },
-        "created_at": 1798633899.6388335
+        "created_at": 1798636788.0544095
       },
       {
         "event_id": 42,
         "kind": "EXPERIMENT_VERIFIED",
-        "actor": "dev-2:agent-1",
-        "summary": "Verified exp_4b79bffb77 (tok=1, ledger #5, seal=e3ef29007924...)",
+        "actor": "dev-2:agent-2",
+        "summary": "Verified exp_c0e12f2256 (tok=1, ledger #2, seal=f3f47fddfc90...)",
         "payload": {
-          "experiment_id": "exp_4b79bffb77",
+          "experiment_id": "exp_c0e12f2256",
           "fencing_token": 1,
-          "ledger_idx": 5
+          "ledger_idx": 2
         },
-        "created_at": 1798633899.6126254
+        "created_at": 1798636788.0022292
       },
       {
         "event_id": 41,
-        "kind": "EXPERIMENT_VERIFIED",
-        "actor": "dev-4:agent-2",
-        "summary": "Verified exp_c9efbf5f4f (tok=1, ledger #4, seal=8edcc1cd5054...)",
+        "kind": "EXPERIMENT_LEASED",
+        "actor": "dev-2/agent-2",
+        "summary": "Leased exp_c0e12f2256 (oblique_composite_deflation) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_c9efbf5f4f",
+          "experiment_id": "exp_c0e12f2256",
           "fencing_token": 1,
-          "ledger_idx": 4
+          "worker_id": "dev-2:agent-2"
         },
-        "created_at": 1798633899.5993698
+        "created_at": 1798636787.94714
       },
       {
         "event_id": 40,
         "kind": "EXPERIMENT_VERIFIED",
-        "actor": "pat:agent-1",
-        "summary": "Verified exp_c540216e01 (tok=1, ledger #3, seal=a6b150e83324...)",
+        "actor": "dev-2:agent-2",
+        "summary": "Verified exp_8db5021f97 (tok=1, ledger #1, seal=3fcb01ad4f8e...)",
         "payload": {
-          "experiment_id": "exp_c540216e01",
-          "fencing_token": 1,
-          "ledger_idx": 3
-        },
-        "created_at": 1798633899.5699384
-      },
-      {
-        "event_id": 39,
-        "kind": "EXPERIMENT_VERIFIED",
-        "actor": "dev-4:agent-1",
-        "summary": "Verified exp_bef5665b48 (tok=1, ledger #2, seal=3a63ce292726...)",
-        "payload": {
-          "experiment_id": "exp_bef5665b48",
-          "fencing_token": 1,
-          "ledger_idx": 2
-        },
-        "created_at": 1798633899.5250633
-      },
-      {
-        "event_id": 38,
-        "kind": "EXPERIMENT_VERIFIED",
-        "actor": "pat:agent-2",
-        "summary": "Verified exp_e3fb997cc2 (tok=1, ledger #1, seal=d5f8d69ab214...)",
-        "payload": {
-          "experiment_id": "exp_e3fb997cc2",
+          "experiment_id": "exp_8db5021f97",
           "fencing_token": 1,
           "ledger_idx": 1
         },
-        "created_at": 1798633899.4951918
+        "created_at": 1798636787.9375074
+      },
+      {
+        "event_id": 39,
+        "kind": "EXPERIMENT_LEASED",
+        "actor": "pat/agent-2",
+        "summary": "Leased exp_a3ab2c2746 (zero_oracle_wasm_cert) with fencing_token=1",
+        "payload": {
+          "experiment_id": "exp_a3ab2c2746",
+          "fencing_token": 1,
+          "worker_id": "pat:agent-2"
+        },
+        "created_at": 1798636787.9187038
+      },
+      {
+        "event_id": 38,
+        "kind": "EXPERIMENT_LEASED",
+        "actor": "dev-3/agent-1",
+        "summary": "Leased exp_0dd5e79181 (zero_oracle_wasm_cert) with fencing_token=1",
+        "payload": {
+          "experiment_id": "exp_0dd5e79181",
+          "fencing_token": 1,
+          "worker_id": "dev-3:agent-1"
+        },
+        "created_at": 1798636787.8977585
       },
       {
         "event_id": 37,
         "kind": "EXPERIMENT_LEASED",
         "actor": "dev-4/agent-1",
-        "summary": "Leased exp_bef5665b48 (oblique_composite_deflation) with fencing_token=1",
+        "summary": "Leased exp_704c7eaa30 (argon10_rung_routing) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_bef5665b48",
+          "experiment_id": "exp_704c7eaa30",
           "fencing_token": 1,
           "worker_id": "dev-4:agent-1"
         },
-        "created_at": 1798633899.4891658
+        "created_at": 1798636787.8918452
       },
       {
         "event_id": 36,
         "kind": "EXPERIMENT_LEASED",
-        "actor": "dev-4/agent-2",
-        "summary": "Leased exp_c9efbf5f4f (zero_oracle_wasm_cert) with fencing_token=1",
+        "actor": "dev-3/agent-2",
+        "summary": "Leased exp_ae6c8a459f (argon10_rung_routing) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_c9efbf5f4f",
+          "experiment_id": "exp_ae6c8a459f",
           "fencing_token": 1,
-          "worker_id": "dev-4:agent-2"
+          "worker_id": "dev-3:agent-2"
         },
-        "created_at": 1798633899.478373
+        "created_at": 1798636787.880844
       },
       {
         "event_id": 35,
         "kind": "EXPERIMENT_LEASED",
-        "actor": "dev-3/agent-1",
-        "summary": "Leased exp_cad9f97a68 (zero_oracle_wasm_cert) with fencing_token=1",
+        "actor": "dev-2/agent-2",
+        "summary": "Leased exp_8db5021f97 (oblique_composite_deflation) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_cad9f97a68",
+          "experiment_id": "exp_8db5021f97",
           "fencing_token": 1,
-          "worker_id": "dev-3:agent-1"
+          "worker_id": "dev-2:agent-2"
         },
-        "created_at": 1798633899.4710026
+        "created_at": 1798636787.876011
       },
       {
         "event_id": 34,
         "kind": "EXPERIMENT_LEASED",
-        "actor": "dev-3/agent-2",
-        "summary": "Leased exp_636cc1fbd5 (argon10_rung_routing) with fencing_token=1",
+        "actor": "dev-2/agent-1",
+        "summary": "Leased exp_bcda8b5e9f (grassmann_cfm_polish) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_636cc1fbd5",
+          "experiment_id": "exp_bcda8b5e9f",
           "fencing_token": 1,
-          "worker_id": "dev-3:agent-2"
+          "worker_id": "dev-2:agent-1"
         },
-        "created_at": 1798633899.468147
+        "created_at": 1798636787.8734717
       },
       {
         "event_id": 33,
         "kind": "EXPERIMENT_LEASED",
-        "actor": "dev-2/agent-2",
-        "summary": "Leased exp_9a6e663211 (argon10_rung_routing) with fencing_token=1",
+        "actor": "dev-4/agent-2",
+        "summary": "Leased exp_88984ee8d3 (grassmann_cfm_polish) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_9a6e663211",
+          "experiment_id": "exp_88984ee8d3",
           "fencing_token": 1,
-          "worker_id": "dev-2:agent-2"
+          "worker_id": "dev-4:agent-2"
         },
-        "created_at": 1798633899.4663339
+        "created_at": 1798636787.8567944
       },
       {
         "event_id": 32,
         "kind": "EXPERIMENT_LEASED",
-        "actor": "pat/agent-2",
-        "summary": "Leased exp_e3fb997cc2 (oblique_composite_deflation) with fencing_token=1",
-        "payload": {
-          "experiment_id": "exp_e3fb997cc2",
-          "fencing_token": 1,
-          "worker_id": "pat:agent-2"
-        },
-        "created_at": 1798633899.4593613
-      },
-      {
-        "event_id": 31,
-        "kind": "EXPERIMENT_LEASED",
-        "actor": "dev-2/agent-1",
-        "summary": "Leased exp_4b79bffb77 (grassmann_cfm_polish) with fencing_token=1",
-        "payload": {
-          "experiment_id": "exp_4b79bffb77",
-          "fencing_token": 1,
-          "worker_id": "dev-2:agent-1"
-        },
-        "created_at": 1798633899.452447
-      },
-      {
-        "event_id": 30,
-        "kind": "EXPERIMENT_LEASED",
         "actor": "pat/agent-1",
-        "summary": "Leased exp_c540216e01 (grassmann_cfm_polish) with fencing_token=1",
+        "summary": "Leased exp_017cd1b0b6 (symbolic_rational_pathfinder) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_c540216e01",
+          "experiment_id": "exp_017cd1b0b6",
           "fencing_token": 1,
           "worker_id": "pat:agent-1"
         },
-        "created_at": 1798633899.4509287
+        "created_at": 1798636787.8561122
       },
       {
-        "event_id": 29,
+        "event_id": 31,
         "kind": "CLAIM_BLOCKED_STALE_CODE",
         "actor": "dev-2/agent-2",
         "summary": "Blocked claim from dev-2:agent-2: client seq v1 != server v2",
@@ -1253,10 +1342,10 @@
           "server_seq": 2,
           "worker_id": "dev-2:agent-2"
         },
-        "created_at": 1798633899.3732526
+        "created_at": 1798636787.7800298
       },
       {
-        "event_id": 28,
+        "event_id": 30,
         "kind": "PYTHON_UPDATE_BROADCAST",
         "actor": "coordinator",
         "summary": "Published Python/WASM update v2 (1 files): Tier-1 O(6) equivariant Gr(6,21) polish update",
@@ -1264,328 +1353,351 @@
           "changed_files": [
             "<synthetic-release-bump>"
           ],
-          "code_hash": "f1b37c6b9a73a539",
+          "code_hash": "dc8dbeff364d9f66",
           "version_seq": 2
         },
-        "created_at": 1798633899.3715436
+        "created_at": 1798636787.7792048
       },
       {
-        "event_id": 27,
+        "event_id": 29,
         "kind": "STALE_FENCING_REJECTED",
         "actor": "pat:agent-1",
-        "summary": "Rejected stale commit for exp_5650c1c936: attempt tok=1 vs current tok=2 (VERIFIED)",
+        "summary": "Rejected stale commit for exp_fe296c849d: attempt tok=1 vs current tok=2 (VERIFIED)",
         "payload": {
           "attempt_token": 1,
           "attempt_worker": "pat:agent-1",
           "current_owner": "dev-2:agent-1",
           "current_status": "VERIFIED",
           "current_token": 2,
-          "experiment_id": "exp_5650c1c936"
+          "experiment_id": "exp_fe296c849d"
         },
-        "created_at": 1798633899.3651814
+        "created_at": 1798636787.775687
       },
       {
-        "event_id": 26,
+        "event_id": 28,
         "kind": "EXPERIMENT_VERIFIED",
         "actor": "dev-2:agent-1",
-        "summary": "Verified exp_5650c1c936 (tok=2, ledger #0, seal=68723418ab40...)",
+        "summary": "Verified exp_fe296c849d (tok=2, ledger #0, seal=152eac3392d3...)",
         "payload": {
-          "experiment_id": "exp_5650c1c936",
+          "experiment_id": "exp_fe296c849d",
           "fencing_token": 2,
           "ledger_idx": 0
         },
-        "created_at": 1798633899.3638704
+        "created_at": 1798636787.7747242
+      },
+      {
+        "event_id": 27,
+        "kind": "EXPERIMENT_LEASED",
+        "actor": "dev-2/agent-1",
+        "summary": "Leased exp_fe296c849d (apu_infinite_pattern_cert) with fencing_token=2",
+        "payload": {
+          "experiment_id": "exp_fe296c849d",
+          "fencing_token": 2,
+          "worker_id": "dev-2:agent-1"
+        },
+        "created_at": 1798636787.7704499
+      },
+      {
+        "event_id": 26,
+        "kind": "LEASE_EXPIRED_REQUEUED",
+        "actor": "pat:agent-1",
+        "summary": "Lease expired on exp_fe296c849d (stale token=1); re-queued for safe takeover",
+        "payload": {
+          "experiment_id": "exp_fe296c849d",
+          "expired_owner": "pat:agent-1",
+          "stale_token": 1
+        },
+        "created_at": 1798636787.7703297
       },
       {
         "event_id": 25,
         "kind": "EXPERIMENT_LEASED",
-        "actor": "dev-2/agent-1",
-        "summary": "Leased exp_5650c1c936 (symbolic_rational_pathfinder) with fencing_token=2",
-        "payload": {
-          "experiment_id": "exp_5650c1c936",
-          "fencing_token": 2,
-          "worker_id": "dev-2:agent-1"
-        },
-        "created_at": 1798633898.2729125
-      },
-      {
-        "event_id": 24,
-        "kind": "LEASE_EXPIRED_REQUEUED",
-        "actor": "pat:agent-1",
-        "summary": "Lease expired on exp_5650c1c936 (stale token=1); re-queued for safe takeover",
-        "payload": {
-          "experiment_id": "exp_5650c1c936",
-          "expired_owner": "pat:agent-1",
-          "stale_token": 1
-        },
-        "created_at": 1798633898.2727997
-      },
-      {
-        "event_id": 23,
-        "kind": "EXPERIMENT_LEASED",
         "actor": "pat/agent-1",
-        "summary": "Leased exp_5650c1c936 (symbolic_rational_pathfinder) with fencing_token=1",
+        "summary": "Leased exp_fe296c849d (apu_infinite_pattern_cert) with fencing_token=1",
         "payload": {
-          "experiment_id": "exp_5650c1c936",
+          "experiment_id": "exp_fe296c849d",
           "fencing_token": 1,
           "worker_id": "pat:agent-1"
         },
-        "created_at": 1798633897.4206688
+        "created_at": 1798636786.9178476
+      },
+      {
+        "event_id": 24,
+        "kind": "DUPLICATE_REJECTED",
+        "actor": "dev-4/agent-2",
+        "summary": "Rejected canonical duplicate 'Negative rescaled composite cycle' (matches exp_c0e12f2256)",
+        "payload": {
+          "canonical_dedup_hash": "5e29fe4c04adc6e5",
+          "conflict_experiment_id": "exp_c0e12f2256",
+          "reason_code": "DUPLICATE_CANONICAL_HASH"
+        },
+        "created_at": 1798636786.9159644
+      },
+      {
+        "event_id": 23,
+        "kind": "DUPLICATE_REJECTED",
+        "actor": "pat/agent-2",
+        "summary": "Rejected canonical duplicate 'Swapped & rescaled composite cycle' (matches exp_c0e12f2256)",
+        "payload": {
+          "canonical_dedup_hash": "5e29fe4c04adc6e5",
+          "conflict_experiment_id": "exp_c0e12f2256",
+          "reason_code": "DUPLICATE_CANONICAL_HASH"
+        },
+        "created_at": 1798636786.9153726
       },
       {
         "event_id": 22,
         "kind": "DUPLICATE_REJECTED",
-        "actor": "dev-4/agent-2",
-        "summary": "Rejected canonical duplicate 'Negative rescaled composite cycle' (matches exp_bef5665b48)",
+        "actor": "dev-4/agent-1",
+        "summary": "Rejected canonical duplicate 'Reordered 2x poly duplicate' (matches exp_bcda8b5e9f)",
         "payload": {
-          "canonical_dedup_hash": "5e29fe4c04adc6e5",
-          "conflict_experiment_id": "exp_bef5665b48",
+          "canonical_dedup_hash": "4eee7c27f6df6a84",
+          "conflict_experiment_id": "exp_bcda8b5e9f",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.419489
+        "created_at": 1798636786.912394
       },
       {
         "event_id": 21,
         "kind": "DUPLICATE_REJECTED",
-        "actor": "pat/agent-2",
-        "summary": "Rejected canonical duplicate 'Swapped & rescaled composite cycle' (matches exp_bef5665b48)",
+        "actor": "dev-3/agent-2",
+        "summary": "Rejected canonical duplicate 'Scaled negative poly duplicate' (matches exp_88984ee8d3)",
         "payload": {
-          "canonical_dedup_hash": "5e29fe4c04adc6e5",
-          "conflict_experiment_id": "exp_bef5665b48",
+          "canonical_dedup_hash": "c199d940e6fba864",
+          "conflict_experiment_id": "exp_88984ee8d3",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4190059
+        "created_at": 1798636786.9109192
       },
       {
         "event_id": 20,
         "kind": "DUPLICATE_REJECTED",
-        "actor": "dev-4/agent-1",
-        "summary": "Rejected canonical duplicate 'Reordered 2x poly duplicate' (matches exp_4b79bffb77)",
+        "actor": "dev-3/agent-1",
+        "summary": "Rejected canonical duplicate 'COPY-9-APU memoryless gate-grafted infinite-context Rice-bypass certification' (matches exp_fe296c849d)",
         "payload": {
-          "canonical_dedup_hash": "4eee7c27f6df6a84",
-          "conflict_experiment_id": "exp_4b79bffb77",
+          "canonical_dedup_hash": "35251450fe50e453",
+          "conflict_experiment_id": "exp_fe296c849d",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4180882
+        "created_at": 1798636786.9097245
       },
       {
         "event_id": 19,
-        "kind": "DUPLICATE_REJECTED",
-        "actor": "dev-3/agent-2",
-        "summary": "Rejected canonical duplicate 'Scaled negative poly duplicate' (matches exp_c540216e01)",
+        "kind": "EXPERIMENT_QUEUED",
+        "actor": "pat/agent-2",
+        "summary": "Queued exp_fe296c849d [apu_infinite_pattern_cert] 'APU memoryless gate-grafted infinite-context Rice-bypass certification' (p=99)",
         "payload": {
-          "canonical_dedup_hash": "c199d940e6fba864",
-          "conflict_experiment_id": "exp_c540216e01",
-          "reason_code": "DUPLICATE_CANONICAL_HASH"
+          "canonical_dedup_hash": "35251450fe50e453",
+          "experiment_id": "exp_fe296c849d"
         },
-        "created_at": 1798633897.4176402
+        "created_at": 1798636786.9087777
       },
       {
         "event_id": 18,
         "kind": "DUPLICATE_REJECTED",
         "actor": "dev-2/agent-2",
-        "summary": "Rejected canonical duplicate 'COPY-8-Symbolic Q + Q(sqrt(2)) + monotonic-clock thermostat escape + SL_6(Z) Schubert' (matches exp_5650c1c936)",
+        "summary": "Rejected canonical duplicate 'COPY-8-Symbolic Q + Q(sqrt(2)) + monotonic-clock thermostat escape + SL_6(Z) Schubert' (matches exp_017cd1b0b6)",
         "payload": {
           "canonical_dedup_hash": "4a77d11c39196770",
-          "conflict_experiment_id": "exp_5650c1c936",
+          "conflict_experiment_id": "exp_017cd1b0b6",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4171627
+        "created_at": 1798636786.9078956
       },
       {
         "event_id": 17,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "pat/agent-1",
-        "summary": "Queued exp_5650c1c936 [symbolic_rational_pathfinder] 'Symbolic Q + Q(sqrt(2)) + monotonic-clock thermostat escape + SL_6(Z) Schubert' (p=98)",
+        "summary": "Queued exp_017cd1b0b6 [symbolic_rational_pathfinder] 'Symbolic Q + Q(sqrt(2)) + monotonic-clock thermostat escape + SL_6(Z) Schubert' (p=98)",
         "payload": {
           "canonical_dedup_hash": "4a77d11c39196770",
-          "experiment_id": "exp_5650c1c936"
+          "experiment_id": "exp_017cd1b0b6"
         },
-        "created_at": 1798633897.4166687
+        "created_at": 1798636786.9043527
       },
       {
         "event_id": 16,
         "kind": "DUPLICATE_REJECTED",
         "actor": "dev-2/agent-1",
-        "summary": "Rejected canonical duplicate 'COPY-7-Zero-Oracle v2 WASM instantiation check (fuel 2048)' (matches exp_c9efbf5f4f)",
+        "summary": "Rejected canonical duplicate 'COPY-7-Zero-Oracle v2 WASM instantiation check (fuel 2048)' (matches exp_a3ab2c2746)",
         "payload": {
           "canonical_dedup_hash": "a0da84c09e1eae2f",
-          "conflict_experiment_id": "exp_c9efbf5f4f",
+          "conflict_experiment_id": "exp_a3ab2c2746",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4159832
+        "created_at": 1798636786.9015107
       },
       {
         "event_id": 15,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "dev-4/agent-2",
-        "summary": "Queued exp_c9efbf5f4f [zero_oracle_wasm_cert] 'Zero-Oracle v2 WASM instantiation check (fuel 2048)' (p=60)",
+        "summary": "Queued exp_a3ab2c2746 [zero_oracle_wasm_cert] 'Zero-Oracle v2 WASM instantiation check (fuel 2048)' (p=60)",
         "payload": {
           "canonical_dedup_hash": "a0da84c09e1eae2f",
-          "experiment_id": "exp_c9efbf5f4f"
+          "experiment_id": "exp_a3ab2c2746"
         },
-        "created_at": 1798633897.4154537
+        "created_at": 1798636786.9004977
       },
       {
         "event_id": 14,
         "kind": "DUPLICATE_REJECTED",
         "actor": "pat/agent-2",
-        "summary": "Rejected canonical duplicate 'COPY-6-Zero-Oracle v2 WASM instantiation check (fuel 1024)' (matches exp_cad9f97a68)",
+        "summary": "Rejected canonical duplicate 'COPY-6-Zero-Oracle v2 WASM instantiation check (fuel 1024)' (matches exp_0dd5e79181)",
         "payload": {
           "canonical_dedup_hash": "442bf6fb4fad9c18",
-          "conflict_experiment_id": "exp_cad9f97a68",
+          "conflict_experiment_id": "exp_0dd5e79181",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4144502
+        "created_at": 1798636786.8968277
       },
       {
         "event_id": 13,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "dev-4/agent-1",
-        "summary": "Queued exp_cad9f97a68 [zero_oracle_wasm_cert] 'Zero-Oracle v2 WASM instantiation check (fuel 1024)' (p=65)",
+        "summary": "Queued exp_0dd5e79181 [zero_oracle_wasm_cert] 'Zero-Oracle v2 WASM instantiation check (fuel 1024)' (p=65)",
         "payload": {
           "canonical_dedup_hash": "442bf6fb4fad9c18",
-          "experiment_id": "exp_cad9f97a68"
+          "experiment_id": "exp_0dd5e79181"
         },
-        "created_at": 1798633897.4135551
+        "created_at": 1798636786.895217
       },
       {
         "event_id": 12,
         "kind": "DUPLICATE_REJECTED",
         "actor": "pat/agent-1",
-        "summary": "Rejected canonical duplicate 'COPY-5-Argon-10 SPG rung router (seed 99)' (matches exp_636cc1fbd5)",
+        "summary": "Rejected canonical duplicate 'COPY-5-Argon-10 SPG rung router (seed 99)' (matches exp_704c7eaa30)",
         "payload": {
           "canonical_dedup_hash": "77a0ce34f441ff14",
-          "conflict_experiment_id": "exp_636cc1fbd5",
+          "conflict_experiment_id": "exp_704c7eaa30",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.41251
+        "created_at": 1798636786.8940256
       },
       {
         "event_id": 11,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "dev-3/agent-2",
-        "summary": "Queued exp_636cc1fbd5 [argon10_rung_routing] 'Argon-10 SPG rung router (seed 99)' (p=70)",
+        "summary": "Queued exp_704c7eaa30 [argon10_rung_routing] 'Argon-10 SPG rung router (seed 99)' (p=70)",
         "payload": {
           "canonical_dedup_hash": "77a0ce34f441ff14",
-          "experiment_id": "exp_636cc1fbd5"
+          "experiment_id": "exp_704c7eaa30"
         },
-        "created_at": 1798633897.4104939
+        "created_at": 1798636786.8913116
       },
       {
         "event_id": 10,
         "kind": "DUPLICATE_REJECTED",
         "actor": "dev-4/agent-2",
-        "summary": "Rejected canonical duplicate 'COPY-4-Argon-10 SPG rung router (seed 42)' (matches exp_9a6e663211)",
+        "summary": "Rejected canonical duplicate 'COPY-4-Argon-10 SPG rung router (seed 42)' (matches exp_ae6c8a459f)",
         "payload": {
           "canonical_dedup_hash": "fc9ea011ce20ffd0",
-          "conflict_experiment_id": "exp_9a6e663211",
+          "conflict_experiment_id": "exp_ae6c8a459f",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4090655
+        "created_at": 1798636786.8869786
       },
       {
         "event_id": 9,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "dev-3/agent-1",
-        "summary": "Queued exp_9a6e663211 [argon10_rung_routing] 'Argon-10 SPG rung router (seed 42)' (p=75)",
+        "summary": "Queued exp_ae6c8a459f [argon10_rung_routing] 'Argon-10 SPG rung router (seed 42)' (p=75)",
         "payload": {
           "canonical_dedup_hash": "fc9ea011ce20ffd0",
-          "experiment_id": "exp_9a6e663211"
+          "experiment_id": "exp_ae6c8a459f"
         },
-        "created_at": 1798633897.408581
+        "created_at": 1798636786.8856523
       },
       {
         "event_id": 8,
         "kind": "DUPLICATE_REJECTED",
         "actor": "dev-4/agent-1",
-        "summary": "Rejected canonical duplicate 'COPY-3-Oblique composite peeling (0.9, 2.4)' (matches exp_e3fb997cc2)",
+        "summary": "Rejected canonical duplicate 'COPY-3-Oblique composite peeling (0.9, 2.4)' (matches exp_8db5021f97)",
         "payload": {
           "canonical_dedup_hash": "b84975094fc431cf",
-          "conflict_experiment_id": "exp_e3fb997cc2",
+          "conflict_experiment_id": "exp_8db5021f97",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4074345
+        "created_at": 1798636786.8840346
       },
       {
         "event_id": 7,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "dev-2/agent-2",
-        "summary": "Queued exp_e3fb997cc2 [oblique_composite_deflation] 'Oblique composite peeling (0.9, 2.4)' (p=82)",
+        "summary": "Queued exp_8db5021f97 [oblique_composite_deflation] 'Oblique composite peeling (0.9, 2.4)' (p=82)",
         "payload": {
           "canonical_dedup_hash": "b84975094fc431cf",
-          "experiment_id": "exp_e3fb997cc2"
+          "experiment_id": "exp_8db5021f97"
         },
-        "created_at": 1798633897.4062295
+        "created_at": 1798636786.8799696
       },
       {
         "event_id": 6,
         "kind": "DUPLICATE_REJECTED",
         "actor": "dev-2/agent-1",
-        "summary": "Rejected canonical duplicate 'Oblique composite peeling (1.7, -3.1)' (matches exp_bef5665b48)",
+        "summary": "Rejected canonical duplicate 'Oblique composite peeling (1.7, -3.1)' (matches exp_c0e12f2256)",
         "payload": {
           "canonical_dedup_hash": "5e29fe4c04adc6e5",
-          "conflict_experiment_id": "exp_bef5665b48",
+          "conflict_experiment_id": "exp_c0e12f2256",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4048734
+        "created_at": 1798636786.871603
       },
       {
         "event_id": 5,
-        "kind": "EXPERIMENT_QUEUED",
-        "actor": "dev-3/agent-2",
-        "summary": "Queued exp_bef5665b48 [oblique_composite_deflation] 'COPY-2-Oblique composite peeling (1.7, -3.1)' (p=10)",
+        "kind": "DUPLICATE_REJECTED",
+        "actor": "dev-3/agent-1",
+        "summary": "Rejected canonical duplicate 'COPY-1-Gr(6,21) O(6) canonicalized polish (seed 202)' (matches exp_bcda8b5e9f)",
         "payload": {
-          "canonical_dedup_hash": "5e29fe4c04adc6e5",
-          "experiment_id": "exp_bef5665b48"
+          "canonical_dedup_hash": "4eee7c27f6df6a84",
+          "conflict_experiment_id": "exp_bcda8b5e9f",
+          "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.4038618
+        "created_at": 1798636786.8708096
       },
       {
         "event_id": 4,
-        "kind": "DUPLICATE_REJECTED",
-        "actor": "dev-3/agent-1",
-        "summary": "Rejected canonical duplicate 'COPY-1-Gr(6,21) O(6) canonicalized polish (seed 202)' (matches exp_4b79bffb77)",
+        "kind": "EXPERIMENT_QUEUED",
+        "actor": "dev-3/agent-2",
+        "summary": "Queued exp_c0e12f2256 [oblique_composite_deflation] 'COPY-2-Oblique composite peeling (1.7, -3.1)' (p=10)",
         "payload": {
-          "canonical_dedup_hash": "4eee7c27f6df6a84",
-          "conflict_experiment_id": "exp_4b79bffb77",
-          "reason_code": "DUPLICATE_CANONICAL_HASH"
+          "canonical_dedup_hash": "5e29fe4c04adc6e5",
+          "experiment_id": "exp_c0e12f2256"
         },
-        "created_at": 1798633897.402765
+        "created_at": 1798636786.8701723
       },
       {
         "event_id": 3,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "pat/agent-2",
-        "summary": "Queued exp_4b79bffb77 [grassmann_cfm_polish] 'Gr(6,21) O(6) canonicalized polish (seed 202)' (p=90)",
+        "summary": "Queued exp_bcda8b5e9f [grassmann_cfm_polish] 'Gr(6,21) O(6) canonicalized polish (seed 202)' (p=90)",
         "payload": {
           "canonical_dedup_hash": "4eee7c27f6df6a84",
-          "experiment_id": "exp_4b79bffb77"
+          "experiment_id": "exp_bcda8b5e9f"
         },
-        "created_at": 1798633897.40184
+        "created_at": 1798636786.8690112
       },
       {
         "event_id": 2,
         "kind": "DUPLICATE_REJECTED",
         "actor": "dev-2/agent-2",
-        "summary": "Rejected canonical duplicate 'COPY-0-Gr(6,21) O(6) canonicalized polish (seed 101)' (matches exp_c540216e01)",
+        "summary": "Rejected canonical duplicate 'COPY-0-Gr(6,21) O(6) canonicalized polish (seed 101)' (matches exp_88984ee8d3)",
         "payload": {
           "canonical_dedup_hash": "c199d940e6fba864",
-          "conflict_experiment_id": "exp_c540216e01",
+          "conflict_experiment_id": "exp_88984ee8d3",
           "reason_code": "DUPLICATE_CANONICAL_HASH"
         },
-        "created_at": 1798633897.400129
+        "created_at": 1798636786.8669264
       },
       {
         "event_id": 1,
         "kind": "EXPERIMENT_QUEUED",
         "actor": "pat/agent-1",
-        "summary": "Queued exp_c540216e01 [grassmann_cfm_polish] 'Gr(6,21) O(6) canonicalized polish (seed 101)' (p=95)",
+        "summary": "Queued exp_88984ee8d3 [grassmann_cfm_polish] 'Gr(6,21) O(6) canonicalized polish (seed 101)' (p=95)",
         "payload": {
           "canonical_dedup_hash": "c199d940e6fba864",
-          "experiment_id": "exp_c540216e01"
+          "experiment_id": "exp_88984ee8d3"
         },
-        "created_at": 1798633897.3964384
+        "created_at": 1798636786.8652763
       }
     ]
   }

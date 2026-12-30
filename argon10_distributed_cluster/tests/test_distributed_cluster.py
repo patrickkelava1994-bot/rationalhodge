@@ -111,6 +111,13 @@ def _build_unique_proposals() -> list[dict]:
             "target_variety": {"family": "quartic_sl6z_sheared", "dim": 4, "degree": 4, "poly": "7*x0^3 - 3*x0^2 - 14*x0 + 6"},
             "params": {"seed": 2026, "x0": 1.45},
         },
+        {
+            "experiment_kind": "apu_infinite_pattern_cert",
+            "title": "APU memoryless gate-grafted infinite-context Rice-bypass certification",
+            "priority": 99,
+            "target_variety": {"family": "quartic_hilbert_burch_scroll_family", "dim": 4, "degree": 4, "poly": "x0*x2 - x1^2"},
+            "params": {"seed": 2027, "bandwidth_in": 267, "bandwidth_out": 175},
+        },
     ]
 
 
@@ -123,6 +130,36 @@ class TestDistributedCluster(unittest.TestCase):
         self.assertEqual(c1, c2)
         self.assertEqual(c1, c3)
         self.assertNotEqual(c1, c4)
+
+    def test_apu_transducer_bandwidth_and_deviation_refutation(self) -> None:
+        from fractions import Fraction
+        import sys as _sys
+        a10_root = str(_WORKSPACE_ROOT / "argon10_neural_manifold")
+        if a10_root not in _sys.path:
+            _sys.path.insert(0, a10_root)
+        from argon10_manifold.apu_transducer import (
+            HODGE_TRANSDUCTION_BANDWIDTH_SPEC,
+            AccessProtectionUnitEnvelope,
+            GraftedGateValue,
+            InfiniteContextPatternCertifier,
+        )
+
+        self.assertEqual(HODGE_TRANSDUCTION_BANDWIDTH_SPEC["B_in_total_q_registers"], 267)
+        self.assertEqual(HODGE_TRANSDUCTION_BANDWIDTH_SPEC["B_out_per_component_q_registers"], 175)
+        self.assertEqual(HODGE_TRANSDUCTION_BANDWIDTH_SPEC["S_persist_internal_state_registers"], 0)
+
+        # Sneaky degree-3 defect vanishing at t=0,1,2 MUST be caught at t=3!
+        apu = AccessProtectionUnitEnvelope(lambda xs: (xs[0] * xs[0],), max_gates=64)
+        rep = InfiniteContextPatternCertifier.certify_1d_rational_family(
+            apu,
+            lambda t: (t,),
+            lambda xs, ys: ys[0] - xs[0] * xs[0] + xs[0] * (xs[0] - 1) * (xs[0] - 2),
+            input_deg_t=1,
+        )
+        self.assertEqual(rep["verdict"], "REFUTED_PATTERN_DEVIATION")
+        self.assertEqual(rep["witness_t"], "3")
+        self.assertEqual(rep["D_graft"], 3)
+        self.assertEqual(rep["samples_evaluated"], 4)
 
     def test_four_programmer_eight_agent_concurrent_orchestrator(self) -> None:
         with tempfile.TemporaryDirectory(prefix="argon10_cluster_test_") as tmp_str:
@@ -214,8 +251,8 @@ class TestDistributedCluster(unittest.TestCase):
                         else:
                             self.fail(f"Unexpected propose status {sc}: {resp}")
 
-                self.assertEqual(len(accepted_ids), 9, f"Expected 9 unique accepted, got {len(accepted_ids)}")
-                self.assertEqual(rejected_409, 13, f"Expected 13 duplicate 409 rejections, got {rejected_409}")
+                self.assertEqual(len(accepted_ids), 10, f"Expected 10 unique accepted, got {len(accepted_ids)}")
+                self.assertEqual(rejected_409, 14, f"Expected 14 duplicate 409 rejections, got {rejected_409}")
 
                 # --- Phase 2: Zombie Lease Expiry & Monotonic Fencing-Token Safety ---
                 zombie_client = clients[0]
@@ -286,7 +323,7 @@ class TestDistributedCluster(unittest.TestCase):
                         all_runs.extend(fut.result())
 
                 completed_runs = [r for r in all_runs if r["action"] == "COMPLETED"]
-                self.assertEqual(len(completed_runs), 8, f"Expected 8 remaining completed runs, got {len(completed_runs)}")
+                self.assertEqual(len(completed_runs), 9, f"Expected 9 remaining completed runs, got {len(completed_runs)}")
 
                 # --- Phase 5: Ledger Tamper Injection & Exact Neighbor XOR Parity Self-Heal ---
                 heal_report = clients[0].verify_or_heal_ledger(inject_tamper_idx=3, auto_heal=True)
@@ -297,10 +334,10 @@ class TestDistributedCluster(unittest.TestCase):
                 self.assertTrue(heal_report["after_report"]["chain_valid"])
 
                 final_state = clients[0].get_state(event_limit=80)
-                self.assertEqual(final_state["summary"]["queue_counts"]["VERIFIED"], 9)
+                self.assertEqual(final_state["summary"]["queue_counts"]["VERIFIED"], 10)
                 self.assertEqual(final_state["summary"]["queue_counts"]["QUEUED"], 0)
                 self.assertEqual(final_state["summary"]["queue_counts"]["LEASED"], 0)
-                self.assertEqual(final_state["summary"]["rejected_duplicates_total"], 13)
+                self.assertEqual(final_state["summary"]["rejected_duplicates_total"], 14)
                 self.assertEqual(final_state["summary"]["team_seats_online"], 4)
                 self.assertEqual(final_state["summary"]["workers_online"], 8)
                 self.assertEqual(final_state["summary"]["workers_outdated"], 0)
@@ -317,6 +354,19 @@ class TestDistributedCluster(unittest.TestCase):
                 self.assertTrue(sr["sl6z_all_exact_zero"])
                 self.assertTrue(sr["sub_fp64_exact_q_grad_nonzero"])
                 self.assertTrue(sr["sub_fp64_float64_grad_collapsed"])
+
+                # Check APU Memoryless Gate-Grafted Infinite-Context Rice-Bypass job!
+                apu_jobs = [e for e in final_state["experiments"] if e["experiment_kind"] == "apu_infinite_pattern_cert"]
+                self.assertEqual(len(apu_jobs), 1)
+                ar = apu_jobs[0]["result"]
+                self.assertEqual(ar["verdict"], "INFINITE_CONTEXT_PATTERN_CERTIFIED")
+                self.assertTrue(ar["certified_infinite_family"])
+                self.assertEqual(ar["out_of_sample_exact_zero_hits"], 64)
+                self.assertEqual(ar["B_in"], 267)
+                self.assertEqual(ar["B_out_per_component"], 175)
+                self.assertEqual(ar["S_persist_registers"], 0)
+                self.assertTrue(ar["cofactor_witness_verified"])
+                self.assertTrue(ar["hidden_state_cheat_blocked"])
 
                 # Check Tier-1 Gap-Closer Grassmannian polish results!
                 gr_jobs = [e for e in final_state["experiments"] if e["experiment_kind"] == "grassmann_cfm_polish"]

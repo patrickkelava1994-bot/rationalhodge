@@ -667,6 +667,336 @@ class TestArgon10Package(unittest.TestCase):
         self.assertEqual(hlt["verdict"], "DECIDED_HALTED")
         self.assertEqual(hlt["steps"], 6)
 
+    def test_apu_enforces_memoryless_invariance_and_catches_hidden_state_cheat(self) -> None:
+        from argon10_manifold import (
+            APUViolationError,
+            AccessProtectionUnitEnvelope,
+            GraftedGateValue,
+        )
+
+        # Honest memoryless transducer passes
+        def honest(xs):
+            t = xs[0]
+            return (t * t + GraftedGateValue.const(1),)
+
+        apu_ok = AccessProtectionUnitEnvelope(honest, max_gates=64, expected_b_in=1, expected_b_out=1)
+        out = apu_ok.assert_memoryless_invariance((GraftedGateValue.param(3),), distractor_input=(GraftedGateValue.param(9),))
+        self.assertEqual(out[0].val, 10)
+
+        # Cheating stateful transducer accumulates hidden call count -> MUST be blocked!
+        hidden = {"calls": 0}
+
+        def cheater(xs):
+            hidden["calls"] += 1
+            return (xs[0] + GraftedGateValue.const(hidden["calls"]),)
+
+        apu_bad = AccessProtectionUnitEnvelope(cheater, max_gates=64, expected_b_in=1, expected_b_out=1)
+        with self.assertRaises(APUViolationError) as ctx:
+            apu_bad.assert_memoryless_invariance((GraftedGateValue.param(3),))
+        self.assertEqual(ctx.exception.reason_code, "HIDDEN_PERSISTENT_MEMORY_DETECTED")
+
+    def test_apu_sos_denominator_guard_prevents_pole_blowup_and_blocks_unsafe_div(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            APUViolationError,
+            AccessProtectionUnitEnvelope,
+            GraftedGateValue,
+        )
+
+        def sos_fn(xs):
+            t = xs[0]
+            return (GraftedGateValue.pade_sos_div(t * t + 3, [t, t - 1]),)
+
+        apu_sos = AccessProtectionUnitEnvelope(sos_fn, max_gates=64, require_pole_free_sos=True)
+        for sample in [Fraction(-1000, 3), Fraction(0), Fraction(1, 2), Fraction(9999, 7)]:
+            y = apu_sos.execute((GraftedGateValue.param(sample),))[0]
+            self.assertTrue(y.pole_free_sos)
+            # |N / (1 + Q^2)| <= |N| everywhere on Q
+            self.assertLessEqual(abs(y.val), abs(sample * sample + 3))
+
+        def unsafe_fn(xs):
+            t = xs[0]
+            return (GraftedGateValue.unsafe_raw_div(t + 1, t - 5),)
+
+        apu_unsafe = AccessProtectionUnitEnvelope(unsafe_fn, max_gates=64, require_pole_free_sos=True)
+        with self.assertRaises(APUViolationError) as ctx:
+            apu_unsafe.execute((GraftedGateValue.param(2),))
+        self.assertEqual(ctx.exception.reason_code, "POTENTIAL_POLE_BLOWUP")
+
+    def test_gate_grafted_shadow_certifies_infinite_rational_family_from_D_plus_1_samples(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            AccessProtectionUnitEnvelope,
+            GraftedGateValue,
+            InfiniteContextPatternCertifier,
+        )
+
+        # Learned memoryless Padé-SOS transducer computing y(t) = (t^2 + 2t + 3) / (1 + t^2)
+        def learned_transducer(xs):
+            t = xs[0]
+            num = t * t + 2 * t + 3
+            return (GraftedGateValue.pade_sos_div(num, [t]),)
+
+        def input_family(t_param):
+            return (t_param,)
+
+        # Algebraic identity residual: y(t) * (1 + t^2) - (t^2 + 2t + 3) == 0 for ALL t in Q
+        def residual_fn(xs, ys):
+            t = xs[0]
+            y = ys[0]
+            denom = 1 + t * t
+            return y * denom - (t * t + 2 * t + 3)
+
+        apu = AccessProtectionUnitEnvelope(learned_transducer, max_gates=256, expected_b_in=1, expected_b_out=1)
+        cert = InfiniteContextPatternCertifier.certify_1d_rational_family(
+            apu,
+            input_family,
+            residual_fn,
+            input_deg_t=1,
+        )
+        self.assertEqual(cert["verdict"], "INFINITE_CONTEXT_PATTERN_CERTIFIED")
+        self.assertTrue(cert["certified_infinite_family"])
+        self.assertEqual(cert["samples_required_and_checked"], cert["D_graft"] + 1)
+
+        # Stress-check 200 out-of-sample extreme rationals (huge, tiny, negative)
+        out_of_sample_ts = [Fraction((k * 997) - 50000, (k % 37) + 1) for k in range(1, 200)] + [
+            Fraction(99991, 37)
+        ]
+        self.assertEqual(len(out_of_sample_ts), 200)
+        for t_ext in out_of_sample_ts:
+            in_k = input_family(GraftedGateValue.param(t_ext, deg_t=1))
+            out_k = apu.execute(in_k)
+            res_k = residual_fn(in_k, out_k)
+            self.assertEqual(res_k.val, Fraction(0))
+
+    def test_gate_grafted_certifier_catches_pattern_deviation_and_branch_flip(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            AccessProtectionUnitEnvelope,
+            GraftedGateValue,
+            InfiniteContextPatternCertifier,
+            RationalInterval,
+        )
+
+        # Case A: Hidden pattern deviation vanishing at t=0,1,2,3 but nonzero at t=4!
+        # Residual degree is D_graft = 4, so D_graft + 1 = 5 samples MUST catch it!
+        def sneaky_residual(xs, ys):
+            t = xs[0]
+            defect = t * (t - 1) * (t - 2) * (t - 3)
+            return ys[0] - (t * t) + defect
+
+        apu_sq = AccessProtectionUnitEnvelope(lambda xs: (xs[0] * xs[0],), max_gates=64)
+        rep_dev = InfiniteContextPatternCertifier.certify_1d_rational_family(
+            apu_sq,
+            lambda t: (t,),
+            sneaky_residual,
+            input_deg_t=1,
+        )
+        self.assertEqual(rep_dev["verdict"], "REFUTED_PATTERN_DEVIATION")
+        self.assertFalse(rep_dev["certified_infinite_family"])
+        self.assertEqual(rep_dev["witness_t"], "4")
+
+        # Case B: Threshold branch crossing inside context_interval [0, 2] MUST be caught!
+        def gated_fn(xs):
+            t = xs[0]
+            g = GraftedGateValue.guarded_threshold_gate(t, threshold=Fraction(1), hi_val=1, lo_val=0)
+            return (g,)
+
+        apu_gate = AccessProtectionUnitEnvelope(gated_fn, max_gates=64)
+        rep_flip = InfiniteContextPatternCertifier.certify_1d_rational_family(
+            apu_gate,
+            lambda t: (t,),
+            lambda xs, ys: ys[0] - 1,
+            input_deg_t=1,
+            context_interval=(Fraction(0), Fraction(2)),
+            family_interval_fn=lambda iv: not (iv - RationalInterval(1)).contains_zero(),
+        )
+        self.assertEqual(rep_flip["verdict"], "REFUTED_BRANCH_FLIP")
+        self.assertFalse(rep_flip["certified_infinite_family"])
+
+    def test_forced_output_hilbert_burch_cofactor_bandwidth_267_to_175m_exact_q(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            HODGE_TRANSDUCTION_BANDWIDTH_SPEC,
+            compute_hilbert_burch_2x4_minors_exact_q,
+            verify_forced_output_cofactor_memory_exact_q,
+        )
+        from argon10_manifold.apu_transducer import _MUL_2_2
+
+        self.assertEqual(HODGE_TRANSDUCTION_BANDWIDTH_SPEC["B_in_total_q_registers"], 267)
+        self.assertEqual(HODGE_TRANSDUCTION_BANDWIDTH_SPEC["B_out_per_component_q_registers"], 175)
+        self.assertEqual(HODGE_TRANSDUCTION_BANDWIDTH_SPEC["S_persist_internal_state_registers"], 0)
+
+        # Concrete full-P^5 2x4 linear Hilbert-Burch matrix M (48 registers)
+        # [ z0  z1  z2  z3 ]
+        # [ z1  z2  z4  z5 ]
+        M_48 = [Fraction(0)] * 48
+        entries = [
+            (0, 0, 0, 1), (0, 1, 1, 1), (0, 2, 2, 1), (0, 3, 3, 1),
+            (1, 0, 1, 1), (1, 1, 2, 1), (1, 2, 4, 1), (1, 3, 5, 1),
+        ]
+        for r, c, v, val in entries:
+            M_48[(r * 4 + c) * 6 + v] = Fraction(val)
+
+        minors = compute_hilbert_burch_2x4_minors_exact_q(M_48)
+        self.assertEqual(len(minors), 6)
+
+        # Build explicit forced-output degree-2 cofactors Lambda_126 (6 x 21)
+        Lambda_126 = [Fraction(0)] * 126
+        for k in range(6):
+            Lambda_126[k * 21 + ((k * 3) % 21)] = Fraction(k + 1, 2 if k % 2 == 0 else 1)
+
+        # Construct G_126 = sum_{k=0}^5 Lambda_k * Delta_k(M) in S^4(Q^6)
+        G_126 = [Fraction(0)] * 126
+        for k in range(6):
+            for i in range(21):
+                li = Lambda_126[k * 21 + i]
+                if li == 0:
+                    continue
+                for j in range(21):
+                    dj = minors[k][j]
+                    if dj != 0:
+                        G_126[_MUL_2_2[i][j]] += li * dj
+
+        ver = verify_forced_output_cofactor_memory_exact_q(
+            G_126,
+            [{"M_48": M_48, "Lambda_126": Lambda_126, "alpha": Fraction(3, 5)}],
+        )
+        self.assertTrue(ver["verified"])
+        self.assertEqual(ver["B_in_expected"], 267)
+        self.assertEqual(ver["B_out_used"], 175)
+        self.assertEqual(ver["S_persist_registers"], 0)
+        self.assertEqual(ver["component_reports"][0]["exact_q_monomials_matched"], 126)
+
+        # Single-register tamper in cofactor memory MUST be caught immediately!
+        Lambda_bad = list(Lambda_126)
+        Lambda_bad[0] += Fraction(1, 1000000)
+        ver_bad = verify_forced_output_cofactor_memory_exact_q(
+            G_126,
+            [{"M_48": M_48, "Lambda_126": Lambda_bad, "alpha": Fraction(3, 5)}],
+        )
+        self.assertFalse(ver_bad["verified"])
+
+    def test_quartic_artinian_729_poincare_spectrum_matches_combinatorial_identities(self) -> None:
+        from argon10_manifold import (
+            HODGE_TRANSDUCTION_BANDWIDTH_SPEC,
+            QUARTIC_ARTINIAN_729_SPECTRUM,
+            projective_degree_carrier_dim,
+        )
+
+        # Expand (1 + t + t^2)^6 explicitly
+        poly = [1]
+        for _ in range(6):
+            nxt = [0] * (len(poly) + 2)
+            for i, c in enumerate(poly):
+                nxt[i] += c
+                nxt[i + 1] += c
+                nxt[i + 2] += c
+            poly = nxt
+        spec = QUARTIC_ARTINIAN_729_SPECTRUM["graded_dims"]
+        self.assertEqual(tuple(poly), spec)
+        self.assertEqual(sum(spec), 729)
+        self.assertEqual(sum(spec), 3**6)
+        self.assertEqual(spec, tuple(reversed(spec)))
+        self.assertEqual(spec[6], 141)
+        self.assertEqual(projective_degree_carrier_dim(5, 2), 21)
+        self.assertEqual(projective_degree_carrier_dim(5, 3), 56)
+        self.assertEqual(projective_degree_carrier_dim(5, 4), 126)
+        self.assertEqual(
+            projective_degree_carrier_dim(5, 4) + spec[6],
+            HODGE_TRANSDUCTION_BANDWIDTH_SPEC["B_in_total_q_registers"],
+        )
+
+    def test_depth_subspace_saturation_detects_exact_krylov_plateau_over_q(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import CombinatorialRedundancyAnalyzer
+
+        # Operator in Q^6 whose orbit starting from e0 has minimal polynomial degree 3
+        # (cycles on coordinates 0->1->2->0 while leaving 3,4,5 untouched!)
+        def step(v):
+            return [v[2], v[0] + v[1], v[1], v[3], v[4], v[5]]
+
+        v = [Fraction(1), Fraction(0), Fraction(0), Fraction(0), Fraction(0), Fraction(0)]
+        layers = []
+        for _ in range(10):
+            layers.append([v])
+            v = step(v)
+
+        rep = CombinatorialRedundancyAnalyzer.detect_depth_subspace_saturation_exact_q(layers)
+        self.assertEqual(rep["delta_info_ranks"], [1, 1, 1, 0, 0, 0, 0, 0, 0, 0])
+        self.assertEqual(rep["final_rank"], 3)
+        self.assertEqual(rep["L_star"], 2)
+        self.assertEqual(rep["redundant_depths"], [3, 4, 5, 6, 7, 8, 9])
+        self.assertTrue(rep["is_saturated_after_L_star"])
+        self.assertLessEqual(rep["L_star"], rep["theoretical_max_steps"])
+
+    def test_width_jacobian_redundancy_detects_nonlinear_syzygies_beyond_B_in(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import CombinatorialRedundancyAnalyzer
+
+        # Nonlinear rational transformer layer mapping B_in = 3 -> M = 7 heads
+        def layer_sym(xs):
+            x0, x1, x2 = xs
+            u0 = x0 * x0 + x1
+            u1 = (x1 * x2) / (1 + x0 * x0)
+            u2 = x0 + 2 * x2
+            return [u0, u1, u2, u0 + u1, u0 * u2, 2 * u1 - u2, u0 + u1 + u2]
+
+        probe = [Fraction(2, 1), Fraction(3, 1), Fraction(5, 1)]
+        rep = CombinatorialRedundancyAnalyzer.detect_width_jacobian_redundancy_exact_q(layer_sym, probe)
+        self.assertEqual(rep["B_in"], 3)
+        self.assertEqual(rep["width_M"], 7)
+        self.assertEqual(rep["algebraic_rank_r"], 3)
+        self.assertEqual(rep["redundancy_dim"], 4)
+        self.assertTrue(rep["has_forced_redundancy"])
+        self.assertTrue(rep["all_syzygies_exact_zero"])
+        self.assertEqual(len(rep["exact_q_syzygy_nullvectors"]), 4)
+
+        # Verify every syzygy vector c annihilates J^T c == 0/1 identically in exact Q
+        J = rep["exact_q_jacobian"]
+        for c in rep["exact_q_syzygy_nullvectors"]:
+            self.assertTrue(any(ci != 0 for ci in c))
+            for j in range(3):
+                dot = sum(J[i][j] * c[i] for i in range(7))
+                self.assertEqual(dot, Fraction(0))
+
+    def test_prune_apu_transducer_compresses_redundant_heads_with_zero_rank_loss(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            AccessProtectionUnitEnvelope,
+            CombinatorialRedundancyAnalyzer,
+            GraftedGateValue,
+        )
+
+        def layer_sym(xs):
+            x0, x1, x2 = xs
+            u0 = x0 * x0 + x1
+            u1 = (x1 * x2) / (1 + x0 * x0)
+            u2 = x0 + 2 * x2
+            return [u0, u1, u2, u0 + u1, u0 * u2, 2 * u1 - u2, u0 + u1 + u2]
+
+        def layer_apu(xs):
+            x0, x1, x2 = xs
+            u0 = x0 * x0 + x1
+            u1 = GraftedGateValue.pade_sos_div(x1 * x2, [x0])
+            u2 = x0 + 2 * x2
+            return (u0, u1, u2, u0 + u1, u0 * u2, 2 * u1 - u2, u0 + u1 + u2)
+
+        apu = AccessProtectionUnitEnvelope(layer_apu, max_gates=512, expected_b_in=3, expected_b_out=7)
+        probe = [Fraction(2, 1), Fraction(3, 1), Fraction(5, 1)]
+        pruned = CombinatorialRedundancyAnalyzer.prune_apu_transducer_redundant_channels(apu, layer_sym, probe)
+        self.assertEqual(pruned["original_width"], 7)
+        self.assertEqual(pruned["pruned_width"], 3)
+        self.assertEqual(pruned["preserved_rank"], 3)
+        self.assertEqual(len(pruned["pruned_redundant_channels"]), 4)
+        self.assertTrue(pruned["all_syzygies_exact_zero"])
+        self.assertGreater(pruned["compression_ratio"], 2.0)
+
+        # Confirm pruned APU preserves memoryless invariance and pole-free SOS guarantee
+        out = pruned["pruned_apu"].execute(tuple(GraftedGateValue.param(x) for x in probe))
+        self.assertEqual(len(out), 3)
+        self.assertTrue(all(g.pole_free_sos for g in out))
+
 
 if __name__ == "__main__":
     unittest.main()

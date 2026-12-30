@@ -25,6 +25,7 @@ ALLOWED_EXPERIMENT_KINDS = frozenset(
         "oblique_composite_deflation",
         "zero_oracle_wasm_cert",
         "symbolic_rational_pathfinder",
+        "apu_infinite_pattern_cert",
         "custom_hodge_probe",
     }
 )
