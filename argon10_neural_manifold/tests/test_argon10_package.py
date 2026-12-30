@@ -1440,6 +1440,23 @@ class TestArgon10Package(unittest.TestCase):
         self.assertGreater(scan["realizable_count"], 90)
         self.assertEqual(scan["bucket_counts"]["canonical_anchor"], 5)
 
+    def test_universal_finite_floor_closure_all_six_and_115(self) -> None:
+        from argon10_manifold import Argon10AntithesisAccretionTM
+
+        tm = Argon10AntithesisAccretionTM(c0_castelnuovo=27, seed=42)
+        for d0, s0, exp_delta in [
+            (1, 1, 3), (0, 1, 4), (2, 2, 4), (1, 2, 7),
+            (0, 2, 8), (2, 3, 8), (1, 3, 11), (0, 3, 12), (2, 4, 12),
+            (1, 29, 115),
+        ]:
+            rec = tm.reconstruct_from_cohomology(d0=d0, s0=s0, max_hops=12)
+            self.assertEqual(rec["delta0"], exp_delta)
+            self.assertTrue(rec["reached_canonical_anchor"], f"Failed anchor for Δ={exp_delta}")
+            self.assertTrue(rec["exact_reconstruction_ok"], f"Failed exact inverse for ({d0},{s0})")
+            self.assertTrue(rec["tape"]["all_gram_pd"])
+            self.assertTrue(rec["tape"]["all_involution_exact"])
+            self.assertTrue(rec["tape"]["all_lll_unimodular"])
+
 
 if __name__ == "__main__":
     unittest.main()

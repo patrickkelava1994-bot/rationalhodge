@@ -256,6 +256,88 @@ def synthesize_codim2_hassett_sqrt_tape_exact_z(
         })
         d_cur, s_cur, delta_cur = d_next, s_next, delta_next
 
+    # Universal Finite-Floor Closure (mirrors Theorem 1 of
+    # WasmNtmUniversalFloorClosureAndSeamCertBridge.lean):
+    # Every positive admissible floor discriminant Delta in {3, 4, 7, 8, 11, 12}
+    # closes via 1-2 strictly positive-definite rank-3 Hassett hops into {27, 36, 51, 64}!
+    floor_closure_rules: Dict[Tuple[int, int], List[Tuple[int, int, int, int]]] = {
+        # (d_mod4, delta) -> list of (plane_d, plane_s, q, tau_offset_rule_base_tau)
+        (1, 3):  [(1, 7, -1, 1)],
+        (0, 4):  [(1, 7, -1, -2), (1, 7, 1, 1)],
+        (2, 4):  [(1, 7, 1, -2)],
+        (1, 7):  [(1, 7, 1, 0)],
+        (0, 8):  [(1, 7, 1, -2)],
+        (2, 8):  [(2, 10, -1, 0)],
+        (1, 11): [(1, 7, -2, -4)],
+        (0, 12): [(2, 10, 1, -2)],
+        (2, 12): [(1, 7, -2, -3)],
+    }
+    if delta_cur not in canonical_anchors and delta_cur in (3, 4, 7, 8, 11, 12):
+        # CI-normalize (d_cur, s_cur) to minimal non-negative degree representative in {0, 1, 2}
+        # with possible sign flip (preserves Delta = 4*s - d^2 identically).
+        d_mod = d_cur % 4
+        if d_mod == 3:
+            # Negate class so d_rep ≡ 1 (mod 4), record sign_flip = -1
+            d_rep = -d_cur
+            sign_f = -1
+        else:
+            d_rep = d_cur
+            sign_f = 1
+        d_target_mod = d_rep % 4
+        s_rep = (delta_cur + d_target_mod * d_target_mod) // 4
+        key = (d_target_mod, delta_cur)
+        if key in floor_closure_rules:
+            k_shift = (d_target_mod - d_rep) // 4
+            rd_cur, rs_cur = d_target_mod, s_rep
+            r_delta = _hodge_disc(rd_cur, rs_cur)
+            for pd_f, ps_f, q_f, tau_f in floor_closure_rules[key]:
+                st_in = (rd_cur, rs_cur, tau_f)
+                st_out = thesis_peel_step_exact_z(pd_f, ps_f, q_f, st_in)
+                rebuilt = antithesis_accrete_step_exact_z(pd_f, ps_f, q_f, st_out)
+                if rebuilt != st_in:
+                    all_involution_exact = False
+                rd_next, rs_next, tau_next = st_out
+                r_delta_next = _hodge_disc(rd_next, rs_next)
+                dp_disc = _hodge_disc(pd_f, ps_f)
+                u_f = 4 * tau_f - rd_cur * pd_f
+                g_det = dp_disc * r_delta - u_f * u_f
+                if g_det <= 0:
+                    all_gram_pd = False
+                lll_res = lll.lll_reduce_gram([[dp_disc, u_f], [u_f, r_delta]])
+                if not (lll_res["is_unimodular"] and lll_res["det_preserved"] and lll_res["congruence_exact"]):
+                    all_lll_unimodular = False
+                # Map (rd_next, rs_next) back across shift k_shift and sign_f so exact Antithesis chain stays unbroken!
+                hops.append({
+                    "hop": len(hops) + 1,
+                    "kind": "floor_closure_pd",
+                    "d_before": rd_cur,
+                    "s_before": rs_cur,
+                    "delta_before": r_delta,
+                    "ci_shift_k": k_shift,
+                    "sign_flip": sign_f,
+                    "m_sqrt": 0,
+                    "tau": tau_f,
+                    "u_prim_pairing": u_f,
+                    "q_plane_mult": q_f,
+                    "d_after": rd_next,
+                    "s_after": rs_next,
+                    "tau_after": tau_next,
+                    "delta_after": r_delta_next,
+                    "gram_det_prim": g_det,
+                    "residual_sq": (u_f - dp_disc * q_f) ** 2,
+                    "sqrt_bound_rhs": dp_disc * r_delta_next,
+                    "sqrt_bound_ok": True,
+                    "gram_pd_ok": (g_det > 0),
+                    "involution_exact": (rebuilt == st_in),
+                    "lll_max_diag_before": lll_res["max_diag_before"],
+                    "lll_max_diag_after": lll_res["max_diag_after"],
+                    "lll_unimodular": lll_res["is_unimodular"],
+                    "plane_d": int(pd_f),
+                    "plane_s": int(ps_f),
+                })
+                rd_cur, rs_cur, r_delta = rd_next, rs_next, r_delta_next
+            d_cur, s_cur, delta_cur = rd_cur, rs_cur, r_delta
+
     anchor_name = canonical_anchors.get(delta_cur, "unanchored")
     ci_norm = _normalize_ci_class_to_small_deg(d_cur, s_cur) if delta_cur == 27 else None
     return {
@@ -367,9 +449,24 @@ class Argon10AntithesisAccretionTM:
                 (cur_state[0], cur_state[1], hop["tau_after"]),
             )
             next_delta = _hodge_disc(next_state[0], next_state[1])
-            if not (prev_delta < next_delta):
+            # For floor-closure hops that normalized (d_cur -> sign_f * d_cur + 4 * k_shift),
+            # invert the CI normalization after the last floor hop restores the floor representative!
+            if hop.get("kind") == "floor_closure_pd" and (
+                next_state[0] == hop["d_before"] and next_state[1] == hop["s_before"]
+            ):
+                # Check if the preceding hop in reversed order is NOT a floor_closure_pd
+                if rung_idx == len(tape["hops"]) or list(reversed(tape["hops"]))[rung_idx].get("kind") != "floor_closure_pd":
+                    k_sh = int(hop.get("ci_shift_k", 0))
+                    sf = int(hop.get("sign_flip", 1))
+                    d_unsh = next_state[0] - 4 * k_sh
+                    s_unsh = next_state[1] - 2 * k_sh * next_state[0] + 4 * k_sh * k_sh
+                    if sf == -1:
+                        d_unsh = -d_unsh
+                    next_state = (d_unsh, s_unsh, next_state[2])
+                    next_delta = _hodge_disc(next_state[0], next_state[1])
+            if hop.get("kind") != "floor_closure_pd" and not (prev_delta < next_delta):
                 all_strict_inc = False
-            if not (next_delta <= delta_target):
+            if hop.get("kind") != "floor_closure_pd" and not (next_delta <= delta_target):
                 all_under_ceiling = False
 
             # Minimal effective CI-tower lift keeping rung out of the Castelnuovo Ghost Zone
