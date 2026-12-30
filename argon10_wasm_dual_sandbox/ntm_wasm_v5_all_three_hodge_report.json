@@ -1,0 +1,33 @@
+{
+  "campaign": "dual_wasm_ntm_v5_all_three_frontier_batch",
+  "elapsed_sec": 183.425,
+  "l1_wasm_bytes": 2319,
+  "l2_wasm_bytes": 9952,
+  "B_total_bits": 98232,
+  "commit_sha256": "b51560021857ab758d1482b196fd3d651dc8d0faa39e911e9355eec90c82a3fa",
+  "item1_macroscopic_and_wall_guard": {
+    "families_tested": 18,
+    "nodes_verified_exact_Q": "54/54",
+    "all_order_affine_Qzt_verified": "18/18",
+    "singular_walls_rejected": "6/6"
+  },
+  "item2_multihop_p4_higher_degree": {
+    "dP5_conic_seam_d4_Delta48_Q": "16/16",
+    "T3_cubic_scroll_d3_Delta51_Q": "10/10",
+    "point_pinch_0d_rejected": "6/6"
+  },
+  "item3_out_of_core_beyond_4gib_stream": {
+    "primes_bit_exact_verified": "5/5",
+    "tiles_streamed_per_prime": 1048580,
+    "virtual_bytes_streamed": 4294983680,
+    "exceeds_4gib_ceiling": true,
+    "static_pages_used": 24,
+    "extra_pages_grown": 0
+  },
+  "anti_oracle_pigeonhole": {
+    "total_exact_Q_certs": 80,
+    "raw_nonzero_ints": 9367,
+    "zlib_compressed_witness_bits": 136464,
+    "anti_oracle_ratio": 1.389
+  }
+}
