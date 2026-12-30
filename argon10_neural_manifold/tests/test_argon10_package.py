@@ -1362,6 +1362,84 @@ class TestArgon10Package(unittest.TestCase):
             {"P2_plane": 13, "Q2_quadric": 8, "S12_cubic_scroll": 8, "S22_quartic_scroll": 7},
         )
 
+    def test_thesis_antithesis_exact_bijective_involution_z3(self) -> None:
+        from argon10_manifold import antithesis_accrete_step_exact_z, thesis_peel_step_exact_z
+
+        for st in ((1, 250001, 1299), (-191, 9233, -21), (17, 500, 42)):
+            for q in (-7, -1, 4, 192):
+                peeled = thesis_peel_step_exact_z(1, 7, q, st)
+                self.assertEqual(antithesis_accrete_step_exact_z(1, 7, q, peeled), st)
+                accreted = antithesis_accrete_step_exact_z(1, 7, q, st)
+                self.assertEqual(thesis_peel_step_exact_z(1, 7, q, accreted), st)
+
+    def test_rank2_quantization_and_castelnuovo_ghost_zone(self) -> None:
+        from argon10_manifold import quantize_rank2_hodge_lattice_cone
+
+        res = quantize_rank2_hodge_lattice_cone(d0=1, s0=250001, c0_castelnuovo=27, a_range=(-2, 6), b_range=(-2, 2))
+        self.assertEqual(res["delta0"], 1000003)
+        self.assertTrue(res["quantization_exact"])
+        self.assertEqual(res["intermediate_delta_violations"], 0)
+        self.assertGreater(res["ghost_zone_count"], 0)
+        for pt in res["points"]:
+            if pt["in_castelnuovo_ghost_zone"]:
+                self.assertGreaterEqual(pt["k_min_ci_lift"], 1)
+                self.assertGreaterEqual(
+                    27 * pt["deg_after_ci_lift"] ** 2,
+                    pt["delta"],
+                )
+
+    def test_codim2_hassett_sqrt_tape_million_orphan(self) -> None:
+        from argon10_manifold import synthesize_codim2_hassett_sqrt_tape_exact_z
+
+        tape = synthesize_codim2_hassett_sqrt_tape_exact_z(d0=1, s0=250001, max_hops=12)
+        self.assertEqual(tape["delta0"], 1000003)
+        self.assertEqual(tape["hop_count"], 2)
+        self.assertEqual(tape["anchor_name"], "P2_plane")
+        self.assertEqual(tape["final_delta"], 27)
+        self.assertTrue(tape["reached_canonical_anchor"])
+        self.assertTrue(tape["all_gram_pd"])
+        self.assertTrue(tape["all_involution_exact"])
+        self.assertTrue(tape["all_sqrt_bound_ok"])
+        self.assertTrue(tape["all_lll_unimodular"])
+        self.assertEqual(tape["hops"][0]["delta_after"], 451)
+        self.assertEqual(tape["hops"][0]["q_plane_mult"], 192)
+        self.assertEqual(tape["hops"][1]["delta_after"], 27)
+        self.assertEqual(tape["hops"][1]["q_plane_mult"], 4)
+
+    def test_argon10_antithesis_accretion_tm_reconstructs_million_orphan(self) -> None:
+        from argon10_manifold import Argon10AntithesisAccretionTM
+
+        tm = Argon10AntithesisAccretionTM(c0_castelnuovo=27, seed=42)
+        rec = tm.reconstruct_from_cohomology(d0=1, s0=250001, max_hops=12)
+        self.assertTrue(rec["exact_reconstruction_ok"])
+        self.assertTrue(rec["strict_delta_accretion_halted"])
+        self.assertEqual(rec["hop_count"], 2)
+        self.assertEqual(rec["accretion_trace"][0]["delta"], 27)
+        self.assertEqual(rec["accretion_trace"][1]["delta"], 451)
+        self.assertEqual(rec["accretion_trace"][2]["delta"], 1000003)
+        self.assertGreaterEqual(rec["max_ghost_k_lift"], 1)
+        self.assertGreaterEqual(rec["max_min_seam_carrier_e"], 7)
+
+    def test_point_pinch_vs_curve_seam_macaulay_exact_q_and_carrier_scan(self) -> None:
+        from argon10_manifold import (
+            scan_hassett_k3_vs_orphan_carrier_growth,
+            verify_point_pinch_vs_curve_seam_macaulay_exact_q,
+        )
+
+        seam = verify_point_pinch_vs_curve_seam_macaulay_exact_q()
+        self.assertTrue(seam["certified_ok"])
+        self.assertEqual(seam["point_pinch"]["depth"], 1)
+        self.assertEqual(seam["point_pinch"]["cm_defect"], 1)
+        self.assertFalse(seam["point_pinch"]["is_cohen_macaulay"])
+        self.assertEqual(seam["curve_seam"]["depth"], 2)
+        self.assertEqual(seam["curve_seam"]["cm_defect"], 0)
+        self.assertTrue(seam["curve_seam"]["is_cohen_macaulay"])
+        self.assertTrue(seam["curve_seam"]["smoothing_jacobian_all_rank2"])
+
+        scan = scan_hassett_k3_vs_orphan_carrier_growth(max_delta=200, c0_castelnuovo=27)
+        self.assertGreater(scan["realizable_count"], 90)
+        self.assertEqual(scan["bucket_counts"]["canonical_anchor"], 5)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -82,6 +82,15 @@ from .gorenstein_lll_descent import (
     scan_non_overlap_spiral_union_regimes,
     verify_non_ci_determinantal_colon_link_exact_q,
 )
+from .rank2_hassett_seam import (
+    Argon10AntithesisAccretionTM,
+    antithesis_accrete_step_exact_z,
+    quantize_rank2_hodge_lattice_cone,
+    scan_hassett_k3_vs_orphan_carrier_growth,
+    synthesize_codim2_hassett_sqrt_tape_exact_z,
+    thesis_peel_step_exact_z,
+    verify_point_pinch_vs_curve_seam_macaulay_exact_q,
+)
 from .moe_optimizer import (
     CL33_SIGNATURE,
     CertifiedHybridManifoldOptimizer,
@@ -222,6 +231,13 @@ __all__ = [
     "gorenstein_non_ci_link_transition",
     "scan_non_overlap_spiral_union_regimes",
     "verify_non_ci_determinantal_colon_link_exact_q",
+    "Argon10AntithesisAccretionTM",
+    "antithesis_accrete_step_exact_z",
+    "quantize_rank2_hodge_lattice_cone",
+    "scan_hassett_k3_vs_orphan_carrier_growth",
+    "synthesize_codim2_hassett_sqrt_tape_exact_z",
+    "thesis_peel_step_exact_z",
+    "verify_point_pinch_vs_curve_seam_macaulay_exact_q",
     "transfinite_fp",
     "transfinite_oplus_p",
     "select_transfinite_horizon_K_star",

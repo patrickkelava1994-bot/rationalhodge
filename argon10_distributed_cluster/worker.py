@@ -69,6 +69,12 @@ from argon10_manifold.gorenstein_lll_descent import (  # noqa: E402
     scan_non_overlap_spiral_union_regimes,
     verify_non_ci_determinantal_colon_link_exact_q,
 )
+from argon10_manifold.rank2_hassett_seam import (  # noqa: E402
+    Argon10AntithesisAccretionTM,
+    quantize_rank2_hodge_lattice_cone,
+    scan_hassett_k3_vs_orphan_carrier_growth,
+    verify_point_pinch_vs_curve_seam_macaulay_exact_q,
+)
 from argon10_manifold.wasm_plasticity import (  # noqa: E402
     Argon10HodgeRungRouter,
     ConeGuardedPlasticityController,
@@ -752,6 +758,49 @@ class Argon10ExperimentWorker:
             "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         }
 
+    def _exec_rank2_hassett_antithesis_seam(self, experiment: Dict[str, Any], scratch: Path) -> Dict[str, Any]:
+        t0 = time.perf_counter()
+        params = dict(experiment.get("params") or {})
+        d0 = int(params.get("d0", 1))
+        s0 = int(params.get("s0", 250001))
+        c0 = int(params.get("c0_castelnuovo", 27))
+        max_hops = int(params.get("max_hops", 12))
+        seed = int(params.get("seed", 42))
+
+        tm = Argon10AntithesisAccretionTM(c0_castelnuovo=c0, seed=seed)
+        rec = tm.reconstruct_from_cohomology(d0=d0, s0=s0, max_hops=max_hops)
+        quant = quantize_rank2_hodge_lattice_cone(d0=d0, s0=s0, c0_castelnuovo=c0, a_range=(-2, 6), b_range=(-2, 2))
+        seam = verify_point_pinch_vs_curve_seam_macaulay_exact_q()
+        scan = scan_hassett_k3_vs_orphan_carrier_growth(max_delta=int(params.get("max_delta_scan", 400)), c0_castelnuovo=c0)
+
+        return {
+            "kind": "rank2_hassett_antithesis_seam",
+            "d0": rec["d0"],
+            "s0": rec["s0"],
+            "delta0": rec["delta0"],
+            "hop_count": rec["hop_count"],
+            "anchor_name": rec["anchor_name"],
+            "exact_reconstruction_ok": rec["exact_reconstruction_ok"],
+            "strict_delta_accretion_halted": rec["strict_delta_accretion_halted"],
+            "max_ghost_k_lift": rec["max_ghost_k_lift"],
+            "max_min_seam_carrier_e": rec["max_min_seam_carrier_e"],
+            "all_gram_pd": rec["tape"]["all_gram_pd"],
+            "all_involution_exact": rec["tape"]["all_involution_exact"],
+            "all_sqrt_bound_ok": rec["tape"]["all_sqrt_bound_ok"],
+            "all_lll_unimodular": rec["tape"]["all_lll_unimodular"],
+            "quantization_exact": quant["quantization_exact"],
+            "ghost_zone_count": quant["ghost_zone_count"],
+            "d_effective_min": quant["d_effective_min"],
+            "seam_certified_ok": seam["certified_ok"],
+            "pinch_depth": seam["point_pinch"]["depth"],
+            "seam_depth": seam["curve_seam"]["depth"],
+            "seam_jacobian_all_rank2": seam["curve_seam"]["smoothing_jacobian_all_rank2"],
+            "carrier_bucket_counts": scan["bucket_counts"],
+            "accretion_trace": rec["accretion_trace"],
+            "tape_hops": rec["tape"]["hops"],
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
+
     def execute_experiment(self, experiment: Dict[str, Any], scratch: Path) -> Dict[str, Any]:
         kind = str(experiment["experiment_kind"])
         with self._optional_gpu_lock():
@@ -771,6 +820,8 @@ class Argon10ExperimentWorker:
                 return self._exec_signed_liaison_degree_descent(experiment, scratch)
             if kind == "gorenstein_biliaison_lll_descent":
                 return self._exec_gorenstein_biliaison_lll_descent(experiment, scratch)
+            if kind == "rank2_hassett_antithesis_seam":
+                return self._exec_rank2_hassett_antithesis_seam(experiment, scratch)
             return {
                 "kind": kind,
                 "status": "COMPLETED_CUSTOM_PROBE",

@@ -28,6 +28,7 @@ ALLOWED_EXPERIMENT_KINDS = frozenset(
         "apu_infinite_pattern_cert",
         "signed_liaison_degree_descent",
         "gorenstein_biliaison_lll_descent",
+        "rank2_hassett_antithesis_seam",
         "custom_hodge_probe",
     }
 )

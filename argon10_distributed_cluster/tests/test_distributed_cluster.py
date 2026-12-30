@@ -486,6 +486,52 @@ class TestDistributedCluster(unittest.TestCase):
                 srv.shutdown()
                 srv.server_close()
 
+    def test_rank2_hassett_antithesis_seam_worker_end_to_end(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="r2_seam_") as tmp_str:
+            tmp_dir = Path(tmp_str)
+            db = ClusterCoordinatorDB(
+                db_path=tmp_dir / "r2_seam.sqlite",
+                manifest_watcher=CodeManifestWatcher(workspace_root=_WORKSPACE_ROOT),
+                offline_timeout_sec=30.0,
+                strict_code_sync=False,
+            )
+            srv = ClusterHTTPServer(("127.0.0.1", 0), db)
+            th = threading.Thread(target=srv.serve_forever, daemon=True)
+            th.start()
+            try:
+                cl = Argon10ClusterClient(srv.base_url, "pat", "seam-agent-1", device_info="seat-pat")
+                cl.heartbeat()
+                sc, _ = cl.propose_experiment(
+                    {
+                        "experiment_kind": "rank2_hassett_antithesis_seam",
+                        "target_variety": {"name": "X4_rank2_orphan", "poly": "x0^4+x1^4+x2^4+x3^4+x4^4+x5^4", "dimension": 4, "codimension": 2},
+                        "params": {"d0": 1, "s0": 250001, "c0_castelnuovo": 27, "max_hops": 12, "seed": 42},
+                        "title": "Rank-2 non-K3 orphan Δ=1,000,003 Antithesis TM + seam",
+                    }
+                )
+                self.assertEqual(sc, 201)
+                w = Argon10ExperimentWorker(cl, lease_ttl_sec=30.0)
+                run_res = w.run_once()
+                self.assertEqual(run_res["action"], "COMPLETED")
+                out = run_res["result"]
+                self.assertEqual(out["delta0"], 1000003)
+                self.assertEqual(out["hop_count"], 2)
+                self.assertEqual(out["anchor_name"], "P2_plane")
+                self.assertTrue(out["exact_reconstruction_ok"])
+                self.assertTrue(out["strict_delta_accretion_halted"])
+                self.assertTrue(out["all_gram_pd"])
+                self.assertTrue(out["all_involution_exact"])
+                self.assertTrue(out["all_sqrt_bound_ok"])
+                self.assertTrue(out["all_lll_unimodular"])
+                self.assertTrue(out["quantization_exact"])
+                self.assertTrue(out["seam_certified_ok"])
+                self.assertEqual(out["pinch_depth"], 1)
+                self.assertEqual(out["seam_depth"], 2)
+                self.assertTrue(out["seam_jacobian_all_rank2"])
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
 
 if __name__ == "__main__":
     unittest.main()

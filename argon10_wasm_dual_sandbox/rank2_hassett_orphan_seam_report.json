@@ -1,0 +1,280 @@
+{
+  "campaign": "rank2_hassett_antithesis_seam_cluster",
+  "elapsed_sec": 0.711,
+  "jobs_unique_accepted": 12,
+  "duplicates_rejected_409": 4,
+  "jobs_verified": 12,
+  "max_delta_reconstructed": 10000003,
+  "max_hop_count": 2,
+  "all_exact_reconstruction": true,
+  "all_involution_exact": true,
+  "all_gram_pd": true,
+  "all_lll_unimodular": true,
+  "all_quantization_exact": true,
+  "all_seam_certified": true,
+  "jobs_summary": [
+    {
+      "d0": 1,
+      "s0": 29,
+      "delta0": 115,
+      "hop_count": 1,
+      "anchor_name": "finite_floor_delta_3",
+      "max_ghost_k_lift": 1,
+      "max_min_seam_carrier_e": 1,
+      "d_effective_min": 3
+    },
+    {
+      "d0": 1,
+      "s0": 253,
+      "delta0": 1011,
+      "hop_count": 1,
+      "anchor_name": "P2_plane",
+      "max_ghost_k_lift": 2,
+      "max_min_seam_carrier_e": 2,
+      "d_effective_min": 7
+    },
+    {
+      "d0": 1,
+      "s0": 1003,
+      "delta0": 4011,
+      "hop_count": 1,
+      "anchor_name": "S12_scroll",
+      "max_ghost_k_lift": 3,
+      "max_min_seam_carrier_e": 2,
+      "d_effective_min": 13
+    },
+    {
+      "d0": 1,
+      "s0": 2503,
+      "delta0": 10011,
+      "hop_count": 1,
+      "anchor_name": "Q2_quadric",
+      "max_ghost_k_lift": 5,
+      "max_min_seam_carrier_e": 3,
+      "d_effective_min": 20
+    },
+    {
+      "d0": 1,
+      "s0": 10001,
+      "delta0": 40003,
+      "hop_count": 1,
+      "anchor_name": "P2_plane",
+      "max_ghost_k_lift": 10,
+      "max_min_seam_carrier_e": 4,
+      "d_effective_min": 39
+    },
+    {
+      "d0": 1,
+      "s0": 25004,
+      "delta0": 100015,
+      "hop_count": 1,
+      "anchor_name": "Q2_quadric",
+      "max_ghost_k_lift": 15,
+      "max_min_seam_carrier_e": 4,
+      "d_effective_min": 61
+    },
+    {
+      "d0": 1,
+      "s0": 99999,
+      "delta0": 399995,
+      "hop_count": 2,
+      "anchor_name": "Q2_quadric",
+      "max_ghost_k_lift": 32,
+      "max_min_seam_carrier_e": 6,
+      "d_effective_min": 122
+    },
+    {
+      "d0": 1,
+      "s0": 250001,
+      "delta0": 1000003,
+      "hop_count": 2,
+      "anchor_name": "P2_plane",
+      "max_ghost_k_lift": 49,
+      "max_min_seam_carrier_e": 7,
+      "d_effective_min": 193
+    },
+    {
+      "d0": 1,
+      "s0": 499998,
+      "delta0": 1999991,
+      "hop_count": 2,
+      "anchor_name": "Q2_quadric",
+      "max_ghost_k_lift": 70,
+      "max_min_seam_carrier_e": 9,
+      "d_effective_min": 273
+    },
+    {
+      "d0": 1,
+      "s0": 999995,
+      "delta0": 3999979,
+      "hop_count": 2,
+      "anchor_name": "Q2_quadric",
+      "max_ghost_k_lift": 98,
+      "max_min_seam_carrier_e": 10,
+      "d_effective_min": 385
+    },
+    {
+      "d0": 1,
+      "s0": 1749993,
+      "delta0": 6999971,
+      "hop_count": 2,
+      "anchor_name": "P2_plane",
+      "max_ghost_k_lift": 129,
+      "max_min_seam_carrier_e": 12,
+      "d_effective_min": 510
+    },
+    {
+      "d0": 1,
+      "s0": 2500001,
+      "delta0": 10000003,
+      "hop_count": 2,
+      "anchor_name": "P2_plane",
+      "max_ghost_k_lift": 154,
+      "max_min_seam_carrier_e": 13,
+      "d_effective_min": 609
+    }
+  ],
+  "million_orphan_trace": [
+    {
+      "rung": 0,
+      "mode": "anchor_seed",
+      "anchor_name": "P2_plane",
+      "d": -195,
+      "s": 9513,
+      "tau": -49,
+      "delta": 27,
+      "ghost_k_lift": 0,
+      "d_lifted_effective": 195,
+      "min_seam_carrier_e": 1,
+      "argon10_score": 0.0
+    },
+    {
+      "rung": 1,
+      "mode": "antithesis_fuse_P2",
+      "q_fused": 4,
+      "u_prim_coupling": 107,
+      "d": -191,
+      "s": 9233,
+      "tau": -21,
+      "delta": 451,
+      "ghost_k_lift": 49,
+      "d_lifted_effective": 5,
+      "min_seam_carrier_e": 2,
+      "argon10_score": 0.0
+    },
+    {
+      "rung": 2,
+      "mode": "antithesis_fuse_P2",
+      "q_fused": 192,
+      "u_prim_coupling": 5195,
+      "d": 1,
+      "s": 250001,
+      "tau": 1299,
+      "delta": 1000003,
+      "ghost_k_lift": 48,
+      "d_lifted_effective": 193,
+      "min_seam_carrier_e": 7,
+      "argon10_score": 0.0
+    }
+  ],
+  "million_orphan_tape_hops": [
+    {
+      "hop": 1,
+      "d_before": 1,
+      "s_before": 250001,
+      "delta_before": 1000003,
+      "m_sqrt": 5196,
+      "tau": 1299,
+      "u_prim_pairing": 5195,
+      "q_plane_mult": 192,
+      "d_after": -191,
+      "s_after": 9233,
+      "tau_after": -45,
+      "delta_after": 451,
+      "gram_det_prim": 12056,
+      "residual_sq": 121,
+      "sqrt_bound_rhs": 41729,
+      "sqrt_bound_ok": true,
+      "gram_pd_ok": true,
+      "involution_exact": true,
+      "lll_max_diag_before": 1000003,
+      "lll_max_diag_after": 451,
+      "lll_unimodular": true,
+      "plane_d": 1,
+      "plane_s": 7
+    },
+    {
+      "hop": 2,
+      "d_before": -191,
+      "s_before": 9233,
+      "delta_before": 451,
+      "m_sqrt": 110,
+      "tau": -21,
+      "u_prim_pairing": 107,
+      "q_plane_mult": 4,
+      "d_after": -195,
+      "s_after": 9513,
+      "tau_after": -49,
+      "delta_after": 27,
+      "gram_det_prim": 728,
+      "residual_sq": 1,
+      "sqrt_bound_rhs": 1041,
+      "sqrt_bound_ok": true,
+      "gram_pd_ok": true,
+      "involution_exact": true,
+      "lll_max_diag_before": 451,
+      "lll_max_diag_after": 27,
+      "lll_unimodular": true,
+      "plane_d": 1,
+      "plane_s": 7
+    }
+  ],
+  "seam_vs_pinch_cert": {
+    "point_pinch": {
+      "num_generators": 4,
+      "betti_nums": [
+        1,
+        4,
+        4,
+        1
+      ],
+      "betti_euler_zero": true,
+      "pd": 3,
+      "depth": 1,
+      "dim_surface": 2,
+      "cm_defect": 1,
+      "is_cohen_macaulay": false,
+      "colon_deg1_dim_q": 2,
+      "recovers_residual_plane_x2_x3": true,
+      "hadamard_certified": true
+    },
+    "curve_seam": {
+      "num_generators": 2,
+      "betti_nums": [
+        1,
+        2,
+        1
+      ],
+      "betti_euler_zero": true,
+      "pd": 2,
+      "depth": 2,
+      "dim_surface": 2,
+      "cm_defect": 0,
+      "is_cohen_macaulay": true,
+      "colon_deg1_dim_q": 2,
+      "colon_deg2_dim_q": 7,
+      "recovers_residual_plane_x0_x2": true,
+      "hadamard_certified_d1": true,
+      "hadamard_certified_d2": true,
+      "smoothing_jacobian_all_rank2": true,
+      "smoothing_samples_checked": 9
+    },
+    "certified_ok": true
+  },
+  "carrier_scan_bucket_counts_2000": {
+    "canonical_anchor": 5,
+    "k3_associated": 306,
+    "brauer_twisted_or_orphan": 690,
+    "minimal_liaison_orphan": 0
+  }
+}
