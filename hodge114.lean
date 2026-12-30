@@ -56,11 +56,11 @@ private lemma chain2_grad_zero {K : Type*} [Field K] (k : ℕ) (a b : K)
   rcases mul_eq_zero.mp hab with ha0 | hbk0
   · refine ⟨ha0, ?_⟩
     rw [ha0, zero_pow (Nat.succ_ne_zero k), mul_zero, zero_add] at ha
-    exact pow_eq_zero ha
+    exact eq_zero_of_pow_eq_zero ha
   · have hbk1 : b ^ (k + 1) = 0 := by rw [pow_succ, hbk0, zero_mul]
     rw [hbk1, add_zero] at ha
-    have ha0 : a = 0 := pow_eq_zero ((mul_eq_zero.mp ha).resolve_left hd)
-    exact ⟨ha0, pow_eq_zero hbk1⟩
+    have ha0 : a = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp ha).resolve_left hd)
+    exact ⟨ha0, eq_zero_of_pow_eq_zero hbk1⟩
 
 private lemma chain2_fermat_identity {K : Type*} [Field K] (k : ℕ) (y z : K) (hy : y ≠ 0) :
     (y ^ (k + 1)) ^ (k + 2) + y ^ (k + 1) * (z ^ (k + 2) / y) ^ (k + 1) =
@@ -110,16 +110,18 @@ theorem universal_smooth_nonfermat_chain_and_double_chain_P4_dominance_and_smoot
   · intro h0 h1 h2 h3 h4
     obtain ⟨hx0, hx1⟩ := chain2_grad_zero k x0 x1 hd hdm1 h0 h1
     obtain ⟨hx2, hx3⟩ := chain2_grad_zero k x2 x3 hd hdm1 h2 h3
-    have hx4 : x4 = 0 := pow_eq_zero ((mul_eq_zero.mp h4).resolve_left hd)
+    have hx4 : x4 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp h4).resolve_left hd)
     exact ⟨hx0, hx1, hx2, hx3, hx4⟩
   · intro h0 h1 h2 h3 h4
     obtain ⟨hx0, hx1⟩ := chain2_grad_zero k x0 x1 hd hdm1 h0 h1
-    have hx2 : x2 = 0 := pow_eq_zero ((mul_eq_zero.mp h2).resolve_left hd)
-    have hx3 : x3 = 0 := pow_eq_zero ((mul_eq_zero.mp h3).resolve_left hd)
-    have hx4 : x4 = 0 := pow_eq_zero ((mul_eq_zero.mp h4).resolve_left hd)
+    have hx2 : x2 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp h2).resolve_left hd)
+    have hx3 : x3 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp h3).resolve_left hd)
+    have hx4 : x4 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp h4).resolve_left hd)
     exact ⟨hx0, hx1, hx2, hx3, hx4⟩
   · rw [chain2_fermat_identity k y0 y1 hy0, hpow y2, hpow y3, hpow y4]
-  · rw [chain2_fermat_identity k y0 y1 hy0, chain2_fermat_identity k y2 y3 hy2, hpow y4]
+  · have h1 := chain2_fermat_identity k y0 y1 hy0
+    have h2 := chain2_fermat_identity k y2 y3 hy2
+    linear_combination h1 + h2 + hpow y4
 
 end UniversalSmoothNonFermatChains
 
@@ -167,27 +169,27 @@ theorem smooth_nonfermat_chain3_quartic_m36_and_weighted_CY3_m48_m60_m120_coveri
   have h4 : (4 : K) ≠ 0 := by rw [show (4 : K) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
   refine ⟨⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · intro g0 g1 g2 g3 g4
-    have hx3 : x3 = 0 := pow_eq_zero ((mul_eq_zero.mp g3).resolve_left h4)
-    have hx4 : x4 = 0 := pow_eq_zero ((mul_eq_zero.mp g4).resolve_left h4)
+    have hx3 : x3 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp g3).resolve_left h4)
+    have hx4 : x4 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp g4).resolve_left h4)
     have hx12 : x1 * x2 ^ 2 = 0 := by rw [mul_assoc] at g2; exact (mul_eq_zero.mp g2).resolve_left h3
     rcases mul_eq_zero.mp hx12 with hx1 | hx2sq
     · rw [hx1, zero_pow (by norm_num), add_zero] at g0
-      have hx0 : x0 = 0 := pow_eq_zero ((mul_eq_zero.mp g0).resolve_left h4)
+      have hx0 : x0 = 0 := eq_zero_of_pow_eq_zero ((mul_eq_zero.mp g0).resolve_left h4)
       rw [hx1, zero_pow (by norm_num), mul_zero, zero_add] at g1
-      exact ⟨hx0, hx1, pow_eq_zero g1, hx3, hx4⟩
-    · have hx2 : x2 = 0 := pow_eq_zero hx2sq
+      exact ⟨hx0, hx1, eq_zero_of_pow_eq_zero g1, hx3, hx4⟩
+    · have hx2 : x2 = 0 := eq_zero_of_pow_eq_zero hx2sq
       rw [hx2, zero_pow (by norm_num), add_zero, mul_assoc] at g1
       have hx01 : x0 * x1 ^ 2 = 0 := (mul_eq_zero.mp g1).resolve_left h3
       rcases mul_eq_zero.mp hx01 with hx0 | hx1sq
       · rw [hx0, zero_pow (by norm_num), mul_zero, zero_add] at g0
-        exact ⟨hx0, pow_eq_zero g0, hx2, hx3, hx4⟩
-      · have hx1 : x1 = 0 := pow_eq_zero hx1sq
+        exact ⟨hx0, eq_zero_of_pow_eq_zero g0, hx2, hx3, hx4⟩
+      · have hx1 : x1 = 0 := eq_zero_of_pow_eq_zero hx1sq
         rw [hx1, zero_pow (by norm_num), add_zero] at g0
-        exact ⟨pow_eq_zero ((mul_eq_zero.mp g0).resolve_left h4), hx1, hx2, hx3, hx4⟩
-  · field_simp [hy0, hy1]; ring
-  · field_simp [hy0, hy2, hy3]; ring
-  · field_simp [hy0, hy1]; ring
-  · field_simp [hy0, hy1]; ring
+        exact ⟨eq_zero_of_pow_eq_zero ((mul_eq_zero.mp g0).resolve_left h4), hx1, hx2, hx3, hx4⟩
+  · field_simp [hy0, hy1]
+  · field_simp [hy0, hy2, hy3]
+  · field_simp [hy0, hy1]
+  · field_simp [hy0, hy1]
 
 end SmoothChain3AndWeightedCY3Coverings
 

@@ -105,7 +105,8 @@ theorem todd_bernoulli_generating_series_order4_reciprocity :
     ∀ k : Fin 5, (exp_diff * todd_poly).coeff k.val = if k.val = 0 then 1 else 0 := by
   intro exp_diff todd_poly k
   fin_cases k <;>
-    simp [exp_diff, todd_poly, B2_rat, B4_rat, coeff_mul, Finset.Nat.sum_antidiagonal_succ] <;>
+    simp [exp_diff, todd_poly, B2_rat, B4_rat, coeff_mul, coeff_one, coeff_X,
+      Finset.Nat.sum_antidiagonal_succ] <;>
     norm_num
 
 end RamanujanThreePart

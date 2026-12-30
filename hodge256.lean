@@ -1,3 +1,5 @@
+import Mathlib
+
 /-
   GLoVE v2.0 - Lean-4-Zertifikatsvorlage          (generiert 2026-12-26 12:19:53)
   ---------------------------------------------------------------------
@@ -16,10 +18,9 @@
   Numerischer Varietäts-Vorabcheck:
             max |exp(P(sin z)) - E*(z)| = 0.000e+00  (Schwellwert 1e-8)
 
-  HINWEIS: Vorlage. Die echte F17-/K3-Varietäts-Relation unten als
+  HINWEIS: Vorlage. Die echte F17 / K3-Varietäts-Relation unten als
   Theorem ausfuellen; der numerische Vorabcheck oben stuetzt die Wahl.
 -/
-import Mathlib
 
 open Polynomial
 

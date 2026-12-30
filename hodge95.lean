@@ -191,7 +191,7 @@ theorem X27_wall3_triple_elliptic_triad_27th_power_conifold_and_5P0 {K : Type*} 
     let F8 := fun z : K => 27 * z ^ 8 * t3 ^ 12 - 16 * (z + t3 ^ 3) ^ 3
     let F8' := fun z : K => 216 * z ^ 7 * t3 ^ 12 - 48 * (z + t3 ^ 3) ^ 2
     let I1 : K := 16 * (t2 + t3 ^ 3) ^ 2
-    let J1 : K := -32 * (27 * t2 ^ 8 * t3 ^ 12 - 8 * (t2 + t3 ^ 3) ^ 3)
+    let J1 : K := -16 * (27 * t2 ^ 8 * t3 ^ 12 - 8 * (t2 + t3 ^ 3) ^ 3)
     let D1 : K := -256 * t2 ^ 8 * t3 ^ 12 * F8 t2
     -- Fibration 2 (P^1_{t1}: I_2(0) + 2 I_4 + III*(oo) + 5 I_1)
     let I2 : K := 1 - 48 * t1 * t3 ^ 6 * (t1 ^ 2 + t3 ^ 3) ^ 2

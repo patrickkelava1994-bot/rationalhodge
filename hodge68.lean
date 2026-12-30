@@ -133,7 +133,7 @@ theorem z8_abel_prym_vanishing_obstruction {K : Type*} [Field K]
   have hp17 : p17 = 0 := by
     apply kill4
     calc z ^ 4 * p17 = z ^ 2 * (z ^ 2 * p17) := by ring
-      _ = z ^ 2 * p17 := by rw [h17]
+      _ = z ^ 2 * p17 := congr_arg (z ^ 2 * ·) h17
       _ = p17 := h17
   have hp35 : p35 = 0 := by
     have hz12 : z ^ 12 = -1 := by
@@ -142,7 +142,7 @@ theorem z8_abel_prym_vanishing_obstruction {K : Type*} [Field K]
         _ = -1 := by ring
     have h12c : z ^ 12 * p35 = p35 := by
       calc z ^ 12 * p35 = z ^ 6 * (z ^ 6 * p35) := by ring
-        _ = z ^ 6 * p35 := by rw [h35]
+        _ = z ^ 6 * p35 := congr_arg (z ^ 6 * ·) h35
         _ = p35 := h35
     rw [hz12] at h12c
     have h2c : (2 : K) * p35 = 0 := by linear_combination -h12c

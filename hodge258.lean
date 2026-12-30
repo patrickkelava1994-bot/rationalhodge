@@ -32,6 +32,8 @@
 -/
 import Mathlib
 
+open Polynomial
+
 namespace GLoVEBlockR
 
 /-- Candidate polynomial pulled from Riccati jets + Level-1 anchor (glove_cert.lean). -/
@@ -68,7 +70,7 @@ theorem block_R2_equal_discriminant_identity (A B' C : ℚ) :
     is `S3`, not the cyclic `C3` that the Q(sqrt5)-RM / Kuga-Satake coupled locus
     (hodge115 Thm 2, hodge118 Thm 4) demands. -/
 theorem block_R3_disc_P_negative_not_a_square :
-    (13 / 17 : ℚ) * (-5 / 11) * (-5 / 11) * (3 / 7) * (3 / 7)
+    (-5 / 11 : ℚ) * (-5 / 11) * (3 / 7) * (3 / 7)
       - 4 * (13 / 17) * (3 / 7) ^ 3 - 4 * (-5 / 11) ^ 3 * (1 / 2)
       - 27 * (13 / 17) ^ 2 * (1 / 2) ^ 2
       + 18 * (13 / 17) * (-5 / 11) * (3 / 7) * (1 / 2)

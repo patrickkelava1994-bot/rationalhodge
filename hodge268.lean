@@ -38,7 +38,9 @@ theorem f4_2777_serre_w2_unimodular_isometry :
     (P_serre_2777.transpose * M_tr_2777 * P_serre_2777 =
       !![1, 0, 0, 0; 0, 1, 0, 0; 0, 0, 1, 0; 0, 0, 0, 2777]) := by
   refine ⟨by norm_num, ?_, ?_⟩
-  · simp [P_serre_2777, Matrix.det_fin_four]
+  · rw [Matrix.det_succ_row_zero, Fin.sum_univ_four]
+    simp [P_serre_2777, Matrix.det_fin_three, Matrix.submatrix_apply]
+    norm_num
   · ext i j
     fin_cases i <;> fin_cases j <;>
       simp [P_serre_2777, M_tr_2777, Matrix.mul_apply, Fin.sum_univ_four] <;>

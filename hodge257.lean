@@ -40,6 +40,7 @@ theorem carrier_perm_invariance :
     LHS is p_v ∘ g expanded (kit-computed), RHS is X + X^7 * h~. -/
 theorem reversion_residual_exact :
     C (1 : ℚ) * X + C (-2/45 : ℚ) * X ^ 7 + C (-203/25920 : ℚ) * X ^ 9 + C (-359/259200 : ℚ) * X ^ 11 + C (43/77760 : ℚ) * X ^ 13 + C (20809/93312000 : ℚ) * X ^ 15 + C (1589/20736000 : ℚ) * X ^ 17 + C (1/72000 : ℚ) * X ^ 19 + C (47/20480000 : ℚ) * X ^ 21 + C (9/40960000 : ℚ) * X ^ 23 + C (81/4096000000 : ℚ) * X ^ 25 = X + X ^ 7 * (C (-2/45 : ℚ) + C (-203/25920 : ℚ) * X ^ 2 + C (-359/259200 : ℚ) * X ^ 4 + C (43/77760 : ℚ) * X ^ 6 + C (20809/93312000 : ℚ) * X ^ 8 + C (1589/20736000 : ℚ) * X ^ 10 + C (1/72000 : ℚ) * X ^ 12 + C (47/20480000 : ℚ) * X ^ 14 + C (9/40960000 : ℚ) * X ^ 16 + C (81/4096000000 : ℚ) * X ^ 18 ) := by
+  simp only [map_one, one_mul]
   ring
 
 /-- Block E: fold lemma instance -- 4th root of unity, k = 1 (4 nodes, N=4). -/
