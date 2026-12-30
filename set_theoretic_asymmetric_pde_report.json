@@ -1,0 +1,78 @@
+{
+  "quartic_fourfold_hodge_numbers": {
+    "variety": "Smooth quartic fourfold X_4 in P^5",
+    "h40": 0,
+    "h31": 21,
+    "h22_prim": 141,
+    "h22_total": 142,
+    "b4_total": 184,
+    "h22_prim_over_total": 0.9929577464788732
+  },
+  "venn_grid_verification": {
+    "grid_shape": [
+      180,
+      180
+    ],
+    "max_symmDiff_indicator_err": 0.0,
+    "disjoint_t0": true,
+    "cover_t0": true,
+    "disjoint_tT": true,
+    "cover_tT": true,
+    "mu111_grid_t0": 7.01770603219852e-18,
+    "mu110_grid_t0": 1.75442650804963e-18,
+    "Q_asym_grid_t0": 5.263279524148891e-18,
+    "mu111_grid_tT": 0.030492792606386654,
+    "mu110_grid_tT": -0.030492792606386647,
+    "Q_asym_grid_tT": 0.0609855852127733,
+    "parent_sum_t0": 8.77213254024815e-18,
+    "parent_sum_tT": 6.938893903907228e-18,
+    "doubling_err_tT": 6.938893903907228e-18
+  },
+  "asymmetric_pde_flow": {
+    "lam_syz": 3.2,
+    "gamma_Q": 3.0,
+    "kappa": 0.25,
+    "Q_target": 1.0,
+    "collinear_jac_det": 0.0,
+    "symplectic_source_J3": 1.3668750000000003,
+    "damped_source_upper_bound": 1.0251562500000002,
+    "raw_quotient_at_inflection": 1.0251562500000002e+16,
+    "damped_operator_at_inflection": 1.0251562500000002,
+    "max_raw_on_grid": 121568115.20689657,
+    "max_damped_on_grid": 1.0251562413550912,
+    "T_final": 24.0,
+    "s_final": 3.7917542976223514e-13,
+    "Q_final": 0.9999999999972077,
+    "gap_final": 2.7923219292347312e-12,
+    "E_initial": 0.8200000000000001,
+    "E_final": 3.970417881510273e-24,
+    "lyapunov_monotone_nonincreasing": true
+  },
+  "infinite_to_finite_collapse": {
+    "stage1_equations": {
+      "before": "infinite Set \u039b_eqs",
+      "after": "finite Finset F_fin (e.g. 6 quadrics on S(2,2))"
+    },
+    "stage2_cocycles": {
+      "before": "infinite \u2200 L cocycles",
+      "after": "finite Betti dual basis (X\u2084: h\u00b2\u00b2_prim=141, h\u00b3\u00b9=21, b\u2084=184)"
+    },
+    "stage3_aux_objects": {
+      "before": 7,
+      "after": 0,
+      "removed": [
+        "V",
+        "\u03c0",
+        "B",
+        "G",
+        "T",
+        "m",
+        "\u03c1"
+      ]
+    },
+    "stage4_asymmetry": {
+      "before": "symmetric CI (\u03bc_r = 0)",
+      "after": "Q_asym = 2 \u03bc\u2081\u2081\u2081 \u2260 0"
+    }
+  }
+}
