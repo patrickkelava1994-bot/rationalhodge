@@ -194,9 +194,9 @@ private theorem isHomogeneous_rename' {σ τ : Type*} {e : ℕ}
   rw [MvPolynomial.coeff_monomial] at hm
   split_ifs at hm with hmd
   · subst hmd
-    change (Finsupp.mapDomain φ d).sum (fun _ k => 1 * k) = e
-    rw [Finsupp.sum_mapDomain_index (fun _ => by simp) (fun _ _ _ => by ring)]
-    simpa [Finsupp.weight_apply, Finsupp.sum] using hdeg
+    rw [Finsupp.weight_apply] at hdeg ⊢
+    rw [Finsupp.sum_mapDomain_index (fun _ => by simp) (fun _ _ _ => by simp)]
+    exact hdeg
   · exact absurd rfl hm
 
 end BasicProjPt
@@ -945,6 +945,7 @@ private theorem mapChain_boundary {k : ℕ} {E F : Type*} [TopologicalSpace E] [
   | add x y hx hy => simp [map_add, hx, hy]
   | single s q =>
     simp only [boundary, mapChain_single, Finsupp.linearCombination_single, map_smul, map_sum]
+    rfl
 
 private theorem mapChain_isCycle {k : ℕ} {E F : Type*} [TopologicalSpace E] [TopologicalSpace F]
     (φ : C(E, F)) {c : Chain k E} (hc : IsCycle c) :
@@ -1042,9 +1043,11 @@ private theorem measure_stdSimplex_diff_openSimplex (j : ℕ) :
       (⋃ i : Fin j, {u : Param j | u i = 0}) ∪ {u : Param j | ∑ i, u i = 1} := by
     rintro u ⟨⟨hge, hle⟩, hnot⟩
     by_contra h
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf, not_or, not_exists] at h
+    have h1 : ∀ i : Fin j, u i ≠ 0 := fun i hi =>
+      h (Set.mem_union_left _ (Set.mem_iUnion.mpr ⟨i, hi⟩))
+    have h2 : ∑ i, u i ≠ 1 := fun hs => h (Set.mem_union_right _ hs)
     apply hnot
-    refine ⟨fun i => lt_of_le_of_ne (hge i) (Ne.symm (h.1 i)), lt_of_le_of_ne hle h.2⟩
+    exact ⟨fun i => lt_of_le_of_ne (hge i) (Ne.symm (h1 i)), lt_of_le_of_ne hle h2⟩
   refine measure_mono_null hsub (measure_union_null ?_ ?_)
   · refine measure_iUnion_null fun i => ?_
     let S : Submodule ℝ (Param j) := LinearMap.ker (LinearMap.proj i)
@@ -1069,11 +1072,15 @@ private theorem measure_stdSimplex_diff_openSimplex (j : ℕ) :
         intro htop
         have hmem : p₀ ∈ S := by rw [htop]; trivial
         simp [S, f, p₀] at hmem
+      have hsingle : ∑ x : Fin j, (Pi.single i₀ (1 : ℝ) : Param j) x = 1 := by
+        rw [Finset.sum_eq_single i₀]
+        · simp
+        · intro b _ hb; exact Pi.single_eq_of_ne hb _
+        · intro hi₀; exact absurd (Finset.mem_univ i₀) hi₀
       have hpre : {u : Param j | ∑ i, u i = 1} = (fun u => u + (-p₀)) ⁻¹' (S : Set (Param j)) := by
         ext u
-        change (∑ i, u i = 1) ↔ ∑ i, (u i + -(Pi.single i₀ (1 : ℝ) i)) = 0
-        rw [Finset.sum_add_distrib, Finset.sum_neg_distrib, Finset.sum_pi_single]
-        simp only [Finset.mem_univ, ↓reduceIte]
+        change (∑ i, u i = 1) ↔ ∑ i, (u i + -((Pi.single i₀ (1 : ℝ) : Param j) i)) = 0
+        rw [Finset.sum_add_distrib, Finset.sum_neg_distrib, hsingle]
         constructor <;> intro h <;> linarith
       rw [hpre, MeasureTheory.measure_preimage_add_right]
       exact Measure.addHaar_submodule volume S hS_ne
@@ -1387,6 +1394,8 @@ def H3 : Prop :=
   ∀ n d X, SmoothProj n d X → ∀ k ≤ d, d ≤ 2 * k →
   0 < d → (p n d (d - k) X).2 (p n d k X).1
 
+section MainProof
+
 set_option maxHeartbeats 2000000 in
 theorem main : H1 → H2 → H3 → OMA.R_wp_hodge_conjecture_R3_H2_R1_H3_R2_H2_R1.H1 := by
   intro hPol hSep hTests n d X hX k hk hupper
@@ -1427,5 +1436,7 @@ theorem main : H1 → H2 → H3 → OMA.R_wp_hodge_conjecture_R3_H2_R1_H3_R2_H2_
     exact hTests n d X hX k hk hupper hd
   · intro m hm
     exact smoothProj_segre hm _ hX
+
+end MainProof
 
 end OMA.R_wp_hodge_conjecture_R3_H2_R1_H3_R2_H2_R1_H1_R1
