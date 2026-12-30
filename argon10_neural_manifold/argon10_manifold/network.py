@@ -82,7 +82,7 @@ class Argon10ManifoldNetwork(nn.Module):
         self.concentric_guidance = ConcentricHyperzoomGuidanceSpace(hidden_dim=self.dim)
         self.incidence_resolvent = IncidenceResolventDiscoveryModule(channels=self.dim, max_chain_order=4)
         self.hexeract_6d = CompactifiedHypercubeResolventCoupling(
-            channels=self.dim, hypercube_dim=6, initial_eta=0.08, use_fwht_fast_path=True
+            channels=self.dim, hypercube_dim=6, initial_eta=0.08, resolvent_mode="edge_exact"
         )
         if self.spiking_mode == "proper_spiking":
             self.dendritic_soma: nn.Module = CertifiedProperSpikingDendriticSiegertSoma(

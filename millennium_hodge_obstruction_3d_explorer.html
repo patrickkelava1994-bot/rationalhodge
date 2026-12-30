@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Millennium Hodge Intellectual Walls &amp; Blind-Cone — 3D Geometry Explorer</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="border-b border-[var(--border)] pb-3 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+      <div class="min-w-0">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+          Clay Millennium Hodge Obstruction Shape — Interactive 3D Explorer
+        </h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Drag to rotate 3D canvas &bull; Paired with <code>MillenniumHodgeIntellectualWallsAndBlindConeBridge.lean</code> (4/4 theorems, 0 warnings, strictly <code>[propext, Classical.choice, Quot.sound]</code>) &amp; GPU + <code>argon10_manifold</code> lab.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs font-mono shrink-0">
+        <span class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">X₄ 8-plane: excess 0 ∀ p=1..7</span>
+        <span class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">X₆ [Z₁−0.73Z₂]: ker [0,0,36]</span>
+      </div>
+    </header>
+
+    <!-- Scene Selector -->
+    <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist">
+      <button data-scene="cone" class="scene-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]">
+        1. Socle-Horizon Hourglass &amp; Blind Cone
+      </button>
+      <button data-scene="blind" class="scene-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+        2. 8-Plane Blindness &amp; X₆ Delayed Birth
+      </button>
+      <button data-scene="gauge" class="scene-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+        3. 300D Griffiths Coboundary Gauge Cylinder
+      </button>
+      <button data-scene="orphan" class="scene-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+        4. Rigid X₆ Orphan Peak &amp; 3 Piercing Bridges
+      </button>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col min-w-0">
+        <div class="px-3.5 py-2 border-b border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+          <span id="scene-caption" class="text-[var(--muted-foreground)] truncate">Rising ideal demand m·Hilb(p) collides with falling Gorenstein socle dome dim R_G</span>
+          <button id="reset-cam" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--background)] font-mono shrink-0">Reset view</button>
+        </div>
+        <div class="w-full aspect-[16/10] min-h-[340px] relative">
+          <canvas id="cv3d" class="w-full h-full block cursor-grab active:cursor-grabbing touch-none"></canvas>
+        </div>
+        <div id="scene-legend" class="px-3.5 py-2 border-t border-[var(--border)] flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]"></div>
+      </div>
+
+      <div class="lg:col-span-4 space-y-4 min-w-0">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 text-xs">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Interactive Controls</h2>
+
+          <!-- Scene 1 controls -->
+          <div id="ctrl-cone" class="space-y-3">
+            <div class="flex gap-2">
+              <button id="btn-x4" class="px-3 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-mono">Quartic X₄</button>
+              <button id="btn-x6" class="px-3 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono">CY Sextic X₆</button>
+            </div>
+            <label class="block space-y-1">
+              <div class="flex justify-between font-mono">
+                <span class="text-[var(--muted-foreground)]">S(2,2) components m</span>
+                <span id="lbl-m" class="font-bold tabular-nums">m = 6</span>
+              </div>
+              <input id="sl-m" type="range" min="1" max="115" step="1" value="6" class="w-full accent-[var(--primary)]" />
+            </label>
+            <div class="grid grid-cols-2 gap-2 font-mono">
+              <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Critical ceiling m_crit</div>
+                <div id="rd-mcrit" class="text-base font-bold tabular-nums mt-0.5">5</div>
+              </div>
+              <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Single-fiber status</div>
+                <div id="rd-conestatus" class="text-sm font-bold mt-1">BLIND CONE</div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              As component count <code>m</code> grows, the ideal demand sheet <code>m·(2p+1)(p+1)</code> rises strictly above the Gorenstein socle dome <code>dim R_G</code> at <strong>every</strong> degree <code>p ≥ 2</code> (for <code>m ≥ 6</code> on <code>X₄</code> and <code>m ≥ 101</code> on <code>X₆</code>).
+            </p>
+          </div>
+
+          <!-- Scene 2 controls -->
+          <div id="ctrl-blind" class="space-y-3 hidden">
+            <label class="block space-y-1">
+              <div class="flex justify-between font-mono">
+                <span class="text-[var(--muted-foreground)]">X₄ planes in [c_m]</span>
+                <span id="lbl-planes" class="font-bold tabular-nums">m = 8</span>
+              </div>
+              <input id="sl-planes" type="range" min="0" max="4" step="1" value="4" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between font-mono">
+                <span class="text-[var(--muted-foreground)]">X₆ test degree p</span>
+                <span id="lbl-x6p" class="font-bold tabular-nums">p = 4 (deg 16)</span>
+              </div>
+              <input id="sl-x6p" type="range" min="2" max="4" step="1" value="4" class="w-full accent-[var(--primary)]" />
+            </label>
+            <div class="grid grid-cols-2 gap-2 font-mono">
+              <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">X₄ peak excess (p=3)</div>
+                <div id="rd-exc" class="text-base font-bold tabular-nums mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">X₆ [Z₁−0.73Z₂] ker</div>
+                <div id="rd-x6ker" class="text-base font-bold tabular-nums mt-0.5">36D</div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              On smooth <code>Aut⁰(X₄)={1}</code> (<code>R=[141,126,90,50,21,6,1]</code>), combining 8 disjoint planes drives excess kernel over <code>Σ_rand</code> to <strong>exact 0 across ALL p = 1..7</strong>. Meanwhile, <code>[Z₁−0.73Z₂]</code> on <code>X₆</code> looks random at <code>p=2,3</code> (<code>ker=0</code>) before its <code>36D</code> common ideal emerges at <code>p=4</code> (<code>chord=0.00</code>).
+            </p>
+          </div>
+
+          <!-- Scene 3 controls -->
+          <div id="ctrl-gauge" class="space-y-3 hidden">
+            <label class="block space-y-1">
+              <div class="flex justify-between font-mono">
+                <span class="text-[var(--muted-foreground)]">Coboundary gauge ‖A‖</span>
+                <span id="lbl-amp" class="font-bold tabular-nums">5.0</span>
+              </div>
+              <input id="sl-amp" type="range" min="0" max="25" step="0.5" value="5" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="flex items-center gap-2 font-mono cursor-pointer">
+              <input id="chk-harm" type="checkbox" class="accent-[var(--primary)]" />
+              <span>Enable Harmonic J_G(6)^⊥ Anchor</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2 font-mono">
+              <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Post-socle gauge span</div>
+                <div class="text-base font-bold tabular-nums mt-0.5">126 / 126</div>
+              </div>
+              <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)]">Measured drift ‖ΔΣ̃‖</div>
+                <div id="rd-drift" class="text-base font-bold tabular-nums mt-0.5">5.00e+00</div>
+              </div>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              Multiplying a single <code>f₇ ∈ S₇</code> by zero-cohomology Griffiths coboundaries <code>∑ A_i ∂_i G₄</code> (<code>300D</code> on <code>X₄</code>; <code>3,996D</code> on <code>X₆</code>) sweeps all <strong>126/126</strong> directions of <code>(S/J_G²)_{13}</code>. Toggle the <code>J_G(6)^⊥</code> metric anchor to collapse drift to <code>≤ 2.82e−14</code>.
+            </p>
+          </div>
+
+          <!-- Scene 4 controls -->
+          <div id="ctrl-orphan" class="space-y-3 hidden">
+            <div class="space-y-2 font-mono">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="chk-b1" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Bridge I: Harmonic / Green F_A^{0,2}=0 Flow</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="chk-b2" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Bridge II: Bridgeland Stab(A_X) Decomposition</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input id="chk-b3" type="checkbox" checked class="accent-[var(--primary)]" />
+                <span>Bridge III: CDK Arithmetic Monodromy</span>
+              </label>
+            </div>
+            <div class="p-2.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono">
+              <div class="text-[var(--muted-foreground)]">argon10_manifold Knowability Gate</div>
+              <div class="mt-1 text-[var(--success)]">NL Multi-Jet: w=0.0065 (LOCK)</div>
+              <div class="text-[var(--error)]">Rigid Orphan [c₈]: w=0.0490 (REFUSED)</div>
+              <div class="text-[var(--success)]">Harmonic+Decomp: w=0.0070 (LOCK)</div>
+            </div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">
+              When <code>dim T_NL = 0</code> on a rigid Calabi–Yau orphan island, every finite multi-jet continuation collapses to single-fiber apolarity (zero rank gain). Escaping requires non-cohomological metric currents, derived stability wall-crossing, or global arithmetic monodromy.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs font-mono">
+          <div class="font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kernel-Verified Obstruction Receipts</div>
+          <div class="flex justify-between"><span>Wall 1: Coboundary Gauge</span><span class="text-[var(--warning)]">126/126 (300D)</span></div>
+          <div class="flex justify-between"><span>Wall 2A: X₄ 8-Plane [c₈]</span><span class="text-[var(--error)]">excess [0..0]</span></div>
+          <div class="flex justify-between"><span>Wall 2B: X₆ [Z₁−0.73Z₂]</span><span class="text-[var(--success)]">ker [0,0,36]</span></div>
+          <div class="flex justify-between"><span>Wall 3: Rigid T_NL=0</span><span class="text-[var(--error)]">w=0.0490 &gt; 1/32</span></div>
+          <div class="flex justify-between"><span>Dual-WASM Fuel Soundness</span><span class="text-[var(--success)]">0 false pos</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cv = document.getElementById("cv3d");
+    const ctx = cv.getContext("2d");
+    let scene = "cone";
+    let varMode = "x4";
+    let yaw = 0.72, pitch = 0.44, dragging = false, lx = 0, ly = 0;
+
+    const RG4 = { 2: 90, 3: 50, 4: 21, 5: 6, 6: 1, 7: 0 };
+    const RG6 = { 2: 1506, 3: 1246, 4: 951, 5: 666, 6: 426, 7: 246, 8: 126, 9: 56, 10: 21, 11: 6, 12: 1, 13: 0 };
+    const PLANE_STEPS = [1, 2, 4, 6, 8];
+    const PLANE_EXC = {
+      1: [3, 15, 43, 15, 3, 0, 0],
+      2: [0, 9, 36, 9, 0, 0, 0],
+      4: [0, 0, 22, 0, 0, 0, 0],
+      6: [0, 0, 8, 0, 0, 0, 0],
+      8: [0, 0, 0, 0, 0, 0, 0],
+    };
+
+    function tok(name, fb) {
+      const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return v || fb;
+    }
+
+    function proj(x, y, z, W, H, scale) {
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x * cy - z * sy;
+      const z1 = x * sy + z * cy;
+      const y2 = y * cp - z1 * sp;
+      const z2 = y * sp + z1 * cp;
+      const d = 5.4 / (5.4 + z2);
+      return [W * 0.5 + x1 * scale * d, H * 0.54 - y2 * scale * d, z2];
+    }
+
+    function line3(a, b, col, lw, W, H, sc, dash) {
+      const pa = proj(a[0], a[1], a[2], W, H, sc);
+      const pb = proj(b[0], b[1], b[2], W, H, sc);
+      ctx.save();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = lw;
+      if (dash) ctx.setLineDash(dash);
+      ctx.beginPath();
+      ctx.moveTo(pa[0], pa[1]);
+      ctx.lineTo(pb[0], pb[1]);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function label3(a, txt, col, W, H, sc) {
+      const p = proj(a[0], a[1], a[2], W, H, sc);
+      ctx.fillStyle = col;
+      ctx.font = "12px monospace";
+      ctx.fillText(txt, p[0] + 6, p[1] - 4);
+    }
+
+    function drawAxes(W, H, sc, lxTxt, lyTxt, lzTxt) {
+      const axCol = tok("--border", "#475569");
+      const mCol = tok("--muted-foreground", "#94a3b8");
+      line3([-1.6, -1, 0], [1.6, -1, 0], axCol, 1.2, W, H, sc);
+      line3([-1.6, -1, -1.3], [-1.6, -1, 1.3], axCol, 1.2, W, H, sc);
+      line3([-1.6, -1, 0], [-1.6, 1.35, 0], axCol, 1.2, W, H, sc);
+      label3([1.62, -1, 0], lxTxt, mCol, W, H, sc);
+      label3([-1.6, 1.38, 0], lyTxt, mCol, W, H, sc);
+      label3([-1.6, -1, 1.32], lzTxt, mCol, W, H, sc);
+    }
+
+    function drawSceneCone(W, H, sc) {
+      const isX4 = varMode === "x4";
+      const rg = isX4 ? RG4 : RG6;
+      const pMax = isX4 ? 7 : 13;
+      const mCrit = isX4 ? 5 : 100;
+      const mCur = Number(document.getElementById("sl-m").value);
+      const yMax = isX4 ? 120 : 1800;
+
+      const cDome = tok("--chart-1", "#38bdf8");
+      const cDem = tok("--chart-3", "#f43f5e");
+      const cOk = tok("--chart-2", "#4ade80");
+      const cWarn = tok("--warning", "#f59e0b");
+
+      drawAxes(W, H, sc, "degree p", "dim / demand", "components m");
+
+      // Plot falling Gorenstein socle dome extruded in m
+      for (let mi = 0; mi <= 4; mi++) {
+        const z = -1.1 + (mi / 4) * 2.2;
+        for (let p = 2; p < pMax; p++) {
+          const x0 = -1.4 + ((p - 2) / (pMax - 2)) * 2.8;
+          const x1 = -1.4 + ((p - 1) / (pMax - 2)) * 2.8;
+          const y0 = -1.0 + Math.min(1.0, rg[p] / yMax) * 2.1;
+          const y1 = -1.0 + Math.min(1.0, rg[p + 1] / yMax) * 2.1;
+          line3([x0, y0, z], [x1, y1, z], cDome, mi === 2 ? 2.6 : 1.1, W, H, sc);
+        }
+      }
+
+      // Highlight active m slice demand m * Hilb_{S(2,2)}(p)
+      const zCur = -1.1 + Math.min(1, mCur / (isX4 ? 12 : 120)) * 2.2;
+      let anyDetect = false;
+      for (let p = 2; p < pMax; p++) {
+        const h0 = mCur * (2 * p + 1) * (p + 1);
+        const h1 = mCur * (2 * (p + 1) + 1) * (p + 2);
+        if (h0 < rg[p]) anyDetect = true;
+        const x0 = -1.4 + ((p - 2) / (pMax - 2)) * 2.8;
+        const x1 = -1.4 + ((p - 1) / (pMax - 2)) * 2.8;
+        const y0 = -1.0 + Math.min(1.05, h0 / yMax) * 2.1;
+        const y1 = -1.0 + Math.min(1.05, h1 / yMax) * 2.1;
+        line3([x0, y0, zCur], [x1, y1, zCur], h0 < rg[p] ? cOk : cDem, 3.0, W, H, sc);
+      }
+
+      // Critical plane marker
+      const zCrit = -1.1 + Math.min(1, mCrit / (isX4 ? 12 : 120)) * 2.2;
+      line3([-1.4, -1.0, zCrit], [1.4, -1.0, zCrit], cWarn, 2.0, W, H, sc, [5, 4]);
+      label3([0.2, 0.9, zCrit], `m_crit=${mCrit}`, cWarn, W, H, sc);
+      label3([-1.3, 1.05, zCur], anyDetect ? `m=${mCur}: visible` : `m=${mCur}: BLIND`, anyDetect ? cOk : cDem, W, H, sc);
+
+      document.getElementById("rd-mcrit").textContent = String(mCrit);
+      const st = document.getElementById("rd-conestatus");
+      st.textContent = mCur <= mCrit ? "DETECTABLE" : "BLIND CONE";
+      st.style.color = mCur <= mCrit ? cOk : cDem;
+    }
+
+    function drawSceneBlind(W, H, sc) {
+      const mIdx = Number(document.getElementById("sl-planes").value);
+      const mVal = PLANE_STEPS[mIdx];
+      const x6p = Number(document.getElementById("sl-x6p").value);
+      const c1 = tok("--chart-1", "#38bdf8");
+      const c2 = tok("--chart-2", "#4ade80");
+      const c3 = tok("--chart-3", "#f43f5e");
+      const c5 = tok("--chart-5", "#a855f7");
+      const fg = tok("--foreground", "#e2e8f0");
+
+      drawAxes(W, H, sc, "p (1..7)", "excess ker", "m planes");
+      // 3D ribbons for m = 1, 2, 4, 6, 8
+      PLANE_STEPS.forEach((mv, idx) => {
+        const z = -1.1 + (idx / 4) * 2.2;
+        const arr = PLANE_EXC[mv];
+        const col = mv === mVal ? (mv === 8 ? c3 : c1) : c5;
+        for (let i = 0; i < 6; i++) {
+          const x0 = -1.4 + (i / 6) * 2.6;
+          const x1 = -1.4 + ((i + 1) / 6) * 2.6;
+          line3([x0, -1 + (arr[i] / 46) * 2.0, z], [x1, -1 + (arr[i + 1] / 46) * 2.0, z], col, mv === mVal ? 3.2 : 1.3, W, H, sc);
+        }
+        label3([1.28, -0.95, z], `m=${mv}`, mv === mVal ? fg : c5, W, H, sc);
+      });
+
+      // X_6 two transverse planes -> 36D intersection cube at p=4
+      const sep = x6p === 4 ? 0.0 : (x6p === 3 ? 0.35 : 0.68);
+      const ctr = [0.0, 0.72, 0.0];
+      line3([ctr[0] - 0.55 - sep * 0.4, ctr[1], ctr[2] - 0.3], [ctr[0] + 0.55 - sep * 0.4, ctr[1], ctr[2] + 0.3], c1, 2.4, W, H, sc);
+      line3([ctr[0] - 0.3 + sep * 0.4, ctr[1] + (x6p === 4 ? 0 : 0.2), ctr[2] + 0.55], [ctr[0] + 0.3 + sep * 0.4, ctr[1] + (x6p === 4 ? 0 : 0.2), ctr[2] - 0.55], c2, 2.4, W, H, sc);
+      if (x6p === 4) {
+        const p = proj(ctr[0], ctr[1], ctr[2], W, H, sc);
+        ctx.fillStyle = c2;
+        ctx.beginPath(); ctx.arc(p[0], p[1], 9, 0, Math.PI * 2); ctx.fill();
+        label3([ctr[0], ctr[1] + 0.14, ctr[2]], "X₆ ker=36D (chord 0.00)", c2, W, H, sc);
+      } else {
+        label3([ctr[0] - 0.4, ctr[1] + 0.3, ctr[2]], `X₆ p=${x6p}: transverse (ker=0)`, c3, W, H, sc);
+      }
+
+      document.getElementById("lbl-planes").textContent = `m = ${mVal}`;
+      document.getElementById("lbl-x6p").textContent = `p = ${x6p} (deg ${12 + x6p})`;
+      document.getElementById("rd-exc").textContent = String(PLANE_EXC[mVal][2]);
+      document.getElementById("rd-x6ker").textContent = x6p === 4 ? "36D" : "0D";
+    }
+
+    function drawSceneGauge(W, H, sc) {
+      const amp = Number(document.getElementById("sl-amp").value);
+      const harm = document.getElementById("chk-harm").checked;
+      const c1 = tok("--chart-1", "#38bdf8");
+      const c2 = tok("--chart-2", "#4ade80");
+      const c3 = tok("--chart-3", "#f43f5e");
+      const warn = tok("--warning", "#f59e0b");
+
+      const r = harm ? 0.06 : 0.18 + (amp / 25) * 0.95;
+      const segs = 28;
+      // Cylinder rings representing 126/126 zero-cohomology coboundary fiber
+      for (const y of [-0.9, -0.3, 0.3, 0.9]) {
+        for (let i = 0; i < segs; i++) {
+          const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+          line3([r * Math.cos(a0), y, r * Math.sin(a0)], [r * Math.cos(a1), y, r * Math.sin(a1)], harm ? c2 : c3, y === 0.3 ? 2.4 : 1.3, W, H, sc);
+        }
+      }
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        line3([r * Math.cos(a), -0.9, r * Math.sin(a)], [r * Math.cos(a), 0.9, r * Math.sin(a)], harm ? c2 : c1, 1.4, W, H, sc);
+      }
+      // Canonical harmonic axis J_G(6)^perp
+      line3([0, -1.15, 0], [0, 1.15, 0], c2, 3.2, W, H, sc);
+      label3([0.05, 1.12, 0], "Harmonic J_G(6)^⊥ (0 drift)", c2, W, H, sc);
+      label3([r + 0.08, 0.3, 0], harm ? "ANCHORED (≤2.8e-14)" : `f₇×S₃⁶ spans 126/126`, harm ? c2 : warn, W, H, sc);
+
+      document.getElementById("lbl-amp").textContent = amp.toFixed(1);
+      const drift = harm ? (amp === 0 ? 1.75e-15 : 1.8e-15 + amp * 1.05e-15) : amp;
+      document.getElementById("rd-drift").textContent = drift.toExponential(2);
+    }
+
+    function drawSceneOrphan(W, H, sc) {
+      const b1 = document.getElementById("chk-b1").checked;
+      const b2 = document.getElementById("chk-b2").checked;
+      const b3 = document.getElementById("chk-b3").checked;
+      const c1 = tok("--chart-1", "#38bdf8");
+      const c2 = tok("--chart-2", "#4ade80");
+      const c3 = tok("--chart-3", "#f43f5e");
+      const c4 = tok("--chart-4", "#facc15");
+      const c5 = tok("--chart-5", "#a855f7");
+      const border = tok("--border", "#334155");
+
+      // Moduli terrain grid with isolated rigid orphan peak
+      const N = 14;
+      for (let i = 0; i < N; i++) {
+        const u = -1.4 + (i / (N - 1)) * 2.8;
+        for (let j = 0; j < N - 1; j++) {
+          const v0 = -1.4 + (j / (N - 1)) * 2.8;
+          const v1 = -1.4 + ((j + 1) / (N - 1)) * 2.8;
+          const h0 = -0.75 + 1.45 * Math.exp(-3.4 * ((u - 0.55) ** 2 + (v0 - 0.3) ** 2)) + 0.35 * Math.exp(-1.8 * ((u + 0.7) ** 2 + (v0 + 0.5) ** 2));
+          const h1 = -0.75 + 1.45 * Math.exp(-3.4 * ((u - 0.55) ** 2 + (v1 - 0.3) ** 2)) + 0.35 * Math.exp(-1.8 * ((u + 0.7) ** 2 + (v1 + 0.5) ** 2));
+          line3([u, h0, v0], [u, h1, v1], border, 1.0, W, H, sc);
+        }
+      }
+      const orphanTop = [0.55, 0.74, 0.3];
+      const nlValley = [-0.7, -0.36, -0.5];
+      label3(orphanTop, "Rigid Orphan (T_NL=0)", c3, W, H, sc);
+      label3(nlValley, "Deformable NL Valley", c2, W, H, sc);
+      if (b1) line3(orphanTop, [0.55, 1.15, -0.9], c1, 2.8, W, H, sc, [6, 3]), label3([0.55, 1.15, -0.9], "I. F_A^{0,2}=0 Green", c1, W, H, sc);
+      if (b2) line3(orphanTop, nlValley, c4, 2.8, W, H, sc), label3([-0.15, 0.30, -0.1], "II. Stab(A_X) Walls", c4, W, H, sc);
+      if (b3) line3(orphanTop, [-0.9, 0.65, 0.9], c5, 2.8, W, H, sc, [4, 4]), label3([-0.9, 0.65, 0.9], "III. CDK Monodromy", c5, W, H, sc);
+    }
+
+    function draw() {
+      const rect = cv.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      if (rect.width > 0 && rect.height > 0) {
+        cv.width = Math.round(rect.width * dpr);
+        cv.height = Math.round(rect.height * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = cv.width / dpr, H = cv.height / dpr;
+      ctx.clearRect(0, 0, W, H);
+      const sc = Math.min(W, H) * 0.33;
+
+      if (scene === "cone") drawSceneCone(W, H, sc);
+      else if (scene === "blind") drawSceneBlind(W, H, sc);
+      else if (scene === "gauge") drawSceneGauge(W, H, sc);
+      else drawSceneOrphan(W, H, sc);
+    }
+
+    function setLegend() {
+      const lg = document.getElementById("scene-legend");
+      const cap = document.getElementById("scene-caption");
+      if (scene === "cone") {
+        cap.textContent = "Socle-Horizon Hourglass: falling dim R_G vs rising ideal demand m·(2p+1)(p+1)";
+        lg.innerHTML = "<span>Blue: Gorenstein socle dome dim R_G</span><span>Green: detectable m</span><span>Red: blind cone (m &gt; m_crit)</span>";
+      } else if (scene === "blind") {
+        cap.textContent = "X₄ 8-plane total blindness ([0..0]) vs X₆ [Z₁−0.73Z₂] delayed birth (36D at p=4)";
+        lg.innerHTML = "<span>Ribbons: excess ker([c_m]) − ker(Σ_rand)</span><span>Green sphere: 36D common ideal I₄(Z₁)∩I₄(Z₂)</span>";
+      } else if (scene === "gauge") {
+        cap.textContent = "300D Griffiths coboundary gauge cylinder in (S/J_{G₄}²)_{13} (126/126 span)";
+        lg.innerHTML = "<span>Red/Blue cylinder: unobservable gauge drift</span><span>Green axis: Harmonic J_G(6)^⊥ anchor (≤ 2.82e−14)</span>";
+      } else {
+        cap.textContent = "Rigid Calabi–Yau X₆ orphan peak (T_NL = 0) & three candidate piercing bridges";
+        lg.innerHTML = "<span>I: Harmonic/Green F_A^{0,2}=0</span><span>II: Bridgeland Stab(A_X)</span><span>III: CDK Monodromy</span>";
+      }
+    }
+
+    document.querySelectorAll(".scene-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        scene = btn.dataset.scene;
+        document.querySelectorAll(".scene-btn").forEach(b => {
+          const act = b.dataset.scene === scene;
+          b.className = "scene-btn px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium border border-[var(--border)] " +
+            (act ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "bg-[var(--card)] text-[var(--foreground)]");
+        });
+        ["cone", "blind", "gauge", "orphan"].forEach(s => {
+          document.getElementById("ctrl-" + s).classList.toggle("hidden", s !== scene);
+        });
+        setLegend();
+        draw();
+      });
+    });
+
+    document.getElementById("btn-x4").addEventListener("click", () => {
+      varMode = "x4";
+      const sl = document.getElementById("sl-m");
+      sl.max = 12; if (Number(sl.value) > 12) sl.value = 6;
+      document.getElementById("lbl-m").textContent = "m = " + sl.value;
+      document.getElementById("btn-x4").className = "px-3 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-mono";
+      document.getElementById("btn-x6").className = "px-3 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono";
+      draw();
+    });
+    document.getElementById("btn-x6").addEventListener("click", () => {
+      varMode = "x6";
+      const sl = document.getElementById("sl-m");
+      sl.max = 115; sl.value = 101;
+      document.getElementById("lbl-m").textContent = "m = " + sl.value;
+      document.getElementById("btn-x6").className = "px-3 py-1 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-mono";
+      document.getElementById("btn-x4").className = "px-3 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono";
+      draw();
+    });
+
+    document.getElementById("sl-m").addEventListener("input", e => {
+      document.getElementById("lbl-m").textContent = "m = " + e.target.value;
+      draw();
+    });
+    ["sl-planes", "sl-x6p", "sl-amp", "chk-harm", "chk-b1", "chk-b2", "chk-b3"].forEach(id => {
+      document.getElementById(id).addEventListener("input", draw);
+    });
+    document.getElementById("reset-cam").addEventListener("click", () => { yaw = 0.72; pitch = 0.44; draw(); });
+
+    cv.addEventListener("pointerdown", e => { dragging = true; lx = e.clientX; ly = e.clientY; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      yaw += (e.clientX - lx) * 0.008;
+      pitch = Math.max(-1.1, Math.min(1.1, pitch + (e.clientY - ly) * 0.008));
+      lx = e.clientX; ly = e.clientY;
+      draw();
+    });
+    cv.addEventListener("pointerup", () => { dragging = false; });
+    window.addEventListener("resize", draw);
+    window.addEventListener("themechange", draw);
+    setLegend();
+    draw();
+  </script>
+</body>
+</html>

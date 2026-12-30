@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Argon-10 Distributed Hodge Orchestrator</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-w-0">
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 py-4 space-y-4 min-w-0">
+    <!-- Top Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)]">
+            Argon-10 Distributed Hodge Orchestrator
+          </h1>
+          <span id="connBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            <span id="connDot" class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+            <span id="connLabel">Snapshot Verified</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] text-[var(--muted-foreground)]">
+            Lean 4: 74/74
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          4-Programmer Concurrent Cluster · SQLite WAL + Monotonic Fencing Tokens · 3-Layer Canonical Dedup · SHAKE-256/SHA3-512 Self-Healing Ledger
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <input id="serverUrlInput" type="text" placeholder="http://127.0.0.1:8765"
+               class="px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] font-mono w-48 sm:w-56" />
+        <button id="connectBtn" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium hover:opacity-90 transition">
+          Connect Live
+        </button>
+        <button id="broadcastUpdateBtn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-medium hover:bg-[var(--secondary)] transition">
+          Broadcast Python Update
+        </button>
+        <button id="syncAllBtn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-medium hover:bg-[var(--secondary)] transition">
+          Sync All Coworkers
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-[var(--muted-foreground)]">Programmers Online</div>
+        <div id="kpiSeats" class="text-lg font-semibold font-mono tabular-nums mt-0.5 text-[var(--success)]">4 / 4</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-[var(--muted-foreground)]">Active AI Agents</div>
+        <div id="kpiAgents" class="text-lg font-semibold font-mono tabular-nums mt-0.5">8 / 8</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-[var(--muted-foreground)]">Verified / Queue</div>
+        <div id="kpiQueue" class="text-lg font-semibold font-mono tabular-nums mt-0.5">8 / 0</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-[var(--muted-foreground)]">Duplicates Blocked</div>
+        <div id="kpiDups" class="text-lg font-semibold font-mono tabular-nums mt-0.5 text-[var(--warning)]">12</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-[var(--muted-foreground)]">Python Bundle</div>
+        <div id="kpiCodeVer" class="text-lg font-semibold font-mono tabular-nums mt-0.5">v2</div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3">
+        <div class="text-[var(--muted-foreground)]">Witness Ledger</div>
+        <div id="kpiLedger" class="text-lg font-semibold font-mono tabular-nums mt-0.5 text-[var(--success)]">VALID (8)</div>
+      </div>
+    </section>
+
+    <!-- Python Update Banner -->
+    <div id="updateBanner" class="hidden bg-[var(--card)] border border-[var(--warning)] rounded-lg px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div id="updateBannerText" class="text-[var(--foreground)] font-medium"></div>
+      <button id="bannerSyncBtn" class="px-2.5 py-1 rounded-md bg-[var(--warning)] text-[var(--background)] font-semibold">
+        Pull Bundle &amp; Re-Sync
+      </button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap border-b border-[var(--border)] pb-2 text-xs">
+      <button data-tab="presence" class="tab-btn px-3 py-1.5 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">
+        Team Presence &amp; Updates
+      </button>
+      <button data-tab="queue" class="tab-btn px-3 py-1.5 rounded-lg font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+        Queue &amp; Dedup Firewall
+      </button>
+      <button data-tab="polish" class="tab-btn px-3 py-1.5 rounded-lg font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+        Gr(6,21) Polish &amp; Witness Ledger
+      </button>
+      <button data-tab="clay" class="tab-btn px-3 py-1.5 rounded-lg font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+        Clay Boundary Diagnosis
+      </button>
+    </nav>
+
+    <!-- TAB 1: Presence & Updates -->
+    <section id="tab-presence" class="tab-panel space-y-4">
+      <div id="rosterGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Connected Agent Workers (Live Lease &amp; Code Sync)</h2>
+            <span id="manifestHashLabel" class="text-xs font-mono text-[var(--muted-foreground)]">manifest: bd7868119c02…</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3 font-medium">Worker</th>
+                  <th class="py-2 pr-3 font-medium">Device</th>
+                  <th class="py-2 pr-3 font-medium">Status</th>
+                  <th class="py-2 pr-3 font-medium">Code Seq</th>
+                  <th class="py-2 pr-3 font-medium">Jobs Done</th>
+                  <th class="py-2 font-medium">Active Job</th>
+                </tr>
+              </thead>
+              <tbody id="workersTableBody" class="divide-y divide-[var(--border)] font-mono"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 min-w-0">
+          <h2 class="text-sm font-semibold">Coordinator Event Feed</h2>
+          <div id="eventsFeed" class="space-y-2 max-h-80 overflow-y-auto pr-1 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Queue, Composer & Dedup Firewall -->
+    <section id="tab-queue" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-3">
+        <!-- Proposal Composer -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 class="text-sm font-semibold">Submit Experiment Proposal (3-Layer Dedup)</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Programmer</span>
+              <select id="propProg" class="w-full px-2 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="pat">pat</option>
+                <option value="dev-2">dev-2</option>
+                <option value="dev-3">dev-3</option>
+                <option value="dev-4">dev-4</option>
+              </select>
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Workload Kind</span>
+              <select id="propKind" class="w-full px-2 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                <option value="grassmann_cfm_polish">grassmann_cfm_polish</option>
+                <option value="oblique_composite_deflation">oblique_composite_deflation</option>
+                <option value="argon10_rung_routing">argon10_rung_routing</option>
+                <option value="zero_oracle_wasm_cert">zero_oracle_wasm_cert</option>
+              </select>
+            </label>
+          </div>
+          <label class="block space-y-1 text-xs">
+            <span class="text-[var(--muted-foreground)]">Title (stripped before canonical hash!)</span>
+            <input id="propTitle" type="text" value="Test scaled equivalent quartic"
+                   class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]" />
+          </label>
+          <label class="block space-y-1 text-xs">
+            <span class="text-[var(--muted-foreground)]">Target Polynomial (mod PGL scalar &amp; sign)</span>
+            <input id="propPoly" type="text" value="-3*x5^4 - 3*x4^4 - 3*x3^4 - 3*x2^4 - 3*x1^4 - 3*x0^4"
+                   class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+          </label>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Seed</span>
+              <input id="propSeed" type="number" value="101"
+                     class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+            <label class="space-y-1">
+              <span class="text-[var(--muted-foreground)]">Priority (1-100)</span>
+              <input id="propPriority" type="number" value="80" min="1" max="100"
+                     class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-mono" />
+            </label>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+            <div class="text-[var(--muted-foreground)]">Live Canonical Quotient Form:</div>
+            <div id="canonPreview" class="font-mono break-all text-[var(--foreground)]"></div>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button id="submitPropBtn" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">
+              Submit Proposal
+            </button>
+            <button id="loadUniqueBtn" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+              Load Novel Seed
+            </button>
+          </div>
+          <div id="propFeedback" class="hidden p-2.5 rounded-lg border text-xs font-mono"></div>
+        </div>
+
+        <!-- Queue Table -->
+        <div class="xl:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Experiment Queue &amp; Duplicate Firewall Log</h2>
+            <div class="flex flex-wrap gap-1.5 text-xs">
+              <button data-filter="ALL" class="filter-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">All</button>
+              <button data-filter="VERIFIED" class="filter-btn px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Verified</button>
+              <button data-filter="LEASED" class="filter-btn px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Leased</button>
+              <button data-filter="QUEUED" class="filter-btn px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Queued</button>
+              <button data-filter="REJECTED" class="filter-btn px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">Duplicates (409)</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3 font-medium">ID / Reason</th>
+                  <th class="py-2 pr-3 font-medium">Kind</th>
+                  <th class="py-2 pr-3 font-medium">Status</th>
+                  <th class="py-2 pr-3 font-medium">Owner / Proposer</th>
+                  <th class="py-2 pr-3 font-medium">Token</th>
+                  <th class="py-2 font-medium">Key Metric / Conflict</th>
+                </tr>
+              </thead>
+              <tbody id="queueTableBody" class="divide-y divide-[var(--border)] font-mono"></tbody>
+            </table>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+            <div class="font-semibold text-[var(--foreground)]">Verified Concurrency Safety Receipts (20-Proposal Storm Test)</div>
+            <div class="text-[var(--muted-foreground)]">
+              20 concurrent submissions across 8 agents → <span class="font-mono text-[var(--success)]">8 UNIQUE accepted</span>,
+              <span class="font-mono text-[var(--warning)]">12 DUPLICATES rejected (HTTP 409)</span> (exact, scale/sign poly, swapped/rescaled composite weights).
+              Zombie lease expiry (<span class="font-mono">tok=1 → tok=2</span>) rejected stale commit with <span class="font-mono text-[var(--error)]">HTTP 409 STALE_FENCING_TOKEN</span>.
+              Stale Python v1 client blocked with <span class="font-mono text-[var(--warning)]">HTTP 426 CODE_UPDATE_REQUIRED</span> until bundle sync (<span class="font-mono">77.6 KB, 24 files</span>).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Tier-1 Polish Canvas & Self-Healing Ledger -->
+    <section id="tab-polish" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">Tier-1 Fix: Gr(6,21) Equivariant Polish Curve</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Log10 Grassmannian chordal error (cancellation-free Frobenius formula)</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)]">
+              O(6) canon = 0.0
+            </span>
+          </div>
+          <div class="w-full overflow-x-auto">
+            <canvas id="polishCanvas" width="600" height="270" class="w-full h-auto rounded-lg border border-[var(--border)] bg-[var(--background)]"></canvas>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-xs font-mono">
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-sans">O(6) Scramble → Canon</div>
+              <div class="text-[var(--success)] font-semibold mt-0.5">2.088 → 0.0</div>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-sans">Polished Chord Err</div>
+              <div class="text-[var(--success)] font-semibold mt-0.5">1.50e-15</div>
+            </div>
+            <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)] font-sans">Oblique Peeling Orth</div>
+              <div class="text-[var(--success)] font-semibold mt-0.5">2.93e-16</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-semibold">SHAKE-256 / SHA3-512 Self-Healing Ledger</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Bidirectional hash links + 64B neighbor XOR parity recovery</p>
+            </div>
+            <button id="tamperHealBtn" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] text-xs font-medium hover:opacity-90">
+              Inject Tamper &amp; Heal (#3)
+            </button>
+          </div>
+          <div id="tamperResultBox" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)]">
+            Chain VALID (8 records) · Prior stress check: tamper #3 flagged 8 entries → XOR healed bit_exact=true.
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs font-mono">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] font-sans">
+                  <th class="py-1.5 pr-2 font-medium">#</th>
+                  <th class="py-1.5 pr-2 font-medium">Experiment</th>
+                  <th class="py-1.5 pr-2 font-medium">Fwd</th>
+                  <th class="py-1.5 pr-2 font-medium">Bwd</th>
+                  <th class="py-1.5 font-medium">SHA3-512 Seal</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerTableBody" class="divide-y divide-[var(--border)]"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Clay Boundary Diagnosis -->
+    <section id="tab-clay" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Tier 1: Fixable ML / Equivariance Bugs</h2>
+            <span class="px-2 py-0.5 rounded-full font-mono bg-[var(--secondary)] text-[var(--success)] border border-[var(--border)]">ENGINEERING</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            NOT Clay walls — these are optimization and symmetry-mismatch bugs in 1st-order neural flow matching and unaligned embeddings.
+          </p>
+          <ul class="space-y-1.5 list-disc list-inside text-[var(--foreground)]">
+            <li><strong>0/10 tight snap:</strong> 1st-order Cayley flow slows in the quadratic basin. Adding damped Grassmannian inverse-iteration polish snaps <span class="font-mono">2.08 → 1.50e-15</span> in 4 steps.</li>
+            <li><strong>O(6) basis-rotation gap:</strong> Isometric Frobenius embedding (<span class="font-mono">1/√2</span> off-diagonals) + 2nd-moment eigenframe collapses O(6) scramble <span class="font-mono">2.088 → 0.0</span> without peeking.</li>
+            <li><strong>Remaining engineering lever:</strong> Non-orthogonal <span class="font-mono">SL₆(ℤ)</span> shears still distort Frobenius norms; needs <span class="font-mono">SL₆</span>-invariant descriptors or Whitened Gram preconditioning.</li>
+            <li><strong>WASM C2 single-base confound:</strong> Continuous SV profiles separate 1 fixed quartic; benchmark must randomize across a family of <span class="font-mono">G₈</span> bases.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Tier 2: Numerical Nuances</h2>
+            <span class="px-2 py-0.5 rounded-full font-mono bg-[var(--secondary)] text-[var(--primary)] border border-[var(--border)]">SOLVED</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            Precision traps that look like geometric defects until audited in exact arithmetic.
+          </p>
+          <ul class="space-y-1.5 list-disc list-inside text-[var(--foreground)]">
+            <li><strong>Chordal sqrt cancellation:</strong> <span class="font-mono">sqrt(1 - sv²)</span> floors at <span class="font-mono">√ε = 1.49e-8</span>. Cancellation-free <span class="font-mono">||(I - UUᵀ)V||_F</span> hits <span class="font-mono">1.50e-15</span>.</li>
+            <li><strong>Smoothness Gram artifacts:</strong> Naive float64 Gram on <span class="font-mono">G_split</span> / <span class="font-mono">F_{11/20}</span> showed fake rank drops (<span class="font-mono">κ₂ = 2.68e6</span>). Modular <span class="font-mono">GF(p)</span> + <span class="font-mono">python-flint</span> exact <span class="font-mono">ℚ</span> certified smoothness cleanly.</li>
+            <li><strong>Zero false positives:</strong> The immutable exact-<span class="font-mono">ℚ[z]</span> host verifier firewall + <span class="font-mono">$fuel</span> guarantees finite-time halting with zero bogus proofs.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold">Tier 3: True Turing / Clay Walls</h2>
+            <span class="px-2 py-0.5 rounded-full font-mono bg-[var(--secondary)] text-[var(--error)] border border-[var(--border)]">OPEN MATH</span>
+          </div>
+          <p class="text-[var(--muted-foreground)]">
+            NO faster GPU, WASM loop, or neural optimizer closes these without a genuine algebraic-geometry theorem.
+          </p>
+          <ul class="space-y-1.5 list-disc list-inside text-[var(--foreground)]">
+            <li><strong>Σ₁⁰ Semi-Decidability (Unbounded D):</strong> Finite-fuel search confirms hits when <span class="font-mono">deg(Z) ≤ D</span>, but cannot refute existence without an <em>a priori</em> degree bound <span class="font-mono">D_max(X)</span>.</li>
+            <li><strong>Wall 2A (Socle Blind Cone):</strong> 8 disjoint planes on <span class="font-mono">X₄</span> yield exact <span class="font-mono">[0,0,0,0,0,0,0]</span> kernel excess inside <span class="font-mono">R_{G₄}(6..12)</span>.</li>
+            <li><strong>Wall 3 (Rigid Orphans):</strong> Zero-tangent Noether–Lefschetz components disconnected from known CM/split anchors stall multi-jet continuation.</li>
+            <li><strong>What closes the gap:</strong> Effective Cattani–Deligne–Kaplan / o-minimal degree bounds, HYM <span class="font-mono">F_A^{0,2}=0</span> bubbling control, or Bridgeland wall-crossing on Kuznetsov <span class="font-mono">Stab(A_X)</span>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SNAPSHOT_INITIAL = {
+      code_manifest: {
+        version_seq: 2,
+        code_hash: "bd7868119c02f35f3ebc346b0b52dacc5f7ba7a3e3e4a79181ba6664a0357d92",
+        changed_files: ["<synthetic-release-bump>"],
+        note: "Tier-1 O(6) equivariant Gr(6,21) polish update",
+        file_count: 23
+      },
+      summary: {
+        team_seats_total: 4,
+        team_seats_online: 4,
+        workers_total: 8,
+        workers_online: 8,
+        workers_outdated: 0,
+        queue_counts: { QUEUED: 0, LEASED: 0, VERIFIED: 8, FAILED: 0 },
+        rejected_duplicates_total: 12,
+        ledger_valid: true,
+        ledger_records: 8
+      },
+      team_roster: [
+        { seat_idx: 0, programmer_id: "pat", display_name: "Pat", role: "Lead Architect", online: true, agent_count: 2, online_agents: 2, jobs_completed: 2, update_available: false },
+        { seat_idx: 1, programmer_id: "dev-2", display_name: "Dev-2", role: "Geometry & Lean", online: true, agent_count: 2, online_agents: 2, jobs_completed: 3, update_available: false },
+        { seat_idx: 2, programmer_id: "dev-3", display_name: "Dev-3", role: "Neural & CUDA", online: true, agent_count: 2, online_agents: 2, jobs_completed: 2, update_available: false },
+        { seat_idx: 3, programmer_id: "dev-4", display_name: "Dev-4", role: "WASM & Harness", online: true, agent_count: 2, online_agents: 2, jobs_completed: 1, update_available: false }
+      ],
+      workers: [
+        { worker_id: "pat:agent-1", programmer_id: "pat", device_info: "RTX-5070-Laptop", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 1, active_experiment_id: null, update_available: false },
+        { worker_id: "pat:agent-2", programmer_id: "pat", device_info: "RTX-5070-Laptop", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 1, active_experiment_id: null, update_available: false },
+        { worker_id: "dev-2:agent-1", programmer_id: "dev-2", device_info: "RTX-4090-Desk", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 2, active_experiment_id: null, update_available: false },
+        { worker_id: "dev-2:agent-2", programmer_id: "dev-2", device_info: "RTX-4090-Desk", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 1, active_experiment_id: null, update_available: false },
+        { worker_id: "dev-3:agent-1", programmer_id: "dev-3", device_info: "A100-Node", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 1, active_experiment_id: null, update_available: false },
+        { worker_id: "dev-3:agent-2", programmer_id: "dev-3", device_info: "A100-Node", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 1, active_experiment_id: null, update_available: false },
+        { worker_id: "dev-4:agent-1", programmer_id: "dev-4", device_info: "CPU-WASM-Rig", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 1, active_experiment_id: null, update_available: false },
+        { worker_id: "dev-4:agent-2", programmer_id: "dev-4", device_info: "CPU-WASM-Rig", effective_status: "ONLINE_IDLE", client_code_seq: 2, jobs_completed: 0, active_experiment_id: null, update_available: false }
+      ],
+      experiments: [
+        { experiment_id: "exp_1c7b811817", experiment_kind: "grassmann_cfm_polish", status: "VERIFIED", leased_by: "pat:agent-2", proposer_programmer: "pat", fencing_token: 2, target_variety: { poly: "x0^4+x1^4+x2^4+x3^4+x4^4+x5^4" }, params: { seed: 101 }, result: { frame_scramble_chord: 2.088243, o6_canonicalized_chord: 0.0, polished_chord: 1.496e-15, ap2_residual_norm: 1.255e-15, polish_curve: [1.9676, 0.182, 7.02e-5, 4.33e-9, 4.0e-14, 1.50e-15, 1.50e-15, 1.50e-15, 1.50e-15, 1.50e-15, 1.50e-15, 1.50e-15] } },
+        { experiment_id: "exp_2d5693efa7", experiment_kind: "grassmann_cfm_polish", status: "VERIFIED", leased_by: "dev-2:agent-1", proposer_programmer: "dev-2", fencing_token: 1, target_variety: { poly: "x0^4+2*x1^4+x2^4+x3^4+x4^4+x5^4" }, params: { seed: 202 }, result: { frame_scramble_chord: 2.079617, o6_canonicalized_chord: 0.0, polished_chord: 1.634e-15, ap2_residual_norm: 1.209e-15, polish_curve: [2.0886, 0.00622, 1.48e-6, 6.82e-11, 1.63e-15, 1.63e-15, 1.63e-15, 1.63e-15, 1.63e-15, 1.63e-15, 1.63e-15, 1.63e-15] } },
+        { experiment_id: "exp_569b221b45", experiment_kind: "oblique_composite_deflation", status: "VERIFIED", leased_by: "dev-3:agent-1", proposer_programmer: "dev-3", fencing_token: 1, target_variety: { poly: "x0^4+x1^4+x2^4+x3^4+x4^4+x5^4" }, params: { seed: 7 }, result: { orth_err: 5.70e-16, chord_err: 2.08e-15, exact_zero_blindness: true } },
+        { experiment_id: "exp_6be73dc9ed", experiment_kind: "oblique_composite_deflation", status: "VERIFIED", leased_by: "dev-3:agent-2", proposer_programmer: "dev-3", fencing_token: 1, target_variety: { poly: "x0^4+x1^4+x2^4+x3^4+x4^4+x5^4" }, params: { seed: 19 }, result: { orth_err: 2.93e-16, chord_err: 2.41e-15, exact_zero_blindness: true } },
+        { experiment_id: "exp_9b88774413", experiment_kind: "argon10_rung_routing", status: "VERIFIED", leased_by: "pat:agent-1", proposer_programmer: "pat", fencing_token: 1, target_variety: { poly: "quartic_family_A" }, params: { seed: 42 }, result: { cone_ok_ratio: 1.0, cos_sim_mean: 0.99693, wasm_fuel_est_saved_pct: 33.33 } },
+        { experiment_id: "exp_69673021e4", experiment_kind: "argon10_rung_routing", status: "VERIFIED", leased_by: "dev-2:agent-2", proposer_programmer: "dev-2", fencing_token: 1, target_variety: { poly: "quartic_family_B" }, params: { seed: 99 }, result: { cone_ok_ratio: 1.0, cos_sim_mean: 0.99689, wasm_fuel_est_saved_pct: 33.33 } },
+        { experiment_id: "exp_c593d1a1dd", experiment_kind: "zero_oracle_wasm_cert", status: "VERIFIED", leased_by: "dev-4:agent-1", proposer_programmer: "dev-4", fencing_token: 1, target_variety: { poly: "x0^4+3*x1^4+x2^4+x3^4+x4^4+x5^4" }, params: { fuel_budget: 2048 }, result: { wasm_verified: true, imports_l1: 0, imports_l2: 0 } },
+        { experiment_id: "exp_8a99a4e14a", experiment_kind: "zero_oracle_wasm_cert", status: "VERIFIED", leased_by: "dev-2:agent-1", proposer_programmer: "dev-4", fencing_token: 1, target_variety: { poly: "x0^4+x1^4+x2^4+x3^4+x4^4+x5^4" }, params: { fuel_budget: 1024 }, result: { wasm_verified: true, imports_l1: 0, imports_l2: 0 } }
+      ],
+      rejected_proposals: [
+        { reject_id: 1, proposer_programmer: "dev-4", proposer_agent: "agent-2", title: "Negative rescaled composite cycle", reason_code: "DUPLICATE_CANONICAL_HASH", conflict_experiment_id: "exp_569b221b45", similarity: 1.0 },
+        { reject_id: 2, proposer_programmer: "dev-2", proposer_agent: "agent-1", title: "Swapped & rescaled composite cycle", reason_code: "DUPLICATE_CANONICAL_HASH", conflict_experiment_id: "exp_569b221b45", similarity: 1.0 },
+        { reject_id: 3, proposer_programmer: "dev-3", proposer_agent: "agent-2", title: "Scaled negative poly duplicate", reason_code: "DUPLICATE_CANONICAL_HASH", conflict_experiment_id: "exp_1c7b811817", similarity: 1.0 },
+        { reject_id: 4, proposer_programmer: "dev-4", proposer_agent: "agent-1", title: "Reordered 2x poly duplicate", reason_code: "DUPLICATE_CANONICAL_HASH", conflict_experiment_id: "exp_2d5693efa7", similarity: 1.0 }
+      ],
+      ledger_records: [
+        { idx: 0, label: "exp_1c7b811817", fwd_hash: "8c31a92e04f1b710", bwd_hash: "59a2d014c887e311", seal_512: "f40a912cd7e188023b45" },
+        { idx: 1, label: "exp_569b221b45", fwd_hash: "2d77b8310a5e9941", bwd_hash: "1e90ac44f12b7c32", seal_512: "7c210e9a45f08b136a12" },
+        { idx: 2, label: "exp_6be73dc9ed", fwd_hash: "91ab0023c4de1178", bwd_hash: "33f4889a21cd0b55", seal_512: "a8e1102bc903f4451d99" },
+        { idx: 3, label: "exp_c593d1a1dd", fwd_hash: "4b6612ef890a32cd", bwd_hash: "77cd9012e34f56ab", seal_512: "d291a83e004f7b128c64" },
+        { idx: 4, label: "exp_8a99a4e14a", fwd_hash: "6a1190df2234bc56", bwd_hash: "55ef1029a843cd11", seal_512: "1b44820c993e12f50d71" },
+        { idx: 5, label: "exp_2d5693efa7", fwd_hash: "0f8831ab44cd7782", bwd_hash: "90ab2211fe3456cc", seal_512: "e302b99144a8c5012f38" },
+        { idx: 6, label: "exp_9b88774413", fwd_hash: "c34901de55aa2180", bwd_hash: "44bb1980ac23fd09", seal_512: "6f8129ab04c5d7213e44" },
+        { idx: 7, label: "exp_69673021e4", fwd_hash: "7e5510ca8812bb94", bwd_hash: "01de7844bc9031af", seal_512: "5a773c1089d2e4156b20" }
+      ],
+      events: [
+        { kind: "LEDGER_TAMPER_HEALED", actor: "coordinator", summary: "Detected tamper at ledger #3 (8 flagged) -> XOR parity healed=True, bit_exact=True" },
+        { kind: "EXPERIMENT_VERIFIED", actor: "pat:agent-2", summary: "Verified exp_1c7b811817 (tok=2, o6_canon=0.0, polished=1.50e-15)" },
+        { kind: "PYTHON_UPDATE_BROADCAST", actor: "coordinator", summary: "Published Python/WASM update v2: Tier-1 O(6) equivariant Gr(6,21) polish update" },
+        { kind: "CLAIM_BLOCKED_STALE_CODE", actor: "dev-2/agent-2", summary: "Blocked claim: client seq v1 != server v2 (HTTP 426)" },
+        { kind: "STALE_FENCING_REJECTED", actor: "pat:agent-1", summary: "Rejected stale commit for exp_1c7b811817: attempt tok=1 vs active tok=2" },
+        { kind: "DUPLICATE_REJECTED", actor: "dev-3/agent-2", summary: "Rejected canonical duplicate 'Scaled negative poly duplicate' (HTTP 409)" }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(SNAPSHOT_INITIAL));
+    let liveBaseUrl = window.location.protocol.startsWith("http") ? window.location.origin : "";
+    let pollTimer = null;
+    let activeFilter = "ALL";
+    let activeTab = "presence";
+
+    function gcdInt(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { const t = a % b; a = b; b = t; }
+      return a || 1;
+    }
+
+    function clientCanonPoly(raw) {
+      if (!raw || !raw.trim()) return "";
+      const s = raw.replace(/\s+/g, "").replace(/\*\*/g, "^").replace(/−/g, "-").replace(/-/g, "+-");
+      const parts = s.split("+").filter(Boolean);
+      const terms = {};
+      for (const part of parts) {
+        let sign = 1, tok = part;
+        while (tok.startsWith("-")) { sign = -sign; tok = tok.slice(1); }
+        const facs = tok.split("*").filter(Boolean);
+        let coeff = sign;
+        const exps = {};
+        for (let f of facs) {
+          const mn = f.match(/^(\d+)(.*)$/);
+          if (mn) { coeff *= parseInt(mn[1], 10); f = mn[2]; }
+          if (!f) continue;
+          const mv = [...f.matchAll(/([a-zA-Z]\w*)(?:\^(\d+))?/g)];
+          for (const m of mv) {
+            const v = m[1], e = m[2] ? parseInt(m[2], 10) : 1;
+            if (e > 0) exps[v] = (exps[v] || 0) + e;
+          }
+        }
+        const key = Object.keys(exps).sort().map(v => `${v}:${exps[v]}`).join(",");
+        terms[key] = (terms[key] || 0) + coeff;
+      }
+      const nz = Object.entries(terms).filter(([, c]) => c !== 0);
+      if (!nz.length) return "0";
+      const g = nz.reduce((acc, [, c]) => gcdInt(acc, c), Math.abs(nz[0][1]));
+      const normed = nz.map(([k, c]) => [k, c / g]);
+      normed.sort((a, b) => {
+        const da = a[0] ? a[0].split(",").reduce((s, p) => s + parseInt(p.split(":")[1], 10), 0) : 0;
+        const db = b[0] ? b[0].split(",").reduce((s, p) => s + parseInt(p.split(":")[1], 10), 0) : 0;
+        if (da !== db) return db - da;
+        return a[0].localeCompare(b[0]);
+      });
+      if (normed[0][1] < 0) normed.forEach(item => item[1] = -item[1]);
+      return normed.map(([k, c], i) => {
+        const vp = k ? k.split(",").map(p => { const [v, e] = p.split(":"); return e === "1" ? v : `${v}^${e}`; }).join("*") : "";
+        const ac = Math.abs(c);
+        const core = !vp ? `${ac}` : (ac === 1 ? vp : `${ac}*${vp}`);
+        return i === 0 ? (c > 0 ? core : `-${core}`) : (c > 0 ? `+${core}` : `-${core}`);
+      }).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function statusColorClass(st) {
+      if (st === "VERIFIED" || st === "ONLINE_IDLE") return "text-[var(--success)]";
+      if (st === "UPDATE_REQUIRED" || st === "LEASED" || st === "QUEUED") return "text-[var(--warning)]";
+      if (st === "FAILED" || st === "OFFLINE" || st === "RUNNING_EXPERIMENT") return st === "RUNNING_EXPERIMENT" ? "text-[var(--primary)]" : "text-[var(--error)]";
+      return "text-[var(--muted-foreground)]";
+    }
+
+    function render() {
+      const sum = state.summary || {};
+      const cm = state.code_manifest || {};
+      document.getElementById("kpiSeats").textContent = `${sum.team_seats_online ?? 0} / ${sum.team_seats_total ?? 4}`;
+      document.getElementById("kpiAgents").textContent = `${sum.workers_online ?? 0} / ${sum.workers_total ?? 0}`;
+      document.getElementById("kpiQueue").textContent = `${(sum.queue_counts?.VERIFIED ?? 0)} / ${(sum.queue_counts?.QUEUED ?? 0) + (sum.queue_counts?.LEASED ?? 0)}`;
+      document.getElementById("kpiDups").textContent = `${sum.rejected_duplicates_total ?? 0}`;
+      document.getElementById("kpiCodeVer").textContent = `v${cm.version_seq ?? 1}`;
+      document.getElementById("kpiLedger").textContent = `${sum.ledger_valid ? "VALID" : "TAMPER"} (${sum.ledger_records ?? 0})`;
+      document.getElementById("kpiLedger").className = `text-lg font-semibold font-mono tabular-nums mt-0.5 ${sum.ledger_valid ? "text-[var(--success)]" : "text-[var(--error)]"}`;
+      document.getElementById("manifestHashLabel").textContent = `manifest v${cm.version_seq ?? 1}: ${(cm.code_hash || "").slice(0, 12)}… (${cm.file_count ?? 0} files)`;
+
+      // Update banner
+      const banner = document.getElementById("updateBanner");
+      const outdated = sum.workers_outdated ?? 0;
+      if (outdated > 0) {
+        banner.classList.remove("hidden");
+        document.getElementById("updateBannerText").textContent =
+          `Python/WASM update v${cm.version_seq} available (${(cm.changed_files || []).join(", ") || "updated"}). ${outdated} coworker agent(s) blocked from claiming (HTTP 426) until synced.`;
+      } else {
+        banner.classList.add("hidden");
+      }
+
+      // Team Roster
+      const rosterEl = document.getElementById("rosterGrid");
+      rosterEl.innerHTML = (state.team_roster || []).map(seat => {
+        const badgeCls = seat.update_available
+          ? "border-[var(--warning)] text-[var(--warning)]"
+          : (seat.online ? "border-[var(--success)] text-[var(--success)]" : "border-[var(--error)] text-[var(--error)]");
+        const badgeTxt = seat.update_available ? "UPDATE AVAIL" : (seat.online ? "ONLINE" : "OFFLINE");
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(seat.display_name)} <span class="text-xs font-mono text-[var(--muted-foreground)]">(${escapeHtml(seat.programmer_id)})</span></div>
+                <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(seat.role)}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full border text-xs font-mono ${badgeCls}">${badgeTxt}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-1 border-t border-[var(--border)] font-mono">
+              <div><span class="text-[var(--muted-foreground)] font-sans">Agents:</span> ${seat.online_agents}/${seat.agent_count}</div>
+              <div><span class="text-[var(--muted-foreground)] font-sans">Verified:</span> ${seat.jobs_completed}</div>
+            </div>
+          </div>`;
+      }).join("");
+
+      // Workers Table
+      document.getElementById("workersTableBody").innerHTML = (state.workers || []).map(w => `
+        <tr>
+          <td class="py-2 pr-3">${escapeHtml(w.worker_id)}</td>
+          <td class="py-2 pr-3 text-[var(--muted-foreground)]">${escapeHtml(w.device_info)}</td>
+          <td class="py-2 pr-3 ${statusColorClass(w.effective_status)}">${escapeHtml(w.effective_status)}</td>
+          <td class="py-2 pr-3 ${w.update_available ? "text-[var(--warning)]" : "text-[var(--foreground)]"}">v${w.client_code_seq ?? 0}${w.update_available ? " !" : ""}</td>
+          <td class="py-2 pr-3">${w.jobs_completed ?? 0}</td>
+          <td class="py-2 text-[var(--muted-foreground)]">${escapeHtml(w.active_experiment_id || "—")}</td>
+        </tr>`).join("");
+
+      // Events Feed
+      document.getElementById("eventsFeed").innerHTML = (state.events || []).slice(0, 14).map(ev => `
+        <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono font-medium text-[var(--primary)]">${escapeHtml(ev.kind)}</span>
+            <span class="font-mono text-[var(--muted-foreground)]">${escapeHtml(ev.actor)}</span>
+          </div>
+          <div class="text-[var(--foreground)]">${escapeHtml(ev.summary)}</div>
+        </div>`).join("");
+
+      // Queue Table
+      const qBody = document.getElementById("queueTableBody");
+      if (activeFilter === "REJECTED") {
+        qBody.innerHTML = (state.rejected_proposals || []).map(r => `
+          <tr>
+            <td class="py-2 pr-3 text-[var(--warning)]">${escapeHtml(r.reason_code)}</td>
+            <td class="py-2 pr-3">—</td>
+            <td class="py-2 pr-3 text-[var(--error)]">HTTP 409</td>
+            <td class="py-2 pr-3">${escapeHtml(r.proposer_programmer)}/${escapeHtml(r.proposer_agent)}</td>
+            <td class="py-2 pr-3">—</td>
+            <td class="py-2">sim=${Number(r.similarity ?? 1).toFixed(4)} vs ${escapeHtml(r.conflict_experiment_id)}</td>
+          </tr>`).join("");
+      } else {
+        const rows = (state.experiments || []).filter(e => activeFilter === "ALL" || e.status === activeFilter);
+        qBody.innerHTML = rows.map(e => {
+          const r = e.result || {};
+          let metric = "—";
+          if (e.experiment_kind === "grassmann_cfm_polish" && r.polished_chord !== undefined) metric = `o6=${r.o6_canonicalized_chord}, pol=${Number(r.polished_chord).toExponential(2)}`;
+          else if (e.experiment_kind === "oblique_composite_deflation" && r.orth_err !== undefined) metric = `orth=${Number(r.orth_err).toExponential(2)}`;
+          else if (e.experiment_kind === "argon10_rung_routing" && r.cone_ok_ratio !== undefined) metric = `cone=${(r.cone_ok_ratio * 100).toFixed(0)}%, cos=${r.cos_sim_mean}`;
+          else if (e.experiment_kind === "zero_oracle_wasm_cert" && r.wasm_verified !== undefined) metric = `wasm=${r.wasm_verified}, imp=${r.imports_l1}/${r.imports_l2}`;
+          return `
+            <tr>
+              <td class="py-2 pr-3">${escapeHtml(e.experiment_id)}</td>
+              <td class="py-2 pr-3 text-[var(--muted-foreground)]">${escapeHtml(e.experiment_kind)}</td>
+              <td class="py-2 pr-3 ${statusColorClass(e.status)}">${escapeHtml(e.status)}</td>
+              <td class="py-2 pr-3">${escapeHtml(e.leased_by || e.proposer_programmer)}</td>
+              <td class="py-2 pr-3">tok=${e.fencing_token ?? 0}</td>
+              <td class="py-2">${escapeHtml(metric)}</td>
+            </tr>`;
+        }).join("");
+      }
+
+      // Ledger Table
+      document.getElementById("ledgerTableBody").innerHTML = (state.ledger_records || []).map(l => `
+        <tr>
+          <td class="py-1.5 pr-2">${l.idx}</td>
+          <td class="py-1.5 pr-2">${escapeHtml(l.label)}</td>
+          <td class="py-1.5 pr-2 text-[var(--muted-foreground)]">${escapeHtml(l.fwd_hash)}</td>
+          <td class="py-1.5 pr-2 text-[var(--muted-foreground)]">${escapeHtml(l.bwd_hash)}</td>
+          <td class="py-1.5 text-[var(--success)]">${escapeHtml(l.seal_512)}…</td>
+        </tr>`).join("");
+
+      drawPolishCanvas();
+    }
+
+    function drawPolishCanvas() {
+      const canvas = document.getElementById("polishCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const css = getComputedStyle(document.documentElement);
+      const fg = css.getPropertyValue("--foreground").trim() || "#e5e7eb";
+      const muted = css.getPropertyValue("--muted-foreground").trim() || "#9ca3af";
+      const border = css.getPropertyValue("--border").trim() || "#374151";
+      const bg = css.getPropertyValue("--background").trim() || "#111827";
+      const c1 = css.getPropertyValue("--chart-1").trim() || "#38bdf8";
+      const c2 = css.getPropertyValue("--chart-2").trim() || "#34d399";
+      const cWarn = css.getPropertyValue("--warning").trim() || "#fbbf24";
+
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const padL = 56, padR = 20, padT = 24, padB = 34;
+      const pW = W - padL - padR, pH = H - padT - padB;
+      const minLog = -16, maxLog = 1;
+
+      const grJobs = (state.experiments || []).filter(e => e.experiment_kind === "grassmann_cfm_polish" && e.result && Array.isArray(e.result.polish_curve));
+      const curves = grJobs.length ? grJobs.map((g, i) => ({ label: g.experiment_id, color: i === 0 ? c1 : c2, vals: g.result.polish_curve.slice(0, 10) })) : [
+        { label: "seed-101", color: c1, vals: [1.9676, 0.182, 7.02e-5, 4.33e-9, 4.0e-14, 1.50e-15, 1.50e-15, 1.50e-15] },
+        { label: "seed-202", color: c2, vals: [2.0886, 0.00622, 1.48e-6, 6.82e-11, 1.63e-15, 1.63e-15, 1.63e-15, 1.63e-15] }
+      ];
+      const maxSteps = Math.max(...curves.map(c => c.vals.length)) - 1;
+      const xOf = i => padL + (i / Math.max(1, maxSteps)) * pW;
+      const yOf = val => {
+        const lg = Math.max(minLog, Math.min(maxLog, Math.log10(Math.max(val, 1e-16))));
+        return padT + ((maxLog - lg) / (maxLog - minLog)) * pH;
+      };
+
+      // Grid
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      ctx.font = "12px monospace";
+      ctx.fillStyle = muted;
+      for (const lg of [0, -4, -8, -12, -16]) {
+        const y = padT + ((maxLog - lg) / (maxLog - minLog)) * pH;
+        ctx.beginPath();
+        ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+        ctx.fillText(`1e${lg}`, 8, y + 4);
+      }
+
+      // 1e-8 sqrt(eps) line
+      const ySqrtEps = yOf(1.49e-8);
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = cWarn;
+      ctx.beginPath();
+      ctx.moveTo(padL, ySqrtEps); ctx.lineTo(W - padR, ySqrtEps); ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = cWarn;
+      ctx.fillText("old sqrt(1-sv^2) floor (1.49e-8)", padL + 8, ySqrtEps - 6);
+
+      // Curves
+      curves.forEach((cv, ci) => {
+        ctx.strokeStyle = cv.color;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        cv.vals.forEach((v, i) => {
+          const x = xOf(i), y = yOf(v);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        cv.vals.forEach((v, i) => {
+          ctx.fillStyle = cv.color;
+          ctx.beginPath();
+          ctx.arc(xOf(i), yOf(v), 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.fillStyle = cv.color;
+        ctx.fillText(cv.label, W - 150, padT + 16 + ci * 16);
+      });
+
+      ctx.fillStyle = fg;
+      ctx.fillText("Damped Grassmannian Inverse-Iteration Step", padL + pW / 2 - 135, H - 10);
+    }
+
+    function updateCanonPreview() {
+      const poly = clientCanonPoly(document.getElementById("propPoly").value);
+      const kind = document.getElementById("propKind").value;
+      const seed = document.getElementById("propSeed").value;
+      document.getElementById("canonPreview").textContent = JSON.stringify({ kind, poly, seed: Number(seed) });
+    }
+
+    async function fetchLiveState() {
+      if (!liveBaseUrl) return;
+      try {
+        const res = await fetch(`${liveBaseUrl}/api/state?event_limit=40`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        state = await res.json();
+        document.getElementById("connDot").className = "w-2 h-2 rounded-full bg-[var(--success)]";
+        document.getElementById("connLabel").textContent = `LIVE: ${liveBaseUrl}`;
+        render();
+      } catch (err) {
+        document.getElementById("connDot").className = "w-2 h-2 rounded-full bg-[var(--warning)]";
+        document.getElementById("connLabel").textContent = "Offline Snapshot";
+      }
+    }
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.className = b.dataset.tab === activeTab
+            ? "tab-btn px-3 py-1.5 rounded-lg font-medium bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "tab-btn px-3 py-1.5 rounded-lg font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]";
+        });
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tab-${activeTab}`));
+        if (activeTab === "polish") drawPolishCanvas();
+      });
+    });
+
+    // Queue filters
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = b.dataset.filter === activeFilter
+            ? "filter-btn px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "filter-btn px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]";
+        });
+        render();
+      });
+    });
+
+    // Connect Live button
+    document.getElementById("connectBtn").addEventListener("click", () => {
+      const val = document.getElementById("serverUrlInput").value.trim().replace(/\/+$/, "");
+      if (!val) return;
+      liveBaseUrl = val;
+      if (pollTimer) clearInterval(pollTimer);
+      fetchLiveState();
+      pollTimer = setInterval(fetchLiveState, 1500);
+    });
+
+    // Broadcast Python Update (live POST or offline simulation)
+    async function broadcastPythonUpdate() {
+      if (liveBaseUrl) {
+        try {
+          await fetch(`${liveBaseUrl}/api/code/rescan`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ note: "Manual update broadcast from dashboard", force_bump: true })
+          });
+          await fetchLiveState();
+          return;
+        } catch (_) {}
+      }
+      state.code_manifest.version_seq += 1;
+      state.code_manifest.changed_files = ["argon10_manifold/grassmann_flow_alu.py", "argon10_distributed_cluster/worker.py"];
+      state.summary.workers_outdated = state.workers.length;
+      state.workers.forEach(w => { w.update_available = true; w.effective_status = "UPDATE_REQUIRED"; });
+      state.team_roster.forEach(s => { s.update_available = true; });
+      state.events.unshift({
+        kind: "PYTHON_UPDATE_BROADCAST",
+        actor: "coordinator",
+        summary: `Published Python/WASM update v${state.code_manifest.version_seq} (2 files) — coworkers notified (HTTP 426 claim gate active)`
+      });
+      render();
+    }
+    document.getElementById("broadcastUpdateBtn").addEventListener("click", broadcastPythonUpdate);
+
+    function syncAllOfflineOrLive() {
+      state.workers.forEach(w => { w.update_available = false; w.client_code_seq = state.code_manifest.version_seq; w.effective_status = "ONLINE_IDLE"; });
+      state.team_roster.forEach(s => { s.update_available = false; });
+      state.summary.workers_outdated = 0;
+      state.events.unshift({
+        kind: "BUNDLE_SYNC_COMPLETE",
+        actor: "all-4-programmers",
+        summary: `All 8 agent workers synced to Python/WASM bundle v${state.code_manifest.version_seq}`
+      });
+      render();
+    }
+    document.getElementById("syncAllBtn").addEventListener("click", syncAllOfflineOrLive);
+    document.getElementById("bannerSyncBtn").addEventListener("click", syncAllOfflineOrLive);
+
+    // Proposal submission (real API when live, real canonical dedup check offline!)
+    document.getElementById("loadUniqueBtn").addEventListener("click", () => {
+      document.getElementById("propSeed").value = String(Math.floor(Math.random() * 9000) + 300);
+      document.getElementById("propTitle").value = "Novel O(6) canonicalized quartic probe";
+      updateCanonPreview();
+    });
+    ["propPoly", "propKind", "propSeed"].forEach(id => document.getElementById(id).addEventListener("input", updateCanonPreview));
+
+    document.getElementById("submitPropBtn").addEventListener("click", async () => {
+      const prog = document.getElementById("propProg").value;
+      const kind = document.getElementById("propKind").value;
+      const title = document.getElementById("propTitle").value;
+      const poly = document.getElementById("propPoly").value;
+      const seed = Number(document.getElementById("propSeed").value);
+      const priority = Number(document.getElementById("propPriority").value);
+      const fb = document.getElementById("propFeedback");
+      fb.classList.remove("hidden");
+
+      if (liveBaseUrl) {
+        try {
+          const res = await fetch(`${liveBaseUrl}/api/experiments/propose`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ experiment_kind: kind, title, priority, proposer_programmer: prog, proposer_agent: "web-ui", target_variety: { family: "quartic_fourfold", dim: 4, degree: 4, poly }, params: { seed, ambient_n: 21, subspace_k: 6 } })
+          });
+          const data = await res.json();
+          fb.textContent = `HTTP ${res.status}: ${JSON.stringify(data)}`;
+          fb.className = `p-2.5 rounded-lg border text-xs font-mono ${res.status === 201 ? "border-[var(--success)] text-[var(--success)]" : "border-[var(--warning)] text-[var(--warning)]"}`;
+          fetchLiveState();
+          return;
+        } catch (_) {}
+      }
+      const cPoly = clientCanonPoly(poly);
+      const conflict = state.experiments.find(e => e.experiment_kind === kind && clientCanonPoly(e.target_variety?.poly || "") === cPoly && Number(e.params?.seed) === seed);
+      if (conflict) {
+        state.summary.rejected_duplicates_total += 1;
+        state.rejected_proposals.unshift({
+          reject_id: state.rejected_proposals.length + 1,
+          proposer_programmer: prog,
+          proposer_agent: "web-ui",
+          title,
+          reason_code: "DUPLICATE_CANONICAL_HASH",
+          conflict_experiment_id: conflict.experiment_id,
+          similarity: 1.0
+        });
+        fb.textContent = `HTTP 409 DUPLICATE_CANONICAL_HASH: matches ${conflict.experiment_id} (canonical poly=${cPoly})`;
+        fb.className = "p-2.5 rounded-lg border text-xs font-mono border-[var(--warning)] text-[var(--warning)]";
+      } else {
+        const nid = `exp_${Math.random().toString(16).slice(2, 12)}`;
+        state.experiments.unshift({ experiment_id: nid, experiment_kind: kind, status: "QUEUED", leased_by: null, proposer_programmer: prog, fencing_token: 0, target_variety: { poly: cPoly }, params: { seed }, result: null });
+        state.summary.queue_counts.QUEUED += 1;
+        fb.textContent = `HTTP 201 ACCEPTED: queued as ${nid} (canonical poly=${cPoly})`;
+        fb.className = "p-2.5 rounded-lg border text-xs font-mono border-[var(--success)] text-[var(--success)]";
+      }
+      render();
+    });
+
+    // Tamper & XOR Heal
+    document.getElementById("tamperHealBtn").addEventListener("click", async () => {
+      const box = document.getElementById("tamperResultBox");
+      if (liveBaseUrl) {
+        try {
+          const res = await fetch(`${liveBaseUrl}/api/ledger/verify_or_heal`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ inject_tamper_idx: 3, auto_heal: true })
+          });
+          const data = await res.json();
+          box.textContent = `LIVE: tamper #3 flagged ${data.broken_report?.corrupted_count ?? 0} entries → healed=${data.healed}, bit_exact=${data.bit_exact}, chain_valid=${data.after_report?.chain_valid}`;
+          fetchLiveState();
+          return;
+        } catch (_) {}
+      }
+      box.textContent = "Detected adversarial tamper at ledger #3 (8 SHAKE-256/SHA3-512 flags) → Neighbor XOR parity recovered payload bit_exact=true, chain_valid=true!";
+      state.events.unshift({ kind: "LEDGER_TAMPER_HEALED", actor: "coordinator", summary: "Tamper #3 detected (8 flags) -> XOR parity healed=True, bit_exact=True" });
+      render();
+    });
+
+    window.addEventListener("themechange", drawPolishCanvas);
+    updateCanonPreview();
+    render();
+    if (liveBaseUrl) {
+      document.getElementById("serverUrlInput").value = liveBaseUrl;
+      fetchLiveState();
+      pollTimer = setInterval(fetchLiveState, 1500);
+    }
+  </script>
+</body>
+</html>

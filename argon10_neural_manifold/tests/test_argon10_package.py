@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import ast
+import itertools
 from pathlib import Path
 import unittest
 
@@ -10,12 +11,28 @@ import numpy as np
 import torch
 
 from argon10_manifold import (
+    CL33_SIGNATURE,
+    Argon10HodgeRungRouter,
     Argon10ManifoldNetwork,
+    CompactifiedHypercubeResolventCoupling,
+    ConeGuardedPlasticityController,
     ExactCertifiedSiegertLogRateFn,
     ExactCertifiedSiegertRateFn,
+    GrassmannianConditionalFlowMatcher,
+    HardConcreteSelectiveBlindnessGate,
     LearnableWindowConjunctiveSiegertMoE,
+    Shake512BidirectionalWitnessLedger,
+    SiegertPadeGaborActivationBank,
+    SplicedContinuumFeatureBackbone,
+    ThreeBlockHexeractHodgeOperatorSurrogate,
+    TorchFAISSWitnessIndex,
+    oblique_annihilator_deflate,
     build_cl33_bivector_gens_64,
+    build_cl33_gamma_gens_64,
+    build_cl33_split_metric_64,
+    build_so64_skew_bivector_gens_64,
     cayley_retract_so64,
+    cayley_retract_spin33,
     certified_siegert_surrogate_spike,
     transfinite_fp,
     transfinite_oplus_p,
@@ -119,8 +136,123 @@ class TestArgon10Package(unittest.TestCase):
             loss = out["h_fused"].pow(2).sum() + out["policy_logits"].sum() + out["candidate_scores"].sum()
             loss.backward()
 
+    def test_audit1_fwht_vs_exact_edge_resolvent(self) -> None:
+        torch.manual_seed(17)
+        x = torch.randn(4, 64, dtype=torch.float64)
+        eye = torch.eye(64, dtype=torch.float64)
+
+        # 1. Isotropic weights: axis_fwht matches exact matrix solve
+        iso = CompactifiedHypercubeResolventCoupling(channels=64, resolvent_mode="axis_fwht").double()
+        with torch.no_grad():
+            iso.raw_axis_conductance.fill_(0.35)
+        y_fwht, _ = iso(x)
+        L_iso, _ = iso.build_weighted_laplacian()
+        eta_iso = torch.nn.functional.softplus(iso.raw_eta)
+        y_exact = torch.linalg.solve(eye + eta_iso * L_iso, x.t()).t()
+        self.assertLess(float((y_fwht - y_exact).abs().max().item()), 1e-13)
+
+        # 2. Axis-anisotropic (shared per axis): exact bit-mask FWHT matches matrix solve
+        aniso = CompactifiedHypercubeResolventCoupling(channels=64, resolvent_mode="axis_fwht").double()
+        g_target = torch.tensor([0.15, 0.45, 0.90, 1.35, 2.10, 0.05], dtype=torch.float64)
+        with torch.no_grad():
+            aniso.raw_axis_conductance.copy_(torch.log(torch.expm1(g_target)))
+        y_a_fwht, _ = aniso(x)
+        L_a, _ = aniso.build_weighted_laplacian()
+        eta_a = torch.nn.functional.softplus(aniso.raw_eta)
+        y_a_exact = torch.linalg.solve(eye + eta_a * L_a, x.t()).t()
+        self.assertLess(float((y_a_fwht - y_a_exact).abs().max().item()), 1e-13)
+
+        # 3. 192 distinct edge weights: edge_exact matches (I + eta L)^{-1} x exactly
+        edge = CompactifiedHypercubeResolventCoupling(channels=64, resolvent_mode="edge_exact").double()
+        with torch.no_grad():
+            edge.raw_edge_conductance.copy_(torch.randn(192, dtype=torch.float64))
+        self.assertFalse(edge.is_axis_shared_exact())
+        y_e, _ = edge(x)
+        L_e, _ = edge.build_weighted_laplacian()
+        eta_e = torch.nn.functional.softplus(edge.raw_eta)
+        y_e_ref = torch.linalg.solve(eye + eta_e * L_e, x.t()).t()
+        self.assertLess(float((y_e - y_e_ref).abs().max().item()), 1e-13)
+
+        # 4. Single-edge perturbation regression: FWHT guard MUST raise ValueError
+        edge_shared = CompactifiedHypercubeResolventCoupling(channels=64, resolvent_mode="edge_exact").double()
+        self.assertTrue(edge_shared.is_axis_shared_exact())
+        _y_ok, _ = edge_shared.forward_exact_axis_fwht(x)
+        with torch.no_grad():
+            edge_shared.raw_edge_conductance[17] += 0.75
+        self.assertFalse(edge_shared.is_axis_shared_exact())
+        with self.assertRaises(ValueError):
+            edge_shared.forward_exact_axis_fwht(x)
+
+    def test_audit2_cl33_generators_and_so64_separation(self) -> None:
+        gammas = build_cl33_gamma_gens_64()
+        G = build_cl33_split_metric_64()
+        bivs = build_cl33_bivector_gens_64()
+        I64 = np.eye(64)
+        self.assertEqual(gammas.shape, (6, 64, 64))
+        self.assertEqual(bivs.shape, (15, 64, 64))
+        self.assertEqual(int(np.sum(np.diag(G) > 0)), 32)
+        self.assertEqual(int(np.sum(np.diag(G) < 0)), 32)
+
+        # All 36 Clifford anticommutation relations
+        for i in range(6):
+            for j in range(6):
+                anti = gammas[i] @ gammas[j] + gammas[j] @ gammas[i]
+                target = (2.0 * CL33_SIGNATURE[i] * I64) if i == j else np.zeros((64, 64))
+                self.assertLess(float(np.linalg.norm(anti - target, ord="fro")), 1e-13)
+
+        # All 15 bivectors preserve split bilinear form G: B^T G + G B = 0
+        pairs = list(itertools.combinations(range(6), 2))
+        pair_map = {(i, j): idx for idx, (i, j) in enumerate(pairs)}
+        def get_B(a: int, b: int) -> np.ndarray:
+            if a == b:
+                return np.zeros((64, 64))
+            return bivs[pair_map[(a, b)]] if a < b else -bivs[pair_map[(b, a)]]
+
+        for idx_b in range(15):
+            self.assertLess(float(np.linalg.norm(bivs[idx_b].T @ G + G @ bivs[idx_b], ord="fro")), 1e-13)
+
+        # All 105 spin(3,3) Lie bracket relations [B_ij, B_kl]
+        eta = CL33_SIGNATURE
+        for p1 in range(15):
+            i, j = pairs[p1]
+            for p2 in range(p1 + 1, 15):
+                k, l = pairs[p2]
+                comm = bivs[p1] @ bivs[p2] - bivs[p2] @ bivs[p1]
+                rhs = (
+                    (eta[j] if j == k else 0.0) * get_B(i, l)
+                    - (eta[i] if i == k else 0.0) * get_B(j, l)
+                    - (eta[j] if j == l else 0.0) * get_B(i, k)
+                    + (eta[i] if i == l else 0.0) * get_B(j, k)
+                )
+                self.assertLess(float(np.linalg.norm(comm - rhs, ord="fro")), 1e-13)
+
+        # Split-signature Cayley retraction preserves G: R^T G R = G
+        rng = np.random.default_rng(1)
+        Omega_split = np.tensordot(rng.standard_normal(15) * 0.25, bivs, axes=(0, 0))
+        R_split = cayley_retract_spin33(Omega_split, eta=0.35)
+        self.assertLess(float(np.linalg.norm(R_split.T @ G @ R_split - G, ord="fro")), 1e-12)
+
+        # Separate compact SO(64) Euclidean skew generators preserve I_64: R^T R = I_64
+        gens_so = build_so64_skew_bivector_gens_64()
+        Omega_so = np.tensordot(rng.standard_normal(15) * 0.25, gens_so, axes=(0, 0))
+        R_so = cayley_retract_so64(Omega_so, eta=0.35)
+        self.assertLess(float(np.linalg.norm(R_so.T @ R_so - I64, ord="fro")), 1e-13)
+
+    def test_three_block_hodge_surrogate_roundtrip_and_operator_matrix(self) -> None:
+        torch.manual_seed(99)
+        model = ThreeBlockHexeractHodgeOperatorSurrogate().double()
+        x = torch.randn(7, 141, dtype=torch.float64)
+        b0, b1, b2 = model.split_141_to_blocks(x)
+        x_rec = model.merge_blocks_to_141(b0, b1, b2)
+        self.assertLess(float((x - x_rec).abs().max().item()), 1e-15)
+        A = model.effective_operator_matrix()
+        self.assertEqual(A.shape, (21, 141))
+        y_mod = model(x)
+        y_mat = x @ A.t()
+        self.assertLess(float((y_mod - y_mat).abs().max().item()), 1e-13)
+
     def test_hybrid_cayley_fp_and_moe_lockin(self) -> None:
-        gens = build_cl33_bivector_gens_64()
+        gens = build_so64_skew_bivector_gens_64()
         Omega = np.tensordot(np.random.default_rng(1).standard_normal(15) * 0.25, gens, axes=(0, 0))
         R = cayley_retract_so64(Omega, eta=0.35)
         self.assertLess(float(np.linalg.norm(R.T @ R - np.eye(64), ord="fro")), 1e-13)
@@ -145,6 +277,132 @@ class TestArgon10Package(unittest.TestCase):
         self.assertEqual(st_s["total_ckpt_keys"], 199)
         self.assertEqual(st_s["loaded_keys"], 199)
         self.assertEqual(st_s["unexpected_keys"], [])
+
+    def test_siegert_pade_gabor_gradients_and_q16_lut(self) -> None:
+        torch.manual_seed(2026)
+        act = SiegertPadeGaborActivationBank()
+        u = torch.linspace(-2.5, 2.5, 33, dtype=torch.float32, requires_grad=True)
+        y = act(u)
+        loss = (y * torch.sin(u * 0.7 + 0.2) + y.pow(2) * 0.1).sum()
+        loss.backward()
+        self.assertIsNotNone(u.grad)
+        self.assertTrue(bool(torch.isfinite(u.grad).all().item()))
+        for name, param in act.named_parameters():
+            self.assertIsNotNone(param.grad, f"Missing gradient on {name}")
+            self.assertTrue(bool(torch.isfinite(param.grad).all().item()), f"Non-finite grad on {name}")
+            self.assertGreater(float(param.grad.abs().item()), 0.0, f"Zero grad on {name}")
+        lut = act.export_q16_lut(u_min=-4.0, u_max=4.0, num_entries=256)
+        self.assertEqual(len(lut), 256)
+        self.assertTrue(all(isinstance(v, int) and -(1 << 30) <= v <= (1 << 30) for v in lut))
+
+    def test_cone_guarded_plasticity_accepts_spd_and_trips_on_cheat(self) -> None:
+        torch.manual_seed(77)
+        ctrl = ConeGuardedPlasticityController(dim=32, init_scale=0.08, mu_skew=0.05)
+        g_true = torch.randn(32, dtype=torch.float32)
+        ok_res = ctrl.apply_with_cone_guard(g_true, c_cone=0.15)
+        self.assertTrue(ok_res["cone_ok"])
+        self.assertFalse(ok_res["trigger_sanity_reset"])
+        self.assertGreater(ok_res["cos_sim"], 0.0)
+
+        cheat_res = ctrl.apply_with_cone_guard(g_true, c_cone=0.15, unsafe_override=-2.0 * g_true)
+        self.assertFalse(cheat_res["cone_ok"])
+        self.assertTrue(cheat_res["trigger_sanity_reset"])
+        self.assertLess(cheat_res["cos_sim"], 0.0)
+
+        zero_res = ctrl.apply_with_cone_guard(torch.zeros(32), c_cone=0.15)
+        self.assertTrue(zero_res["cone_ok"])
+
+    def test_hodge_rung_router_forward(self) -> None:
+        torch.manual_seed(13)
+        for use_spg in (True, False):
+            router = Argon10HodgeRungRouter(in_dim=32, hidden_dim=64, use_spg_activation=use_spg)
+            x = torch.randn(8, 32, dtype=torch.float32)
+            out = router(x)
+            self.assertEqual(out["rung_logits"].shape, (8, 3))
+            self.assertEqual(out["blind_cone_logits"].shape, (8, 2))
+            loss = out["rung_logits"].pow(2).sum() + out["blind_cone_logits"].pow(2).sum()
+            loss.backward()
+            for p in router.parameters():
+                self.assertIsNotNone(p.grad)
+                self.assertTrue(bool(torch.isfinite(p.grad).all().item()))
+
+    def test_grassmann_cayley_flow_projector_invariance(self) -> None:
+        torch.manual_seed(2026)
+        cfm = GrassmannianConditionalFlowMatcher(n=21, k=6, cond_dim=16, hidden_dim=64).double()
+        U0, _ = torch.linalg.qr(torch.randn(2, 21, 6, dtype=torch.float64))
+        U1, _ = torch.linalg.qr(torch.randn(2, 21, 6, dtype=torch.float64))
+        P0 = U0 @ U0.transpose(-1, -2)
+        P1 = U1 @ U1.transpose(-1, -2)
+        t = torch.tensor([[0.25], [0.75]], dtype=torch.float64)
+        Om_tgt = cfm.double_bracket_target(t, P0, P1)
+        self.assertLess(float((Om_tgt + Om_tgt.transpose(-1, -2)).abs().max().item()), 1e-13)
+        P_next = cfm.cayley_step(P0, Om_tgt, dt=0.1)
+        self.assertLess(float((P_next - P_next.transpose(-1, -2)).abs().max().item()), 1e-12)
+        self.assertLess(float((P_next @ P_next - P_next).abs().max().item()), 1e-12)
+        tr_err = float((P_next.diagonal(dim1=-2, dim2=-1).sum(-1) - 6.0).abs().max().item())
+        self.assertLess(tr_err, 1e-12)
+
+    def test_oblique_annihilator_deflate_zero_weight(self) -> None:
+        torch.manual_seed(9)
+        Q_full, _ = torch.linalg.qr(torch.randn(90, 90, dtype=torch.float64))
+        U1_l = Q_full[:, :15]
+        U2_l = Q_full[:, 15:30]
+        V_full, _ = torch.linalg.qr(torch.randn(21, 21, dtype=torch.float64))
+        V1_r = V_full[:, :15]
+        V2_r = V_full[:, 15:] # 6D true kernel target for B2!
+        # Give B2 a 15D random orthogonal right subspace V2_span with ker = V2_r
+        V2_span, _ = torch.linalg.qr(torch.randn(21, 21, dtype=torch.float64))
+        true_ker = V2_span[:, 15:]
+        B1 = U1_l @ torch.diag(torch.linspace(1.0, 2.5, 15, dtype=torch.float64)) @ V1_r.t()
+        B2 = U2_l @ torch.diag(torch.linspace(1.0, 2.5, 15, dtype=torch.float64)) @ V2_span[:, :15].t()
+        A = 1.7 * B1 - 3.1 * B2
+        ker_rows, _sv = oblique_annihilator_deflate(A, B1, rank_Z1=15, ker_Z2=6)
+        orth_err = float((ker_rows @ V2_span[:, :15]).abs().max().item())
+        self.assertLess(orth_err, 1e-13)
+        sv_ov = torch.linalg.svdvals(ker_rows @ true_ker).clamp(0.0, 1.0)
+        chord = float(torch.sqrt(torch.clamp(1.0 - sv_ov.pow(2), min=0.0)).norm().item())
+        self.assertLess(chord, 1e-6)
+
+    def test_hard_blindness_exact_zero_and_spliced_detached_guidance(self) -> None:
+        torch.manual_seed(55)
+        gate = HardConcreteSelectiveBlindnessGate(dim=16, init_logit=0.0)
+        with torch.no_grad():
+            gate.log_alpha[:8].fill_(-4.0)
+            gate.log_alpha[8:].fill_(4.0)
+        x = torch.randn(4, 16, requires_grad=True)
+        out = gate(x)
+        self.assertEqual(float(out["masked_x"][:, :8].abs().max().item()), 0.0)
+        self.assertEqual(out["blinded_fraction"], 0.5)
+        out["masked_x"].sum().backward()
+        self.assertTrue(bool(torch.isfinite(gate.log_alpha.grad).all().item()))
+
+        bb = SplicedContinuumFeatureBackbone(in_dim=16, hidden_dim=32, guide_dim=8)
+        g = torch.randn(4, 8, requires_grad=True)
+        y = bb(x.detach(), detached_guidance=g)
+        y.sum().backward()
+        self.assertIsNone(g.grad)
+        wf = bb.sample_spliced_waveforms(torch.linspace(-2.0, 2.0, 17))
+        self.assertEqual(len(wf["fused"]), 17)
+
+    def test_gpu_faiss_index_and_shake512_ledger_heal(self) -> None:
+        idx = TorchFAISSWitnessIndex(dim=32, device="cpu")
+        torch.manual_seed(3)
+        vecs = torch.randn(10, 32)
+        idx.add(vecs, [{"id": i} for i in range(10)])
+        res = idx.search(vecs[4] + 0.02 * torch.randn(32), top_k=1, tau_match=0.85)
+        self.assertEqual(int(res["indices"][0, 0].item()), 4)
+        self.assertTrue(bool(res["matched_mask"][0].item()))
+
+        ledger = Shake512BidirectionalWitnessLedger(payload_bytes=64)
+        originals = [f"witness_record_{i}_exact_Q".encode("utf-8") for i in range(12)]
+        for i, b in enumerate(originals):
+            ledger.append(b, label=f"r{i}")
+        self.assertTrue(ledger.verify_chain()["chain_valid"])
+        saved = ledger.records[5]["payload"]
+        ledger.tamper_record(5, b"EVIL_ORACLE_SPOOF_BYTES")
+        self.assertFalse(ledger.verify_chain()["chain_valid"])
+        self.assertTrue(ledger.heal_single_record(5))
+        self.assertEqual(ledger.records[5]["payload"], saved)
 
 
 if __name__ == "__main__":

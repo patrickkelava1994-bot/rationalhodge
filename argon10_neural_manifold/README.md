@@ -43,7 +43,7 @@ flowchart TD
 | 3 | `attn_bypass` | Query-to-window multihead cross-attn + inter-window self-attn | `(1, L_q, 64), (N_w, W_l, 64)` → `(1, 64)` |
 | 4 | `concentric_guidance` | Detached Fourier / inverse-Fourier / Mellin hyperzoom (`@torch.no_grad()`) | `(1, T, 64)` → `(1, T, 64)` |
 | 5 | `incidence_resolvent` | Rota–Fubini (`z > 0`) / Möbius (`z < 0`) poset chain `(I − zH)⁻¹` | `(1, T, 64)` → `(1, 64)` |
-| 6 | `hexeract_6d` | 6D Clifford Hexeract `Q₆` (64 vertices, 192 edges, FWHT fast path) | `(1, 64)` → `(1, 64)` |
+| 6 | `hexeract_6d` | 6D Clifford Hexeract `Q₆` (`edge_exact` 192E linear solve or exact `axis_fwht` 6-axis spectrum) | `(1, 64)` → `(1, 64)` |
 | 7 | `dendritic_soma` | Excitatory/Inhibitory dendrites + Siegert / Snake / `C∞` Cayley–Padé `[2/2]` (or Proper `{0,1}` LIF) | `(1, 134)` → `(1, 64)` |
 | 8 | `lstm_cell` | Recurrent manifold memory cell | `(1, 70)` → `(1, 64)` |
 | 9 | `zipper_gate` | Coherent-vs-innovation gate `κ(t) ∈ (0, 1)⁶⁴` | `(1, 128)` → `(1, 64)` |
@@ -70,11 +70,12 @@ flowchart TD
    - Forward spikes are strictly Boolean (`S_t ∈ {0, 1}`, `|S(1 − S)| = 0`).
    - Contractive drive `v_cand = α·v + (1 − α)·u + β·α·tanh(u − v)` + detached reset `v_mem = v_cand - S.detach()·ΔV` guarantee `0 < (1 − β)α ≤ J_mem ≤ α < 1` across any BPTT horizon `T` (eliminating negative Jacobian sign flips).
    - `C∞` hyperbolic Cayley–Padé `[2/2]` removes the `|u|` origin kink.
-4. **Certified Hybrid Compact × Non-Compact Optimizer & MoE (`argon10_manifold/moe_optimizer.py`)**:
-   - Compact `SO(64)`: `Cl(3,3)` skew-bivector Cayley retraction `R = (I − η/2 Ω)⁻¹(I + η/2 Ω)` (`‖RᵀR − I‖_F ≈ 10⁻¹⁵`).
+4. **Exact Regular-Module `Cl(3,3)` vs. Compact `SO(64)` & Claim Boundaries (`argon10_manifold/moe_optimizer.py`)**:
+   - Regular-module `Cl(3,3)`: 6 exact generators `Γ₀..Γ₅` (`η = (+1,+1,+1,-1,-1,-1)`), split bilinear form `G` of signature `(32, 32)`, 15 `spin(3,3)` bivectors `B_{ij} = ½ Γ_i Γ_j` (`BᵀG + GB = 0`), and split Cayley retraction `RᵀGR = G`.
+   - Separate compact `SO(64)`: Euclidean `Cl(6,0)` skew-symmetric generators (`Bᵀ = -B`) and orthogonal Cayley retraction `RᵀR = I₆₄`.
    - Non-compact `(1, p)`: exact sigmoid group homomorphism `f_p(x) ⊕_p f_p(dx) = f_p(x + dx)`.
-   - Adaptive transfinite horizon `K*` enforcing `⟨g_∞, −g_{K*}⟩ ≤ −½‖g_{K*}‖²` paired with Armijo backtracking.
-   - `LearnableWindowConjunctiveSiegertMoE` prunes poisoned disjoint charts and locks exact rational vectors via hard conjunctive intersection `[max L_e, min U_e]`.
+   - `select_transfinite_horizon_K_star` uses a scalar harmonic-tail prefix proxy `w_K * g_base` (not an independently derived infinite-horizon PDE adjoint); Armijo–PL convergence is conditional on Armijo + PL; graph-PDE `static_residual` certifies only the static screened Poisson–Helmholtz branch.
+   - `ThreeBlockHexeractHodgeOperatorSurrogate` (`hodge_operator.py`) embeds `R¹⁴¹ ↔ R⁶⁴ ⊕ R⁶⁴ ⊕ R¹³` losslessly to learn a numerical surrogate `A_θ` for the exact rational `21×141` Griffiths variation matrix `M_Δ`, which remains the sole mathematical source of truth.
 
 ---
 

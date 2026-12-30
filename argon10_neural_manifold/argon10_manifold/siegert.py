@@ -3,9 +3,11 @@ Certified Fourcaud-Brunel (2002) Siegert Fokker-Planck Operators.
 
 Provides:
   - ``ExactCertifiedSiegertRateFn``: 4-panel x 32-node Gauss-Legendre log-space forward
-    evaluation + exact Fundamental-Theorem-of-Calculus Leibniz boundary adjoint across
+    evaluation + analytic Fundamental-Theorem-of-Calculus Leibniz boundary adjoint across
     all 7 inputs ``(Upsilon, Gamma, V_th, V_reset, tau_m, tau_syn, t_ref)``. Zero clamp
-    dead zones anywhere on R.
+    dead zones anywhere on R. (Claim boundary, Audit §3: forward uses 4x32 Gauss-Legendre
+    quadrature paired with the analytic continuum endpoint derivative; Lean certifies
+    positivity for an abstract strictly monotone ``E``.)
   - ``ExactCertifiedSiegertLogRateFn``: Underflow-free ``log nu`` operator whose exact
     boundary ratio remains strictly positive even at deep hyperpolarization
     (e.g., ``u = -3.8, Gamma = 0.08``, where ``z ~ 36.7`` and raw ``nu ~ exp(-1347)``).

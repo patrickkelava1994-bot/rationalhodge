@@ -3,10 +3,16 @@ Certified Hybrid Compact x Non-Compact Manifold Optimizer & Learnable-Window
 Conjunctive Siegert / Proper-Spiking MoE Rational Lock-In.
 
 Implements:
-  - Compact ``SO(64)`` ``Cl(3,3)`` bivector Cayley retraction ``R = (I - eta/2 O)^{-1}(I + eta/2 O)``
-  - Non-compact ``(1, p)`` ``f_p`` / ``oplus_p`` exact group law
-  - Adaptive transfinite horizon ``K*`` enforcing ``(r/(K*+r)) G_max <= 0.5 ||g_{K*}||_2``
-  - Exact Armijo backtracking line search
+  - Exact regular-module ``Cl(3,3)`` generators ``Gamma_0..Gamma_5`` on ``Lambda(R^{3,3}) ~= R^64``
+    with signature ``eta = (+1, +1, +1, -1, -1, -1)``, preserved split form ``G`` of signature
+    ``(32, 32)``, 15 ``spin(3,3)`` bivectors ``B_{ij} = 1/2 Gamma_i Gamma_j``, and split Cayley
+    retraction ``R^T G R = G``.
+  - Separate Euclidean compact ``SO(64)`` skew-symmetric generators (``Cl(6,0)``) and Cayley
+    retraction ``R^T R = I_{64}`` (never conflated with noncompact ``Spin(3,3)``).
+  - Non-compact ``(1, p)`` ``f_p`` / ``oplus_p`` exact group law.
+  - Adaptive transfinite horizon proxy ``K*`` (scalar harmonic-tail weight proxy; not an
+    independently derived infinite-horizon PDE adjoint).
+  - Exact Armijo backtracking line search (convergence theorem conditional on Armijo + PL).
   - ``LearnableWindowConjunctiveSiegertMoE`` supporting ``continuous`` and ``proper_spiking``
     modes + hard conjunctive intersection ``[max L_e, min U_e]`` rational lock-in.
 """
@@ -24,30 +30,77 @@ import torch.nn.functional as F
 
 from .siegert import ExactCertifiedSiegertRateFn
 
+CL33_SIGNATURE: Tuple[int, ...] = (1, 1, 1, -1, -1, -1)
+
+
+def build_cl33_gamma_gens_64() -> np.ndarray:
+    """
+    Build the 6 regular-module left-multiplication generators ``Gamma_0..Gamma_5`` of
+    ``Cl(3,3)`` on ``Lambda(R^{3,3}) ~= R^64`` with metric ``eta = (+1, +1, +1, -1, -1, -1)``.
+    Satisfies ``Gamma_i Gamma_j + Gamma_j Gamma_i = 2 eta_{ij} I_{64}`` exactly.
+    """
+    gammas: List[np.ndarray] = []
+    for i in range(6):
+        G_i = np.zeros((64, 64), dtype=np.float64)
+        eta_i = float(CL33_SIGNATURE[i])
+        for v in range(64):
+            koszul = -1.0 if (bin(v & ((1 << i) - 1)).count("1") % 2 == 1) else 1.0
+            fac = eta_i if ((v >> i) & 1) else 1.0
+            G_i[v ^ (1 << i), v] = koszul * fac
+        gammas.append(G_i)
+    return np.stack(gammas, axis=0)
+
+
+def build_cl33_split_metric_64() -> np.ndarray:
+    """
+    Build the diagonal split-signature bilinear form ``G`` (signature ``(32, 32)``, ``G^2 = I``)
+    preserved by the 15 ``spin(3,3)`` bivector generators: ``B_{ij}^T G + G B_{ij} = 0``.
+    """
+    diag = np.array(
+        [-1.0 if (bin((v >> 3) & 0b111).count("1") % 2 == 1) else 1.0 for v in range(64)],
+        dtype=np.float64,
+    )
+    return np.diag(diag)
+
 
 def build_cl33_bivector_gens_64() -> np.ndarray:
-    """Build the 15 skew-symmetric 64x64 bivector generators of ``Cl(3,3)`` (``spin(3,3)``)."""
-    sig = (1, 1, 1, -1, -1, -1)
+    """
+    Build the 15 exact ``spin(3,3)`` bivector generators ``B_{ij} = (1/2) Gamma_i Gamma_j``
+    (``0 <= i < j < 6``) on ``Lambda(R^{3,3}) ~= R^64``. No skew-symmetrization is applied;
+    each generator preserves ``G = build_cl33_split_metric_64()`` via ``B^T G + G B = 0`` and
+    satisfies the exact ``so(3,3) ~= sl(4,R)`` Lie brackets.
+    """
+    gammas = build_cl33_gamma_gens_64()
     gens: List[np.ndarray] = []
     for i, j in itertools.combinations(range(6), 2):
-        M = np.zeros((64, 64), dtype=np.float64)
+        gens.append(0.5 * (gammas[i] @ gammas[j]))
+    return np.stack(gens, axis=0)
+
+
+def cayley_retract_spin33(omega: np.ndarray, eta: float = 0.35) -> np.ndarray:
+    """Exact split-signature Cayley retraction ``R = (I - (eta/2) O)^{-1} (I + (eta/2) O)`` satisfying ``R^T G R = G``."""
+    I64 = np.eye(omega.shape[0], dtype=np.float64)
+    return np.linalg.solve(I64 - 0.5 * eta * omega, I64 + 0.5 * eta * omega)
+
+
+def build_so64_skew_bivector_gens_64() -> np.ndarray:
+    """Build 15 compact Euclidean ``Cl(6,0)`` skew-symmetric generators (``B^T = -B``) for ``SO(64)``."""
+    gens: List[np.ndarray] = []
+    for i, j in itertools.combinations(range(6), 2):
+        G_i = np.zeros((64, 64), dtype=np.float64)
+        G_j = np.zeros((64, 64), dtype=np.float64)
         for v in range(64):
-            pi = (-1.0) ** bin(v & ((1 << i) - 1)).count("1")
-            v1 = v ^ (1 << i)
-            pj = (-1.0) ** bin(v1 & ((1 << j) - 1)).count("1")
-            v2 = v1 ^ (1 << j)
-            val = pi * pj * (1.0 if sig[i] == sig[j] else 1.0)
-            M[v2, v] = val
-        # Skew-symmetrize to guarantee Omega^T = -Omega strictly
-        skew = 0.5 * (M - M.T)
-        if np.linalg.norm(skew) > 1e-12:
-            skew /= np.linalg.norm(skew, ord="fro")
-        gens.append(skew)
+            ki = -1.0 if (bin(v & ((1 << i) - 1)).count("1") % 2 == 1) else 1.0
+            kj = -1.0 if (bin(v & ((1 << j) - 1)).count("1") % 2 == 1) else 1.0
+            G_i[v ^ (1 << i), v] = ki
+            G_j[v ^ (1 << j), v] = kj
+        B = 0.5 * (G_i @ G_j)
+        gens.append(B / np.linalg.norm(B, ord="fro"))
     return np.stack(gens, axis=0)
 
 
 def cayley_retract_so64(omega: np.ndarray, eta: float = 0.35) -> np.ndarray:
-    """Exact orthogonal Cayley retraction ``R = (I - (eta/2) O)^{-1} (I + (eta/2) O) in SO(64)``."""
+    """Exact compact orthogonal Cayley retraction ``R = (I - (eta/2) O)^{-1} (I + (eta/2) O) in SO(64)`` (for skew ``O^T = -O``)."""
     I64 = np.eye(omega.shape[0], dtype=np.float64)
     return np.linalg.solve(I64 - 0.5 * eta * omega, I64 + 0.5 * eta * omega)
 
@@ -71,8 +124,10 @@ def select_transfinite_horizon_K_star(
     n_ref: int = 400,
 ) -> Tuple[int, float, float]:
     """
-    Pick smallest ``K*`` satisfying the transfinite cone inequality
+    Pick smallest ``K*`` satisfying the harmonic-tail cone inequality
     ``(r / (K* + r)) * G_max <= 0.5 * ||g_{K*}||_2`` (``G_max = 1.15 * g_norm``).
+    Claim boundary (Audit §3): this uses a scalar prefix-sum proxy ``w_K * g_base``,
+    not an independently derived infinite-horizon PDE adjoint.
     Returns ``(K_star, prefix_sum_K_star, prefix_sum_ref)``.
     """
     a_prefix = np.cumsum([r / ((n + 1 + r) * (n + r)) for n in range(max(n_ref, max(candidates)))])

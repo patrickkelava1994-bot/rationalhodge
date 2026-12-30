@@ -137,7 +137,11 @@ class CompactifiedHypercubeResolventCoupling(nn.Module):
     """
     6D Clifford Hexeract ``Q_6`` Graph Laplacian & Resolvent Coupling
     (64 vertices, 192 edges: 128 spacetime base + 32 scale fiber + 32 thermal fiber).
-    Supports O(N log N) FWHT spectral fast-path and exact matrix resolvent ``(I + eta L)^{-1}``.
+    Supports two honest, non-conflated resolvent modes:
+      - ``"axis_fwht"``: 6 shared axis conductances ``g_axis`` with exact anisotropic Walsh
+        eigenvalues ``lambda_v = 2 * sum_d g_axis[d] * hexBit(v, d)`` diagonalized by FWHT.
+      - ``"edge_exact"``: 192 independent trainable edge conductances solved exactly via
+        ``torch.linalg.solve(I + eta * L, x.T).T`` (never silently replaced by an FWHT mean).
     """
 
     def __init__(
@@ -145,14 +149,23 @@ class CompactifiedHypercubeResolventCoupling(nn.Module):
         channels: int = 64,
         hypercube_dim: int = 6,
         initial_eta: float = 0.08,
-        use_fwht_fast_path: bool = True,
+        resolvent_mode: Optional[str] = None,
+        use_fwht_fast_path: Optional[bool] = None,
     ) -> None:
         super().__init__()
         self.channels = int(channels)
         self.hypercube_dim = int(hypercube_dim)
         self.num_vertices = 1 << self.hypercube_dim
         self.num_edges = self.hypercube_dim * (1 << (self.hypercube_dim - 1))
-        self.use_fwht_fast_path = bool(use_fwht_fast_path)
+        if resolvent_mode is None:
+            if use_fwht_fast_path is None:
+                resolvent_mode = "edge_exact"
+            else:
+                resolvent_mode = "axis_fwht" if use_fwht_fast_path else "edge_exact"
+        if resolvent_mode not in ("edge_exact", "axis_fwht"):
+            raise ValueError(f"resolvent_mode must be 'edge_exact' or 'axis_fwht', got {resolvent_mode!r}")
+        self.resolvent_mode = resolvent_mode
+        self.use_fwht_fast_path = resolvent_mode == "axis_fwht"
 
         edge_u, edge_v, edge_axis = [], [], []
         for u in range(self.num_vertices):
@@ -170,7 +183,19 @@ class CompactifiedHypercubeResolventCoupling(nn.Module):
             "hamming_weight",
             torch.tensor([bin(v).count("1") for v in range(self.num_vertices)], dtype=torch.float32),
         )
-        self.raw_edge_conductance = nn.Parameter(torch.zeros(self.num_edges))
+        # persistent=False keeps legacy 199-key checkpoint state_dict identical!
+        self.register_buffer(
+            "vertex_bits",
+            torch.tensor(
+                [[(v >> d) & 1 for d in range(self.hypercube_dim)] for v in range(self.num_vertices)],
+                dtype=torch.float32,
+            ),
+            persistent=False,
+        )
+        if self.resolvent_mode == "axis_fwht":
+            self.raw_axis_conductance = nn.Parameter(torch.zeros(self.hypercube_dim))
+        else:
+            self.raw_edge_conductance = nn.Parameter(torch.zeros(self.num_edges))
         self.raw_eta = nn.Parameter(torch.tensor(math.log(math.exp(initial_eta) - 1.0)))
 
         if self.channels != self.num_vertices:
@@ -182,33 +207,72 @@ class CompactifiedHypercubeResolventCoupling(nn.Module):
             self.in_proj = None
             self.out_proj = None
 
+    def _get_conductances(self) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
+        if self.resolvent_mode == "axis_fwht":
+            g_axis = F.softplus(self.raw_axis_conductance)
+            return g_axis[self.edge_axis], g_axis
+        return F.softplus(self.raw_edge_conductance), None
+
+    def is_axis_shared_exact(self, tol: float = 1e-12) -> bool:
+        """Return True iff edge conductances are constant within each of the ``hypercube_dim`` axes."""
+        if self.resolvent_mode == "axis_fwht":
+            return True
+        g_edges, _ = self._get_conductances()
+        with torch.no_grad():
+            for d in range(self.hypercube_dim):
+                vals = g_edges[self.edge_axis == d]
+                if float((vals.max() - vals.min()).item()) > tol:
+                    return False
+        return True
+
     def build_weighted_laplacian(self) -> Tuple[torch.Tensor, torch.Tensor]:
-        g_edges = F.softplus(self.raw_edge_conductance)
+        g_edges, _ = self._get_conductances()
         L = torch.zeros((self.num_vertices, self.num_vertices), device=g_edges.device, dtype=g_edges.dtype)
         L[self.edge_u, self.edge_v] = -g_edges
         L[self.edge_v, self.edge_u] = -g_edges
         L.diagonal().copy_(-L.sum(dim=-1))
         return L, g_edges
 
+    def _apply_exact_axis_fwht(self, x: torch.Tensor, g_axis: torch.Tensor, eta: torch.Tensor) -> torch.Tensor:
+        bits = self.vertex_bits.to(device=x.device, dtype=x.dtype)
+        eig_vals = 2.0 * torch.mv(bits, g_axis.to(device=x.device, dtype=x.dtype))
+        res_diag = 1.0 / (1.0 + eta.to(device=x.device, dtype=x.dtype) * eig_vals)
+        return fast_walsh_hadamard(fast_walsh_hadamard(x) * res_diag.unsqueeze(0))
+
+    def forward_exact_axis_fwht(self, h: torch.Tensor, tol: float = 1e-12) -> Tuple[torch.Tensor, torch.Tensor]:
+        """Explicit exact anisotropic FWHT resolvent; raises ValueError if edge conductances break axis sharing."""
+        if not self.is_axis_shared_exact(tol=tol):
+            raise ValueError(
+                "FWHT resolvent is not exact for edge-anisotropic conductances; use resolvent_mode='edge_exact'."
+            )
+        orig_shape = h.shape
+        x = h.reshape(-1, self.channels)
+        if self.in_proj is not None:
+            x = self.in_proj(x)
+        g_edges, g_axis = self._get_conductances()
+        if g_axis is None:
+            g_axis = torch.stack([g_edges[self.edge_axis == d][0] for d in range(self.hypercube_dim)])
+        eta = F.softplus(self.raw_eta)
+        x_res = self._apply_exact_axis_fwht(x, g_axis, eta)
+        if self.out_proj is not None:
+            x_res = self.out_proj(x_res)
+        return x_res.reshape(orig_shape), g_edges
+
     def forward(self, h: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         orig_shape = h.shape
         x = h.reshape(-1, self.channels)
         if self.in_proj is not None:
             x = self.in_proj(x)
-        if self.use_fwht_fast_path:
-            g_edges = F.softplus(self.raw_edge_conductance)
+        if self.resolvent_mode == "axis_fwht":
+            g_edges, g_axis = self._get_conductances()
+            assert g_axis is not None
             eta = F.softplus(self.raw_eta)
-            axis_cond = torch.stack(
-                [g_edges[self.edge_axis == d].mean() for d in range(self.hypercube_dim)]
-            )
-            eig_vals = 2.0 * axis_cond.mean() * self.hamming_weight.to(h.dtype)
-            res_diag = 1.0 / (1.0 + eta * eig_vals)
-            x_res = fast_walsh_hadamard(fast_walsh_hadamard(x) * res_diag.unsqueeze(0))
+            x_res = self._apply_exact_axis_fwht(x, g_axis, eta)
         else:
             L, g_edges = self.build_weighted_laplacian()
-            eta = F.softplus(self.raw_eta)
-            eye = torch.eye(self.num_vertices, device=h.device, dtype=h.dtype)
-            x_res = x @ torch.linalg.inv(eye + eta * L).T
+            eta = F.softplus(self.raw_eta).to(device=x.device, dtype=x.dtype)
+            eye = torch.eye(self.num_vertices, device=x.device, dtype=x.dtype)
+            x_res = torch.linalg.solve(eye + eta * L.to(device=x.device, dtype=x.dtype), x.t()).t()
         if self.out_proj is not None:
             x_res = self.out_proj(x_res)
         return x_res.reshape(orig_shape), g_edges
@@ -447,6 +511,10 @@ class StandaloneMultiGraphPDEZoo(nn.Module):
     """
     Generic 4-PDE Graph Solver Zoo operating on any ``(node_features, edge_index, query_vec)``.
     Device-agnostic (follows ``node_features.device``). Exact 20 tensors matching ``multi_graph_pde_zoo.*``.
+
+    Claim boundary (Audit §3): ``static_residual`` certifies ONLY the static screened
+    Poisson-Helmholtz branch. The Hexeract, Cahn-Hilliard-like, and 2-pass Eikonal branches
+    are finite-step learned graph-PDE updates/potentials without independent convergence bounds.
     """
 
     def __init__(self, dim: int = 64) -> None:

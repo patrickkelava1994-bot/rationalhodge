@@ -1,0 +1,337 @@
+"""
+End-to-end 4-Programmer x 8-Agent Concurrent Stress Test for `argon10_distributed_cluster`:
+  1. Concurrent Duplicate Storm (exact, scale/sign-equivalent poly, swapped/rescaled composite weights, FAISS near-dup)
+  2. Disjoint Leases + Zombie Worker Expiry & Monotonic Fencing-Token Rejection (HTTP 409)
+  3. Live Python Code Update Broadcast (v1 -> v2), Stale-Worker Claim Gate (HTTP 426), & `.tar.gz` Bundle Sync
+  4. Concurrent execution across all 4 workloads (including Tier-1 Gr(6,21) O(6) frame-canonicalized polish!)
+  5. Bidirectional SHAKE-256 / SHA3-512 Witness Ledger tamper detection & bit-exact XOR self-heal
+  6. Exports `distributed_cluster_verification_report.json` for the live/offline dashboard!
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import threading
+import time
+import unittest
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+_CLUSTER_ROOT = Path(__file__).resolve().parent.parent
+_WORKSPACE_ROOT = _CLUSTER_ROOT.parent
+if str(_WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_WORKSPACE_ROOT))
+
+from argon10_distributed_cluster import (  # noqa: E402
+    Argon10ClusterClient,
+    Argon10ExperimentWorker,
+    ClusterCoordinatorDB,
+    ClusterHTTPServer,
+    CodeManifestWatcher,
+    canonicalize_polynomial_str,
+)
+
+
+def _build_unique_proposals() -> list[dict]:
+    return [
+        {
+            "experiment_kind": "grassmann_cfm_polish",
+            "title": "Gr(6,21) O(6) canonicalized polish (seed 101)",
+            "priority": 95,
+            "target_variety": {"family": "quartic_fourfold", "dim": 4, "degree": 4, "poly": "x0^4 + x1^4 + x2^4 + x3^4 + x4^4 + x5^4"},
+            "params": {"ambient_n": 21, "subspace_k": 6, "n_flow_steps": 12, "polish_iters": 15, "seed": 101},
+        },
+        {
+            "experiment_kind": "grassmann_cfm_polish",
+            "title": "Gr(6,21) O(6) canonicalized polish (seed 202)",
+            "priority": 90,
+            "target_variety": {"family": "quartic_fourfold", "dim": 4, "degree": 4, "poly": "x0^4 + 2*x1^4 + x2^4 + x3^4 + x4^4 + x5^4"},
+            "params": {"ambient_n": 21, "subspace_k": 6, "n_flow_steps": 12, "polish_iters": 15, "seed": 202},
+        },
+        {
+            "experiment_kind": "oblique_composite_deflation",
+            "title": "Oblique composite peeling (1.7, -3.1)",
+            "priority": 88,
+            "target_variety": {"family": "quartic_composite", "dim": 4, "degree": 4, "poly": "x0^4 + x1^4 + x2^4 + x3^4 + x4^4 + x5^4"},
+            "params": {
+                "components": [{"type": "P2", "poly": "x0 - x1"}, {"type": "S22", "poly": "x2^2 - x3*x4"}],
+                "weights": [1.7, -3.1],
+                "rank_z1": 15,
+                "ker_z2": 6,
+                "seed": 7,
+            },
+        },
+        {
+            "experiment_kind": "oblique_composite_deflation",
+            "title": "Oblique composite peeling (0.9, 2.4)",
+            "priority": 82,
+            "target_variety": {"family": "quartic_composite", "dim": 4, "degree": 4, "poly": "x0^4 + x1^4 + x2^4 + x3^4 + x4^4 + x5^4"},
+            "params": {
+                "components": [{"type": "P2", "poly": "x0 + x2"}, {"type": "S22", "poly": "x1^2 - x4*x5"}],
+                "weights": [0.9, 2.4],
+                "rank_z1": 15,
+                "ker_z2": 6,
+                "seed": 19,
+            },
+        },
+        {
+            "experiment_kind": "argon10_rung_routing",
+            "title": "Argon-10 SPG rung router (seed 42)",
+            "priority": 75,
+            "target_variety": {"family": "quartic_family_A", "dim": 4, "degree": 4},
+            "params": {"n_samples": 64, "hidden_dim": 64, "seed": 42},
+        },
+        {
+            "experiment_kind": "argon10_rung_routing",
+            "title": "Argon-10 SPG rung router (seed 99)",
+            "priority": 70,
+            "target_variety": {"family": "quartic_family_B", "dim": 4, "degree": 4},
+            "params": {"n_samples": 64, "hidden_dim": 64, "seed": 99},
+        },
+        {
+            "experiment_kind": "zero_oracle_wasm_cert",
+            "title": "Zero-Oracle v2 WASM instantiation check (fuel 1024)",
+            "priority": 65,
+            "target_variety": {"family": "quartic_sl6z", "dim": 4, "degree": 4, "poly": "x0^4 + x1^4 + x2^4 + x3^4 + x4^4 + x5^4"},
+            "params": {"fuel_budget": 1024},
+        },
+        {
+            "experiment_kind": "zero_oracle_wasm_cert",
+            "title": "Zero-Oracle v2 WASM instantiation check (fuel 2048)",
+            "priority": 60,
+            "target_variety": {"family": "quartic_sl6z", "dim": 4, "degree": 4, "poly": "x0^4 + 3*x1^4 + x2^4 + x3^4 + x4^4 + x5^4"},
+            "params": {"fuel_budget": 2048},
+        },
+    ]
+
+
+class TestDistributedCluster(unittest.TestCase):
+    def test_canonical_polynomial_algebraic_equivalence(self) -> None:
+        c1 = canonicalize_polynomial_str("3*x0^4 - 6*x1^4 + 3*x2^4")
+        c2 = canonicalize_polynomial_str("-x2^4 + 2*x1^4 - x0^4")
+        c3 = canonicalize_polynomial_str("x2^4 - 2*x1^4 + x0^4")
+        c4 = canonicalize_polynomial_str("x0^4 - 2*x1^4 + 2*x2^4")
+        self.assertEqual(c1, c2)
+        self.assertEqual(c1, c3)
+        self.assertNotEqual(c1, c4)
+
+    def test_four_programmer_eight_agent_concurrent_orchestrator(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="argon10_cluster_test_") as tmp_str:
+            tmp_dir = Path(tmp_str)
+            db_path = tmp_dir / "cluster.sqlite"
+            watcher = CodeManifestWatcher(workspace_root=_WORKSPACE_ROOT)
+            v1_manifest = watcher.get_manifest()
+
+            db = ClusterCoordinatorDB(
+                db_path=db_path,
+                manifest_watcher=watcher,
+                offline_timeout_sec=30.0,
+                strict_code_sync=True,
+            )
+            srv = ClusterHTTPServer(("127.0.0.1", 0), db)
+            srv_thread = threading.Thread(target=srv.serve_forever, daemon=True)
+            srv_thread.start()
+
+            try:
+                base_url = srv.base_url
+                programmers = ["pat", "dev-2", "dev-3", "dev-4"]
+                devices = {
+                    "pat": "RTX-5070-Laptop",
+                    "dev-2": "RTX-4090-Desk",
+                    "dev-3": "A100-Node",
+                    "dev-4": "CPU-WASM-Rig",
+                }
+                update_alerts: list[dict] = []
+                clients: list[Argon10ClusterClient] = []
+                for pid in programmers:
+                    for ai in (1, 2):
+                        c = Argon10ClusterClient(
+                            base_url=base_url,
+                            programmer_id=pid,
+                            agent_id=f"agent-{ai}",
+                            client_code_hash=v1_manifest["code_hash"],
+                            client_code_seq=v1_manifest["version_seq"],
+                            device_info=devices[pid],
+                            on_update_available=lambda n: update_alerts.append(n),
+                        )
+                        hb = c.heartbeat()
+                        self.assertTrue(hb["ok"])
+                        clients.append(c)
+
+                # --- Phase 1: Concurrent Duplicate Storm across 8 Agents ---
+                unique_props = _build_unique_proposals()
+                storm_tasks: list[tuple[Argon10ClusterClient, dict]] = []
+                # 8 unique + 8 exact dupes + 2 projective poly dupes + 2 swapped/rescaled composite dupes = 20 submissions
+                for idx, p in enumerate(unique_props):
+                    storm_tasks.append((clients[idx % 8], dict(p)))
+                    dup_exact = dict(p)
+                    dup_exact["title"] = f"COPY-{idx}-{p['title']}"
+                    dup_exact["priority"] = 10
+                    storm_tasks.append((clients[(idx + 3) % 8], dup_exact))
+
+                # Scale/sign polynomial equivalent duplicate of job #0
+                poly_dup = json.loads(json.dumps(unique_props[0]))
+                poly_dup["title"] = "Scaled negative poly duplicate"
+                poly_dup["target_variety"]["poly"] = "-3*x5^4 - 3*x4^4 - 3*x3^4 - 3*x2^4 - 3*x1^4 - 3*x0^4"
+                storm_tasks.append((clients[5], poly_dup))
+
+                poly_dup2 = json.loads(json.dumps(unique_props[1]))
+                poly_dup2["title"] = "Reordered 2x poly duplicate"
+                poly_dup2["target_variety"]["poly"] = "2*x5^4 + 2*x4^4 + 2*x3^4 + 4*x1^4 + 2*x2^4 + 2*x0^4"
+                storm_tasks.append((clients[6], poly_dup2))
+
+                # Swapped + rescaled composite cycle duplicates of job #2
+                comp_dup = json.loads(json.dumps(unique_props[2]))
+                comp_dup["title"] = "Swapped & rescaled composite cycle"
+                comp_dup["params"]["components"] = [{"type": "S22", "poly": "-2*x3*x4 + 2*x2^2"}, {"type": "P2", "poly": "3*x1 - 3*x0"}]
+                comp_dup["params"]["weights"] = [6.2, -3.4]
+                storm_tasks.append((clients[1], comp_dup))
+
+                comp_dup2 = json.loads(json.dumps(unique_props[2]))
+                comp_dup2["title"] = "Negative rescaled composite cycle"
+                comp_dup2["params"]["weights"] = [-3.4, 6.2]
+                storm_tasks.append((clients[7], comp_dup2))
+
+                accepted_ids = []
+                rejected_409 = 0
+                with ThreadPoolExecutor(max_workers=8) as ex:
+                    futs = [ex.submit(cl.propose_experiment, prop) for cl, prop in storm_tasks]
+                    for fut in as_completed(futs):
+                        sc, resp = fut.result()
+                        if sc == 201:
+                            accepted_ids.append(resp["experiment_id"])
+                        elif sc == 409:
+                            rejected_409 += 1
+                        else:
+                            self.fail(f"Unexpected propose status {sc}: {resp}")
+
+                self.assertEqual(len(accepted_ids), 8, f"Expected 8 unique accepted, got {len(accepted_ids)}")
+                self.assertEqual(rejected_409, 12, f"Expected 12 duplicate 409 rejections, got {rejected_409}")
+
+                # --- Phase 2: Zombie Lease Expiry & Monotonic Fencing-Token Safety ---
+                zombie_client = clients[0]
+                takeover_client = clients[2]
+                sc1, claim1 = zombie_client.claim_next(lease_ttl_sec=0.6)
+                self.assertEqual(sc1, 200)
+                self.assertEqual(claim1["status"], "LEASED")
+                z_eid = claim1["experiment"]["experiment_id"]
+                z_tok = claim1["experiment"]["fencing_token"]
+                self.assertEqual(z_tok, 1)
+
+                # Simulate zombie stalling past lease TTL
+                time.sleep(0.85)
+                sc2, claim2 = takeover_client.claim_next(lease_ttl_sec=30.0)
+                self.assertEqual(sc2, 200)
+                self.assertEqual(claim2["experiment"]["experiment_id"], z_eid)
+                self.assertEqual(claim2["experiment"]["fencing_token"], 2)
+
+                # Takeover worker executes & commits validly
+                takeover_worker = Argon10ExperimentWorker(takeover_client)
+                with tempfile.TemporaryDirectory() as sc_dir:
+                    t_res = takeover_worker.execute_experiment(claim2["experiment"], Path(sc_dir))
+                sc_ok, done_ok = takeover_client.complete_experiment(z_eid, 2, t_res)
+                self.assertEqual(sc_ok, 200)
+                self.assertEqual(done_ok["status"], "VERIFIED")
+
+                # Zombie wakes up and attempts stale commit with fencing_token=1 -> MUST return 409!
+                sc_stale, stale_resp = zombie_client.complete_experiment(z_eid, z_tok, {"spoof": True})
+                self.assertEqual(sc_stale, 409)
+                self.assertEqual(stale_resp["reason_code"], "STALE_FENCING_TOKEN")
+
+                # --- Phase 3: Python Update Broadcast (v1 -> v2), Claim Block (426) & Bundle Sync ---
+                upd_info = clients[0].rescan_code(note="Tier-1 O(6) equivariant Gr(6,21) polish update", force_bump=True)
+                self.assertTrue(upd_info["bumped"])
+                self.assertEqual(upd_info["version_seq"], 2)
+
+                # Stale v1 client MUST be blocked from claiming with HTTP 426
+                sc_blk, blk_resp = clients[3].claim_next(lease_ttl_sec=30.0)
+                self.assertEqual(sc_blk, 426)
+                self.assertEqual(blk_resp["status"], "CODE_UPDATE_REQUIRED")
+                self.assertTrue(len(update_alerts) >= 1)
+
+                # Download & extract bundle via sync_code_bundle for all 8 agent clients
+                sync_dir = tmp_dir / "synced_v2"
+                sync_res = clients[0].sync_code_bundle(sync_dir)
+                self.assertTrue(sync_res["synced"])
+                self.assertEqual(sync_res["version_seq"], 2)
+                self.assertTrue((sync_dir / "CODE_MANIFEST.json").is_file())
+                for cl in clients:
+                    cl.set_code_version(sync_res["code_hash"], sync_res["version_seq"])
+                    hb = cl.heartbeat()
+                    self.assertFalse(hb["python_update"]["update_available"])
+
+                # --- Phase 4: Drain Remaining 7 Unique Jobs Concurrently Across 8 Workers ---
+                def _drain(cl: Argon10ClusterClient) -> list[dict]:
+                    w = Argon10ExperimentWorker(cl, lease_ttl_sec=30.0)
+                    out = []
+                    for _ in range(10):
+                        r = w.run_once()
+                        if r["action"] == "IDLE":
+                            break
+                        out.append(r)
+                    return out
+
+                all_runs = []
+                with ThreadPoolExecutor(max_workers=8) as ex:
+                    for fut in as_completed([ex.submit(_drain, cl) for cl in clients]):
+                        all_runs.extend(fut.result())
+
+                completed_runs = [r for r in all_runs if r["action"] == "COMPLETED"]
+                self.assertEqual(len(completed_runs), 7, f"Expected 7 remaining completed runs, got {len(completed_runs)}")
+
+                # --- Phase 5: Ledger Tamper Injection & Exact Neighbor XOR Parity Self-Heal ---
+                heal_report = clients[0].verify_or_heal_ledger(inject_tamper_idx=3, auto_heal=True)
+                self.assertTrue(heal_report["tamper_tested"])
+                self.assertFalse(heal_report["broken_report"]["chain_valid"])
+                self.assertTrue(heal_report["healed"])
+                self.assertTrue(heal_report["bit_exact"])
+                self.assertTrue(heal_report["after_report"]["chain_valid"])
+
+                final_state = clients[0].get_state(event_limit=80)
+                self.assertEqual(final_state["summary"]["queue_counts"]["VERIFIED"], 8)
+                self.assertEqual(final_state["summary"]["queue_counts"]["QUEUED"], 0)
+                self.assertEqual(final_state["summary"]["queue_counts"]["LEASED"], 0)
+                self.assertEqual(final_state["summary"]["rejected_duplicates_total"], 12)
+                self.assertEqual(final_state["summary"]["team_seats_online"], 4)
+                self.assertEqual(final_state["summary"]["workers_online"], 8)
+                self.assertEqual(final_state["summary"]["workers_outdated"], 0)
+                self.assertTrue(final_state["summary"]["ledger_valid"])
+
+                # Check Tier-1 Gap-Closer Grassmannian polish results!
+                gr_jobs = [e for e in final_state["experiments"] if e["experiment_kind"] == "grassmann_cfm_polish"]
+                self.assertEqual(len(gr_jobs), 2)
+                for gj in gr_jobs:
+                    self.assertTrue(gj["result"]["tight_snap_achieved"], f"Expected tight snap on {gj['experiment_id']}: {gj['result']}")
+                    self.assertLess(gj["result"]["polished_chord"], 1e-8)
+
+                # Save report JSON for the dashboard artifact!
+                report_out = {
+                    "verification_passed": True,
+                    "timestamp": time.time(),
+                    "stress_summary": {
+                        "programmers_online": final_state["summary"]["team_seats_online"],
+                        "agents_online": final_state["summary"]["workers_online"],
+                        "total_storm_proposals": len(storm_tasks),
+                        "unique_accepted": len(accepted_ids),
+                        "duplicates_rejected_409": rejected_409,
+                        "zombie_stale_token_rejected_409": True,
+                        "stale_code_claim_blocked_426": True,
+                        "python_update_bundle_synced_seq": sync_res["version_seq"],
+                        "python_update_bundle_bytes": sync_res["bytes_downloaded"],
+                        "python_update_files_extracted": sync_res["extracted_count"],
+                        "ledger_tamper_flagged": heal_report["broken_report"]["corrupted_count"],
+                        "ledger_xor_healed_bit_exact": heal_report["bit_exact"],
+                    },
+                    "state_snapshot": final_state,
+                }
+                report_path = _CLUSTER_ROOT / "distributed_cluster_verification_report.json"
+                report_path.write_text(json.dumps(report_out, indent=2), encoding="utf-8")
+            finally:
+                srv.shutdown()
+                srv.server_close()
+
+
+if __name__ == "__main__":
+    unittest.main()

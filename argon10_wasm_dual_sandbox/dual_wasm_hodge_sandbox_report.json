@@ -1,0 +1,158 @@
+{
+  "argon10_hydrated_keys": 199,
+  "argon10_binary_spike_token": 16,
+  "layer1_wasm_bytes": 905,
+  "layer2_wasm_bytes": 757,
+  "zero_false_positives_enforced": true,
+  "episodes": [
+    {
+      "name": "Ep1_Runaway_Loop_Spin_Fuel_Trap",
+      "noise_scale": 10000,
+      "l1_fuel_remaining": 256,
+      "l2_fuel_remaining": -1,
+      "trapped_out_of_fuel": true,
+      "fuel_used": 512,
+      "mod_residual_nonzero": -1,
+      "halted_clean": false,
+      "active_weights_head8": [
+        13,
+        -9,
+        -14,
+        -14,
+        -10,
+        15,
+        -16,
+        -4
+      ],
+      "bytecode_head8": [
+        1,
+        0,
+        0,
+        0,
+        4,
+        1,
+        0,
+        0
+      ],
+      "elapsed_ms": 1.068,
+      "host_exact_Q_verifier": {
+        "w_nonzero_entries": 0,
+        "exact_Q_nonzero_rows": -1,
+        "delta_from_clean_span_l0": -1,
+        "exact_Q_verified": false
+      }
+    },
+    {
+      "name": "Ep2_High_Noise_Rejected_By_Host_Q",
+      "noise_scale": 8500,
+      "l1_fuel_remaining": 239,
+      "l2_fuel_remaining": 505,
+      "trapped_out_of_fuel": false,
+      "fuel_used": 7,
+      "mod_residual_nonzero": 21,
+      "halted_clean": true,
+      "active_weights_head8": [
+        31,
+        7,
+        2,
+        6,
+        5,
+        31,
+        0,
+        9
+      ],
+      "bytecode_head8": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "elapsed_ms": 0.053,
+      "host_exact_Q_verifier": {
+        "w_nonzero_entries": 24,
+        "exact_Q_nonzero_rows": 21,
+        "delta_from_clean_span_l0": 1,
+        "exact_Q_verified": false
+      }
+    },
+    {
+      "name": "Ep3_Wipe_Noise_Override_100pct_Exact_Q",
+      "noise_scale": 0,
+      "l1_fuel_remaining": 239,
+      "l2_fuel_remaining": 505,
+      "trapped_out_of_fuel": false,
+      "fuel_used": 7,
+      "mod_residual_nonzero": 0,
+      "halted_clean": true,
+      "active_weights_head8": [
+        27,
+        11,
+        19,
+        0,
+        14,
+        30,
+        14,
+        18
+      ],
+      "bytecode_head8": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "elapsed_ms": 0.02,
+      "host_exact_Q_verifier": {
+        "w_nonzero_entries": 24,
+        "exact_Q_nonzero_rows": 0,
+        "delta_from_clean_span_l0": 0,
+        "exact_Q_verified": true
+      }
+    },
+    {
+      "name": "Ep4_Snapshot_Persistence_Replay_Exact_Q",
+      "noise_scale": 0,
+      "l1_fuel_remaining": 239,
+      "l2_fuel_remaining": 505,
+      "trapped_out_of_fuel": false,
+      "fuel_used": 7,
+      "mod_residual_nonzero": 0,
+      "halted_clean": true,
+      "active_weights_head8": [
+        43,
+        27,
+        35,
+        16,
+        30,
+        46,
+        30,
+        34
+      ],
+      "bytecode_head8": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "elapsed_ms": 0.019,
+      "host_exact_Q_verifier": {
+        "w_nonzero_entries": 24,
+        "exact_Q_nonzero_rows": 0,
+        "delta_from_clean_span_l0": 0,
+        "exact_Q_verified": true
+      }
+    }
+  ],
+  "total_elapsed_sec": 1.65
+}
