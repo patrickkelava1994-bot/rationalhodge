@@ -55,6 +55,15 @@ from .apu_transducer import (
     projective_degree_carrier_dim,
     verify_forced_output_cofactor_memory_exact_q,
 )
+from .rational_instant_transducer import (
+    DEFAULT_MODULAR_PRIMES,
+    MultiPrimeHadamardSignatureOracle,
+    PrimitiveZNorthcottNormalizer,
+    RationalSplitSignatureInstantTransducer,
+    RecursiveToMEpistemicMask,
+    SchubertChartSemanticAtlas,
+    certify_multivariate_rational_stratum_grid,
+)
 from .moe_optimizer import (
     CL33_SIGNATURE,
     CertifiedHybridManifoldOptimizer,
@@ -174,6 +183,13 @@ __all__ = [
     "compute_hilbert_burch_2x4_minors_exact_q",
     "projective_degree_carrier_dim",
     "verify_forced_output_cofactor_memory_exact_q",
+    "DEFAULT_MODULAR_PRIMES",
+    "MultiPrimeHadamardSignatureOracle",
+    "PrimitiveZNorthcottNormalizer",
+    "RationalSplitSignatureInstantTransducer",
+    "RecursiveToMEpistemicMask",
+    "SchubertChartSemanticAtlas",
+    "certify_multivariate_rational_stratum_grid",
     "transfinite_fp",
     "transfinite_oplus_p",
     "select_transfinite_horizon_K_star",

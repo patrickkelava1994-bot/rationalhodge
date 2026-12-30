@@ -997,6 +997,175 @@ class TestArgon10Package(unittest.TestCase):
         self.assertEqual(len(out), 3)
         self.assertTrue(all(g.pole_free_sos for g in out))
 
+    def test_primitive_z_northcott_normalizer_bijective_projective_invariance(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import PrimitiveZNorthcottNormalizer
+
+        v1 = [Fraction(-3, 4), Fraction(1, 2), Fraction(5, 6)]
+        v2 = [x * Fraction(-17, 5) for x in v1]
+        n1 = PrimitiveZNorthcottNormalizer.normalize_projective_q_vector(v1)
+        n2 = PrimitiveZNorthcottNormalizer.normalize_projective_q_vector(v2)
+        self.assertEqual(n1["prim_int_vec"], [9, -6, -10])
+        self.assertEqual(n1["prim_int_vec"], n2["prim_int_vec"])
+        self.assertEqual(n1["weil_height_H"], 10)
+        self.assertEqual(n2["weil_height_H"], 10)
+        self.assertFalse(n1["is_zero"])
+
+    def test_multiprime_hadamard_signature_oracle_matches_exact_q_rank_on_ill_conditioned_sl6z(self) -> None:
+        from argon10_manifold import MultiPrimeHadamardSignatureOracle, RationalSchubertChart
+
+        # Build rank-4 4x6 matrix scrambled by 10 unimodular SL_6(Z) shears
+        S = [[1 if i == j else 0 for j in range(6)] for i in range(6)]
+        for r_i, c_i, k_v in [
+            (0, 1, 11), (1, 2, -13), (2, 3, 17), (3, 4, -19), (4, 5, 23),
+            (5, 0, 7), (0, 2, 19), (1, 3, -11), (2, 4, 13), (3, 5, -7),
+        ]:
+            S[r_i] = [S[r_i][j] + k_v * S[c_i][j] for j in range(6)]
+        A_base = [
+            [1, 0, 2, 0, -1, 3],
+            [0, 1, -1, 3, 2, -2],
+            [0, 0, 1, 1, -1, 2],
+            [0, 0, 0, 1, 2, -1],
+        ]
+        A_sheared = [[sum(A_base[i][t] * S[t][j] for t in range(6)) for j in range(6)] for i in range(4)]
+
+        sig = MultiPrimeHadamardSignatureOracle.extract_exact_q_signature(A_sheared)
+        ref = RationalSchubertChart.solve_exact_Q_kernel_schubert(A_sheared)
+        self.assertTrue(sig["hadamard_certified"])
+        self.assertEqual(sig["rank_q"], 6 - ref["kernel_dim_k"])
+        self.assertEqual(sig["rank_q"], 4)
+        self.assertEqual(len(sig["pivot_cols"]), 4)
+        self.assertEqual(len(sig["free_cols"]), 2)
+
+    def test_tbi_below_minimum_prime_signature_collision_vs_hadamard_sufficiency(self) -> None:
+        from argon10_manifold import DEFAULT_MODULAR_PRIMES, MultiPrimeHadamardSignatureOracle
+
+        p0, p1 = DEFAULT_MODULAR_PRIMES[0], DEFAULT_MODULAR_PRIMES[1]
+        # 2x2 primitive-row integer matrix with det = p0 * p1 != 0 -> collides to rank 1 mod p0 and mod p1!
+        M = [[p0 * p1 + 1, 1], [1, 1]]
+        sig_low = MultiPrimeHadamardSignatureOracle.extract_exact_q_signature(M, max_primes_override=2)
+        self.assertFalse(sig_low["hadamard_certified"])
+        self.assertEqual(sig_low["rank_q"], 1)  # collision due to insufficient resolution!
+
+        sig_full = MultiPrimeHadamardSignatureOracle.extract_exact_q_signature(M)
+        self.assertTrue(sig_full["hadamard_certified"])
+        self.assertEqual(sig_full["rank_q"], 2)
+        self.assertEqual(sig_full["pivot_cols"], (0, 1))
+
+    def test_rational_split_signature_instant_transducer_time_and_recursive_tom_switching(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            AccessProtectionUnitEnvelope,
+            GraftedGateValue,
+            RationalSplitSignatureInstantTransducer,
+            RecursiveToMEpistemicMask,
+        )
+
+        # Three strata: 0 (wrong y=t), 1 (wrong y=t+1), 2 (correct y=(t^2+1)/(1+t^2))
+        s0 = {
+            "name": "wrong_linear",
+            "apu_circuit": AccessProtectionUnitEnvelope(lambda xs: (xs[0],), max_gates=64),
+            "residual_fn": lambda xs, ys: ys[0] * (1 + xs[0] * xs[0]) - (xs[0] * xs[0] + 1),
+        }
+        s1 = {
+            "name": "wrong_shift",
+            "apu_circuit": AccessProtectionUnitEnvelope(lambda xs: (xs[0] + 1,), max_gates=64),
+            "residual_fn": lambda xs, ys: ys[0] * (1 + xs[0] * xs[0]) - (xs[0] * xs[0] + 1),
+        }
+        s2 = {
+            "name": "exact_pade_sos",
+            "apu_circuit": AccessProtectionUnitEnvelope(
+                lambda xs: (GraftedGateValue.pade_sos_div(xs[0] * xs[0] + 1, [xs[0]]),),
+                max_gates=64,
+            ),
+            "residual_fn": lambda xs, ys: ys[0] * (1 + xs[0] * xs[0]) - (xs[0] * xs[0] + 1),
+        }
+
+        # Deliberately bias neural priority toward wrong strata first (0 -> 1 -> 2)
+        router = RationalSplitSignatureInstantTransducer(
+            [s0, s1, s2],
+            neural_priority_fn=lambda _x, _m: [10.0, 5.0, 1.0],
+        )
+        x_same = [Fraction(3, 7)]
+        mask = RecursiveToMEpistemicMask.fresh(3)
+
+        r0 = router.step_instant_halt(x_same, tom_mask=mask)
+        self.assertEqual(r0["verdict"], "STRATUM_REFUTED_TOM_UPDATED")
+        self.assertEqual(r0["refuted_stratum"], 0)
+        self.assertEqual(r0["S_persist_registers"], 0)
+
+        r1 = router.step_instant_halt(x_same, tom_mask=r0["next_tom_mask"])
+        self.assertEqual(r1["verdict"], "STRATUM_REFUTED_TOM_UPDATED")
+        self.assertEqual(r1["refuted_stratum"], 1)
+
+        r2 = router.step_instant_halt(x_same, tom_mask=r1["next_tom_mask"])
+        self.assertEqual(r2["verdict"], "CERTIFIED_EXACT_Q_INSTANT_HALT")
+        self.assertEqual(r2["selected_stratum"], 2)
+        self.assertEqual(r2["exact_q_residual"], "0/1")
+        self.assertEqual(r2["output_q"], ["1"])
+        self.assertEqual(r2["clock_tick"], 2)
+
+    def test_schubert_chart_semantic_atlas_retains_same_or_switches_to_alternate_algorithm(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import SchubertChartSemanticAtlas
+
+        # Parametric 2x3 matrix A(t):
+        #   [ t,  1,  2 ]
+        #   [ 0,  1, -1 ]
+        # For t != 0, primary chart (0, 1) is invertible -> SAME algorithm retained!
+        # At t == 0, primary chart (0, 1) is singular -> SWITCHES to (1, 2) and retains 0/1 residual!
+        atlas = SchubertChartSemanticAtlas(primary_pivots=(0, 1))
+
+        for t_val in [Fraction(3, 5), Fraction(-7, 2), Fraction(11, 13)]:
+            A_gen = [[t_val, Fraction(1), Fraction(2)], [Fraction(0), Fraction(1), Fraction(-1)]]
+            res = atlas.solve_with_semantic_retention(A_gen)
+            self.assertTrue(res["semantic_correctness_retained"])
+            self.assertTrue(res["same_algorithm_retained"])
+            self.assertFalse(res["switched_to_alternate_algorithm"])
+            self.assertEqual(res["chart_used"], (0, 1))
+            self.assertEqual(res["kernel_dim_k"], 1)
+
+        A_deg = [[Fraction(0), Fraction(1), Fraction(2)], [Fraction(0), Fraction(1), Fraction(-1)]]
+        res_deg = atlas.solve_with_semantic_retention(A_deg)
+        self.assertTrue(res_deg["semantic_correctness_retained"])
+        self.assertFalse(res_deg["same_algorithm_retained"])
+        self.assertTrue(res_deg["switched_to_alternate_algorithm"])
+        self.assertEqual(res_deg["chart_used"], (1, 2))
+        self.assertEqual(res_deg["kernel_dim_k"], 1)
+        self.assertEqual(res_deg["U_Q"], [[Fraction(1)], [Fraction(0)], [Fraction(0)]])
+
+    def test_multivariate_rational_grid_certifies_all_qd_inputs(self) -> None:
+        from fractions import Fraction
+        from argon10_manifold import (
+            AccessProtectionUnitEnvelope,
+            GraftedGateValue,
+            certify_multivariate_rational_stratum_grid,
+        )
+
+        # 2-variable nonlinear Padé-SOS transducer: z(x, y) = (x^2 + xy + 2) / (1 + x^2 + y^2)
+        def fn_2var(xs):
+            x, y = xs
+            return (GraftedGateValue.pade_sos_div(x * x + x * y + 2, [x, y]),)
+
+        def res_2var(xs, zs):
+            x, y = xs
+            z = zs[0]
+            return z * (1 + x * x + y * y) - (x * x + x * y + 2)
+
+        apu = AccessProtectionUnitEnvelope(fn_2var, max_gates=256, expected_b_in=2, expected_b_out=1)
+        cert = certify_multivariate_rational_stratum_grid(apu, n_vars=2, residual_fn=res_2var)
+        self.assertEqual(cert["verdict"], "INFINITE_QD_GRID_CERTIFIED")
+        self.assertTrue(cert["certified_all_qd"])
+
+        # Stress-check 100 out-of-sample arbitrary-height rational pairs in Q^2
+        for i in range(1, 11):
+            for j in range(1, 11):
+                xv = Fraction(i * 997 - 5000, j + 3)
+                yv = Fraction(j * 613 - 2500, i + 7)
+                in_pt = (GraftedGateValue.param(xv), GraftedGateValue.param(yv))
+                out_pt = apu.execute(in_pt)
+                self.assertEqual(res_2var(in_pt, out_pt).val, Fraction(0))
+
 
 if __name__ == "__main__":
     unittest.main()
