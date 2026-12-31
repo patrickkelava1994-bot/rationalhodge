@@ -1,0 +1,270 @@
+(module
+  (memory (export "memory") 2)
+
+  (func $mem_zero_i32 (param $addr i32) (param $byte_len i32)
+    (local $i i32)
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (local.get $byte_len)))
+        (i32.store (i32.add (local.get $addr) (local.get $i)) (i32.const 0))
+        (local.set $i (i32.add (local.get $i) (i32.const 4)))
+        (br $lp)
+      )
+    )
+  )
+
+  (func $mem_copy_i32 (param $dst i32) (param $src i32) (param $byte_len i32)
+    (local $i i32)
+    (local.set $i (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (local.get $byte_len)))
+        (i32.store
+          (i32.add (local.get $dst) (local.get $i))
+          (i32.load (i32.add (local.get $src) (local.get $i)))
+        )
+        (local.set $i (i32.add (local.get $i) (i32.const 4)))
+        (br $lp)
+      )
+    )
+  )
+
+  ;; FNV-1a integrity check over fenced read-only x_raw[32] (0x1800..0x187F)
+  (func (export "raw_bypass_fnv1a") (result i32)
+    (local $i i32)
+    (local $hash i32)
+    (local.set $i (i32.const 0))
+    (local.set $hash (i32.const -2128831035))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $i) (i32.const 128)))
+        (local.set $hash
+          (i32.mul
+            (i32.xor
+              (local.get $hash)
+              (i32.load (i32.add (i32.const 0x1800) (local.get $i)))
+            )
+            (i32.const 16777619)
+          )
+        )
+        (local.set $i (i32.add (local.get $i) (i32.const 4)))
+        (br $lp)
+      )
+    )
+    (local.get $hash)
+  )
+
+  (func (export "snapshot_baseline")
+    (call $mem_copy_i32 (i32.const 0x2000) (i32.const 0x0000) (i32.const 5248))
+  )
+
+  (func $check_sanity (result i32)
+    (if (i32.or
+          (i32.eqz (i32.load (i32.const 0x500C)))
+          (i32.ne (i32.load (i32.const 0x5014)) (i32.const 0)))
+      (then
+        (call $mem_copy_i32 (i32.const 0x0000) (i32.const 0x2000) (i32.const 5248))
+        (i32.store (i32.const 0x500C) (i32.const 1))
+        (i32.store (i32.const 0x5014) (i32.const 0))
+        (i32.store (i32.const 0x5018)
+          (i32.add (i32.load (i32.const 0x5018)) (i32.const 1)))
+        (return (i32.const 1))
+      )
+    )
+    (i32.const 0)
+  )
+
+  (func (export "enforce_sanity_or_reset") (result i32)
+    (call $check_sanity)
+  )
+
+  (func (export "init_quotient_router")
+    (param $num_q i32) (param $gate_q16 i32) (param $thresh_q16 i32)
+    (local $q i32)
+    (if (i32.lt_s (local.get $num_q) (i32.const 1))
+      (then (local.set $num_q (i32.const 1))))
+    (if (i32.gt_s (local.get $num_q) (i32.const 64))
+      (then (local.set $num_q (i32.const 64))))
+    (i32.store (i32.const 0x5008) (local.get $gate_q16))
+    (i32.store (i32.const 0x500C) (i32.const 1))
+    (i32.store (i32.const 0x5014) (i32.const 0))
+    (i32.store (i32.const 0x6800) (i32.const -2128831035))
+    (i32.store (i32.const 0x6804) (local.get $num_q))
+    (i32.store (i32.const 0x6808) (local.get $thresh_q16))
+    (i32.store (i32.const 0x680C) (i32.const 0))
+    (i64.store (i32.const 0x6810) (i64.const 0))
+    (i64.store (i32.const 0x6818) (i64.const 0))
+    (i64.store (i32.const 0x6820) (i64.const 0))
+    (i64.store (i32.const 0x6828) (i64.const 0))
+    (local.set $q (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_u (local.get $q) (i32.const 64)))
+        (i32.store (i32.add (i32.const 0x6900) (i32.shl (local.get $q) (i32.const 2))) (i32.const 0))
+        (i32.store (i32.add (i32.const 0x6A00) (i32.shl (local.get $q) (i32.const 2))) (i32.const 1073741823))
+        (i32.store (i32.add (i32.const 0x6B00) (i32.shl (local.get $q) (i32.const 2))) (i32.const 0))
+        (local.set $q (i32.add (local.get $q) (i32.const 1)))
+        (br $lp)
+      )
+    )
+  )
+
+  ;; Fold unbounded-length input chunks (0x6000..0x67FF) via act_lut[256] (0x1000)
+  ;; and dual-bypass y_out = x_raw + ((gate * x_mod) >> 16) onto finite [0..num_q-1]
+  (func (export "fold_stream_chunk") (param $chunk_words i32) (param $reset_acc i32) (result i32)
+    (local $idx i32)
+    (local $lane i32)
+    (local $acc i32)
+    (local $gate i32)
+    (local $x_raw i32)
+    (local $lut_i i32)
+    (local $x_mod i32)
+    (local $y_out i32)
+    (local $num_q i32)
+
+    (drop (call $check_sanity))
+    (if (i32.gt_s (local.get $chunk_words) (i32.const 512))
+      (then (local.set $chunk_words (i32.const 512))))
+    (if (i32.lt_s (local.get $chunk_words) (i32.const 0))
+      (then (local.set $chunk_words (i32.const 0))))
+
+    (if (i32.ne (local.get $reset_acc) (i32.const 0))
+      (then (local.set $acc (i32.const -2128831035)))
+      (else (local.set $acc (i32.load (i32.const 0x6800))))
+    )
+    (local.set $gate (i32.load (i32.const 0x5008)))
+    (local.set $idx (i32.const 0))
+
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_s (local.get $idx) (local.get $chunk_words)))
+        (local.set $lane (i32.and (local.get $idx) (i32.const 31)))
+        (local.set $x_raw
+          (i32.load (i32.add (i32.const 0x6000) (i32.shl (local.get $idx) (i32.const 2)))))
+        (local.set $lut_i
+          (i32.and
+            (i32.add
+              (i32.xor (local.get $x_raw) (i32.shr_u (local.get $acc) (i32.const 8)))
+              (i32.mul (local.get $idx) (i32.const 17))
+            )
+            (i32.const 255)
+          )
+        )
+        (local.set $x_mod
+          (i32.load (i32.add (i32.const 0x1000) (i32.shl (local.get $lut_i) (i32.const 2)))))
+        (i32.store
+          (i32.add (i32.const 0x1880) (i32.shl (local.get $lane) (i32.const 2)))
+          (local.get $x_mod))
+        (local.set $y_out
+          (i32.add
+            (local.get $x_raw)
+            (i32.shr_s (i32.mul (local.get $gate) (local.get $x_mod)) (i32.const 16))
+          )
+        )
+        (i32.store
+          (i32.add (i32.const 0x1900) (i32.shl (local.get $lane) (i32.const 2)))
+          (local.get $y_out))
+        (local.set $acc
+          (i32.mul (i32.xor (local.get $acc) (local.get $y_out)) (i32.const 16777619)))
+        (local.set $idx (i32.add (local.get $idx) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (i32.store (i32.const 0x6800) (local.get $acc))
+    (local.set $num_q (i32.load (i32.const 0x6804)))
+    (if (i32.le_s (local.get $num_q) (i32.const 0))
+      (then (local.set $num_q (i32.const 1))))
+    (i32.rem_u (local.get $acc) (local.get $num_q))
+  )
+
+  ;; Intelligent 3-way triage: 1 = TRIV_DECIDABLE, 2 = TRIV_REFUTABLE, 3 = NONTRIVIAL_SKIP
+  (func (export "triage_quotient_fiber")
+    (param $q_id i32)
+    (param $is_infinite i32)
+    (param $refute_obs i32)
+    (param $shallow_ok i32)
+    (param $argon10_margin_q16 i32)
+    (param $est_deep_fuel i32)
+    (result i32)
+    (local $q_off i32)
+    (local $bit i64)
+    (local $thresh i32)
+    (local $cost i32)
+    (local $prev_cost i32)
+
+    (drop (call $check_sanity))
+    (local.set $q_id (i32.and (local.get $q_id) (i32.const 63)))
+    (local.set $q_off (i32.shl (local.get $q_id) (i32.const 2)))
+    (local.set $bit (i64.shl (i64.const 1) (i64.extend_i32_u (local.get $q_id))))
+
+    (i32.store
+      (i32.add (i32.const 0x6B00) (local.get $q_off))
+      (i32.add (i32.load (i32.add (i32.const 0x6B00) (local.get $q_off))) (i32.const 1))
+    )
+    (if (i32.ne (local.get $is_infinite) (i32.const 0))
+      (then
+        (i64.store (i32.const 0x6810)
+          (i64.or (i64.load (i32.const 0x6810)) (local.get $bit)))
+      )
+    )
+
+    (if (i32.ne (local.get $refute_obs) (i32.const 0))
+      (then
+        (i32.store (i32.add (i32.const 0x6900) (local.get $q_off)) (i32.const 2))
+        (i32.store (i32.add (i32.const 0x6A00) (local.get $q_off)) (i32.const 1073741823))
+        (i64.store (i32.const 0x6820)
+          (i64.or (i64.load (i32.const 0x6820)) (local.get $bit)))
+        (return (i32.const 2))
+      )
+    )
+
+    (local.set $thresh (i32.load (i32.const 0x6808)))
+    (if (i32.and
+          (i32.eq (local.get $shallow_ok) (i32.const 1))
+          (i32.ge_s (local.get $argon10_margin_q16) (local.get $thresh)))
+      (then
+        (local.set $cost
+          (i32.sub (i32.const 64) (i32.shr_s (local.get $argon10_margin_q16) (i32.const 11))))
+        (if (i32.lt_s (local.get $cost) (i32.const 1))
+          (then (local.set $cost (i32.const 1))))
+        (if (i32.gt_s (local.get $cost) (i32.const 100))
+          (then (local.set $cost (i32.const 100))))
+        (local.set $prev_cost (i32.load (i32.add (i32.const 0x6A00) (local.get $q_off))))
+        (if (i32.lt_s (local.get $cost) (local.get $prev_cost))
+          (then (i32.store (i32.add (i32.const 0x6A00) (local.get $q_off)) (local.get $cost))))
+        (i32.store (i32.add (i32.const 0x6900) (local.get $q_off)) (i32.const 1))
+        (i64.store (i32.const 0x6818)
+          (i64.or (i64.load (i32.const 0x6818)) (local.get $bit)))
+        (return (i32.const 1))
+      )
+    )
+
+    (if (i32.eqz (i32.load (i32.add (i32.const 0x6900) (local.get $q_off))))
+      (then
+        (i32.store (i32.add (i32.const 0x6900) (local.get $q_off)) (i32.const 3))
+        (i32.store (i32.add (i32.const 0x6A00) (local.get $q_off)) (i32.const 1073741823))
+        (i64.store (i32.const 0x6828)
+          (i64.or (i64.load (i32.const 0x6828)) (local.get $bit)))
+        (i32.store (i32.const 0x680C)
+          (i32.add (i32.load (i32.const 0x680C)) (local.get $est_deep_fuel)))
+      )
+    )
+    (i32.const 3)
+  )
+
+  ;; Emit straight-line 6-slot Layer-2 hypergraph Dijkstra tape into 0x4000..0x41FF
+  (func (export "emit_hypergraph_bytecode")
+    (param $target_lo i32) (param $target_hi i32) (param $num_edges i32)
+    (call $mem_zero_i32 (i32.const 0x4000) (i32.const 512))
+    (i32.store (i32.const 0x4000) (i32.const 1))
+    (i32.store (i32.const 0x4010) (i32.const 9))
+    (i32.store (i32.const 0x4014) (local.get $target_lo))
+    (i32.store (i32.const 0x4018) (local.get $target_hi))
+    (i32.store (i32.const 0x401C) (local.get $num_edges))
+    (i32.store (i32.const 0x4020) (i32.const 10))
+    (i32.store (i32.const 0x4030) (i32.const 11))
+    (i32.store (i32.const 0x4040) (i32.const 12))
+    (i32.store (i32.const 0x4050) (i32.const 7))
+  )
+)

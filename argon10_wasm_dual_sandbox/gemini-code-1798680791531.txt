@@ -1,0 +1,484 @@
+(module
+  (memory (export "memory") 200)
+
+  (func $op_sync_masks (param $target_lo i32) (param $target_hi i32) (param $num_edges i32)
+    (local $n i32)
+    (local $v i32)
+    (local $st i32)
+    (local $bit i64)
+    (local $ref_m i64)
+    (local $skp_m i64)
+    (local $t_mask i64)
+
+    (local.set $n (i32.load (i32.const 0x900000)))
+    (if (i32.lt_s (local.get $n) (i32.const 0)) (then (local.set $n (i32.const 0))))
+    (if (i32.gt_s (local.get $n) (i32.const 64)) (then (local.set $n (i32.const 64))))
+    (i32.store (i32.const 0x900000) (local.get $n))
+
+    (if (i32.lt_s (local.get $num_edges) (i32.const 0)) (then (local.set $num_edges (i32.const 0))))
+    (if (i32.gt_s (local.get $num_edges) (i32.const 128)) (then (local.set $num_edges (i32.const 128))))
+    (i32.store (i32.const 0x900004) (local.get $num_edges))
+
+    (local.set $t_mask
+      (i64.or
+        (i64.extend_i32_u (local.get $target_lo))
+        (i64.shl (i64.extend_i32_u (local.get $target_hi)) (i64.const 32))
+      )
+    )
+    (i64.store (i32.const 0x900010) (local.get $t_mask))
+
+    (local.set $ref_m (i64.const 0))
+    (local.set $skp_m (i64.const 0))
+    (local.set $v (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_s (local.get $v) (local.get $n)))
+        (local.set $st
+          (i32.load (i32.add (i32.const 0x900100) (i32.shl (local.get $v) (i32.const 2)))))
+        (local.set $bit (i64.shl (i64.const 1) (i64.extend_i32_u (local.get $v))))
+        (if (i32.eq (local.get $st) (i32.const 2))
+          (then (local.set $ref_m (i64.or (local.get $ref_m) (local.get $bit)))))
+        (if (i32.eq (local.get $st) (i32.const 3))
+          (then (local.set $skp_m (i64.or (local.get $skp_m) (local.get $bit)))))
+        (local.set $v (i32.add (local.get $v) (i32.const 1)))
+        (br $lp)
+      )
+    )
+    (i64.store (i32.const 0x900018) (local.get $ref_m))
+    (i64.store (i32.const 0x900020) (local.get $skp_m))
+    (i64.store (i32.const 0x900028) (i64.const 0))
+  )
+
+  ;; Seed ONLY trivially decidable base nodes (status == 1); skipped & refuted stay at INF
+  (func $op_seed_bases
+    (local $n i32)
+    (local $v i32)
+    (local $off i32)
+    (local $st i32)
+    (local $bc i32)
+
+    (local.set $n (i32.load (i32.const 0x900000)))
+    (local.set $v (i32.const 0))
+    (block $done
+      (loop $lp
+        (br_if $done (i32.ge_s (local.get $v) (local.get $n)))
+        (local.set $off (i32.shl (local.get $v) (i32.const 2)))
+        (local.set $st (i32.load (i32.add (i32.const 0x900100) (local.get $off))))
+        (local.set $bc (i32.load (i32.add (i32.const 0x900200) (local.get $off))))
+        (if (i32.and
+              (i32.eq (local.get $st) (i32.const 1))
+              (i32.lt_s (local.get $bc) (i32.const 1073741823)))
+          (then
+            (i32.store (i32.add (i32.const 0x900300) (local.get $off)) (local.get $bc))
+            (i32.store (i32.add (i32.const 0x900400) (local.get $off)) (i32.const -1))
+          )
+          (else
+            (i32.store (i32.add (i32.const 0x900300) (local.get $off)) (i32.const 1073741823))
+            (i32.store (i32.add (i32.const 0x900400) (local.get $off)) (i32.const -2))
+          )
+        )
+        (local.set $v (i32.add (local.get $v) (i32.const 1)))
+        (br $lp)
+      )
+    )
+  )
+
+  ;; Exact B-Hypergraph Dijkstra over multi-tail hyperedges at 0x900800
+  (func $op_hypergraph_dijkstra
+    (local $n i32)
+    (local $m i32)
+    (local $pass i32)
+    (local $v i32)
+    (local $best_u i32)
+    (local $best_d i32)
+    (local $dv i32)
+    (local $settled i64)
+    (local $refuted i64)
+    (local $e i32)
+    (local $e_addr i32)
+    (local $t_mask i64)
+    (local $head i32)
+    (local $wf i32)
+    (local $w i32)
+    (local $total i32)
+    (local $u i32)
+    (local $du i32)
+    (local $relax_cnt i32)
+    (local $conflict i32)
+
+    (local.set $n (i32.load (i32.const 0x900000)))
+    (local.set $m (i32.load (i32.const 0x900004)))
+    (local.set $settled (i64.const 0))
+    (local.set $refuted (i64.load (i32.const 0x900018)))
+    (local.set $relax_cnt (i32.const 0))
+    (local.set $conflict (i32.const 0))
+    (local.set $pass (i32.const 0))
+
+    (block $outer_done
+      (loop $outer_lp
+        (br_if $outer_done (i32.ge_s (local.get $pass) (local.get $n)))
+        (local.set $best_u (i32.const -1))
+        (local.set $best_d (i32.const 1073741823))
+        (local.set $v (i32.const 0))
+
+        (block $find_done
+          (loop $find_lp
+            (br_if $find_done (i32.ge_s (local.get $v) (local.get $n)))
+            (if (i64.eqz
+                  (i64.and
+                    (i64.shr_u (local.get $settled) (i64.extend_i32_u (local.get $v)))
+                    (i64.const 1)))
+              (then
+                (local.set $dv
+                  (i32.load (i32.add (i32.const 0x900300) (i32.shl (local.get $v) (i32.const 2)))))
+                (if (i32.lt_s (local.get $dv) (local.get $best_d))
+                  (then
+                    (local.set $best_d (local.get $dv))
+                    (local.set $best_u (local.get $v))
+                  )
+                )
+              )
+            )
+            (local.set $v (i32.add (local.get $v) (i32.const 1)))
+            (br $find_lp)
+          )
+        )
+
+        (br_if $outer_done (i32.lt_s (local.get $best_u) (i32.const 0)))
+        (local.set $settled
+          (i64.or (local.get $settled)
+                  (i64.shl (i64.const 1) (i64.extend_i32_u (local.get $best_u)))))
+
+        (local.set $e (i32.const 0))
+        (block $edge_done
+          (loop $edge_lp
+            (br_if $edge_done (i32.ge_s (local.get $e) (local.get $m)))
+            (local.set $e_addr (i32.add (i32.const 0x900800) (i32.shl (local.get $e) (i32.const 4))))
+            (local.set $t_mask (i64.load (local.get $e_addr)))
+            (local.set $head (i32.load (i32.add (local.get $e_addr) (i32.const 8))))
+            (local.set $wf (i32.load (i32.add (local.get $e_addr) (i32.const 12))))
+
+            ;; Skip nontrivial edges (bit 16 == 1) and hyperedges touching any refuted tail
+            (if (i32.and
+                  (i32.eqz (i32.and (local.get $wf) (i32.const 65536)))
+                  (i64.eqz (i64.and (local.get $t_mask) (local.get $refuted))))
+              (then
+                (if (i64.eq (i64.and (local.get $t_mask) (local.get $settled)) (local.get $t_mask))
+                  (then
+                    (local.set $relax_cnt (i32.add (local.get $relax_cnt) (i32.const 1)))
+                    (if (i64.ne
+                          (i64.and
+                            (i64.shr_u (local.get $refuted) (i64.extend_i32_u (local.get $head)))
+                            (i64.const 1))
+                          (i64.const 0))
+                      (then (local.set $conflict (i32.const 1)))
+                      (else
+                        (local.set $w (i32.and (local.get $wf) (i32.const 65535)))
+                        (if (i32.lt_s (local.get $w) (i32.const 1))
+                          (then (local.set $w (i32.const 1))))
+                        (local.set $total (local.get $w))
+                        (local.set $u (i32.const 0))
+                        (block $sum_done
+                          (loop $sum_lp
+                            (br_if $sum_done (i32.ge_s (local.get $u) (local.get $n)))
+                            (if (i64.ne
+                                  (i64.and
+                                    (i64.shr_u (local.get $t_mask) (i64.extend_i32_u (local.get $u)))
+                                    (i64.const 1))
+                                  (i64.const 0))
+                              (then
+                                (local.set $du
+                                  (i32.load (i32.add (i32.const 0x900300) (i32.shl (local.get $u) (i32.const 2)))))
+                                (local.set $total (i32.add (local.get $total) (local.get $du)))
+                                (if (i32.ge_s (local.get $total) (i32.const 1073741823))
+                                  (then
+                                    (local.set $total (i32.const 1073741823))
+                                    (br $sum_done)
+                                  )
+                                )
+                              )
+                            )
+                            (local.set $u (i32.add (local.get $u) (i32.const 1)))
+                            (br $sum_lp)
+                          )
+                        )
+                        (if (i32.lt_s
+                              (local.get $total)
+                              (i32.load (i32.add (i32.const 0x900300) (i32.shl (local.get $head) (i32.const 2)))))
+                          (then
+                            (i32.store
+                              (i32.add (i32.const 0x900300) (i32.shl (local.get $head) (i32.const 2)))
+                              (local.get $total))
+                            (i32.store
+                              (i32.add (i32.const 0x900400) (i32.shl (local.get $head) (i32.const 2)))
+                              (local.get $e))
+                          )
+                        )
+                      )
+                    )
+                  )
+                )
+              )
+            )
+            (local.set $e (i32.add (local.get $e) (i32.const 1)))
+            (br $edge_lp)
+          )
+        )
+        (local.set $pass (i32.add (local.get $pass) (i32.const 1)))
+        (br $outer_lp)
+      )
+    )
+    (i64.store (i32.const 0x900028) (local.get $settled))
+    (i32.store (i32.const 0x900054) (local.get $relax_cnt))
+    (i32.store (i32.const 0x900058) (local.get $conflict))
+  )
+
+  ;; Backtrack optimal witness DAG and emit Infinite -> Finite Non-Refutable Collapse Certificate
+  (func $op_certify_collapse
+    (local $n i32)
+    (local $v i32)
+    (local $u i32)
+    (local $sp i32)
+    (local $curr i32)
+    (local $pe i32)
+    (local $dv i32)
+    (local $max_c i32)
+    (local $inf_m i64)
+    (local $tgt_m i64)
+    (local $ref_m i64)
+    (local $skp_m i64)
+    (local $used_m i64)
+    (local $base_m i64)
+    (local $unreach_m i64)
+    (local $ref_tgt_m i64)
+    (local $t_mask i64)
+    (local $bit i64)
+    (local $f_inf i32)
+    (local $f_nonref i32)
+    (local $f_triv i32)
+    (local $f_fin i32)
+    (local $cert i32)
+
+    (local.set $n (i32.load (i32.const 0x900000)))
+    (local.set $inf_m (i64.load (i32.const 0x900008)))
+    (local.set $tgt_m (i64.load (i32.const 0x900010)))
+    (local.set $ref_m (i64.load (i32.const 0x900018)))
+    (local.set $skp_m (i64.load (i32.const 0x900020)))
+    (local.set $used_m (i64.const 0))
+    (local.set $base_m (i64.const 0))
+    (local.set $unreach_m (i64.const 0))
+    (local.set $ref_tgt_m (i64.and (local.get $tgt_m) (local.get $ref_m)))
+    (local.set $max_c (i32.const 0))
+    (local.set $sp (i32.const 0))
+
+    (local.set $v (i32.const 0))
+    (block $init_done
+      (loop $init_lp
+        (br_if $init_done (i32.ge_s (local.get $v) (local.get $n)))
+        (local.set $bit (i64.shl (i64.const 1) (i64.extend_i32_u (local.get $v))))
+        (if (i64.ne (i64.and (local.get $tgt_m) (local.get $bit)) (i64.const 0))
+          (then
+            (local.set $dv
+              (i32.load (i32.add (i32.const 0x900300) (i32.shl (local.get $v) (i32.const 2)))))
+            (if (i32.ge_s (local.get $dv) (i32.const 1073741823))
+              (then (local.set $unreach_m (i64.or (local.get $unreach_m) (local.get $bit))))
+              (else
+                (if (i32.gt_s (local.get $dv) (local.get $max_c))
+                  (then (local.set $max_c (local.get $dv))))
+                (i32.store
+                  (i32.add (i32.const 0x900500) (i32.shl (local.get $sp) (i32.const 2)))
+                  (local.get $v))
+                (local.set $sp (i32.add (local.get $sp) (i32.const 1)))
+              )
+            )
+          )
+        )
+        (local.set $v (i32.add (local.get $v) (i32.const 1)))
+        (br $init_lp)
+      )
+    )
+
+    (block $dfs_done
+      (loop $dfs_lp
+        (br_if $dfs_done (i32.le_s (local.get $sp) (i32.const 0)))
+        (local.set $sp (i32.sub (local.get $sp) (i32.const 1)))
+        (local.set $curr
+          (i32.load (i32.add (i32.const 0x900500) (i32.shl (local.get $sp) (i32.const 2)))))
+        (local.set $bit (i64.shl (i64.const 1) (i64.extend_i32_u (local.get $curr))))
+        (if (i64.eqz (i64.and (local.get $used_m) (local.get $bit)))
+          (then
+            (local.set $used_m (i64.or (local.get $used_m) (local.get $bit)))
+            (local.set $pe
+              (i32.load (i32.add (i32.const 0x900400) (i32.shl (local.get $curr) (i32.const 2)))))
+            (if (i32.eq (local.get $pe) (i32.const -1))
+              (then (local.set $base_m (i64.or (local.get $base_m) (local.get $bit))))
+              (else
+                (if (i32.ge_s (local.get $pe) (i32.const 0))
+                  (then
+                    (local.set $t_mask
+                      (i64.load (i32.add (i32.const 0x900800) (i32.shl (local.get $pe) (i32.const 4)))))
+                    (local.set $u (i32.const 0))
+                    (block $push_done
+                      (loop $push_lp
+                        (br_if $push_done (i32.ge_s (local.get $u) (local.get $n)))
+                        (if (i32.and
+                              (i64.ne
+                                (i64.and
+                                  (i64.shr_u (local.get $t_mask) (i64.extend_i32_u (local.get $u)))
+                                  (i64.const 1))
+                                (i64.const 0))
+                              (i64.eqz
+                                (i64.and
+                                  (i64.shr_u (local.get $used_m) (i64.extend_i32_u (local.get $u)))
+                                  (i64.const 1))))
+                          (then
+                            (if (i32.lt_s (local.get $sp) (i32.const 64))
+                              (then
+                                (i32.store
+                                  (i32.add (i32.const 0x900500) (i32.shl (local.get $sp) (i32.const 2)))
+                                  (local.get $u))
+                                (local.set $sp (i32.add (local.get $sp) (i32.const 1)))
+                              )
+                            )
+                          )
+                        )
+                        (local.set $u (i32.add (local.get $u) (i32.const 1)))
+                        (br $push_lp)
+                      )
+                    )
+                  )
+                )
+              )
+            )
+          )
+        )
+        (br $dfs_lp)
+      )
+    )
+
+    (i64.store (i32.const 0x900030) (local.get $used_m))
+    (i64.store (i32.const 0x900038) (local.get $base_m))
+    (i64.store (i32.const 0x900040) (local.get $unreach_m))
+    (i64.store (i32.const 0x900048) (local.get $ref_tgt_m))
+    (i32.store (i32.const 0x900050) (local.get $max_c))
+
+    (local.set $f_inf (i64.ne (i64.and (local.get $tgt_m) (local.get $inf_m)) (i64.const 0)))
+    (local.set $f_nonref
+      (i32.and
+        (i32.and
+          (i64.eqz (local.get $ref_tgt_m))
+          (i64.eqz (i64.and (local.get $used_m) (local.get $ref_m))))
+        (i32.eqz (i32.load (i32.const 0x900058)))
+      )
+    )
+    (local.set $f_triv (i64.eqz (i64.and (local.get $base_m) (local.get $skp_m))))
+    (local.set $f_fin
+      (i32.and
+        (i64.ne (local.get $tgt_m) (i64.const 0))
+        (i64.eqz (local.get $unreach_m))
+      )
+    )
+    (local.set $cert
+      (i32.and
+        (i32.and (local.get $f_inf) (local.get $f_nonref))
+        (i32.and (local.get $f_triv) (local.get $f_fin))
+      )
+    )
+
+    (i32.store (i32.const 0x90005C) (local.get $f_inf))
+    (i32.store (i32.const 0x900060) (local.get $f_nonref))
+    (i32.store (i32.const 0x900064) (local.get $f_triv))
+    (i32.store (i32.const 0x900068) (local.get $f_fin))
+    (i32.store (i32.const 0x90006C) (local.get $cert))
+    (i32.store (i32.const 0x000214) (local.get $cert))
+  )
+
+  (func (export "run_vm") (param $max_fuel i32) (result i32)
+    (local $pc i32)
+    (local $fuel i32)
+    (local $base i32)
+    (local $op i32)
+    (local $a0 i32)
+    (local $a1 i32)
+    (local $a2 i32)
+
+    (local.set $pc (i32.const 0))
+    (local.set $fuel (i32.const 0))
+    (i32.store (i32.const 0x000200) (i32.const 0))
+    (i32.store (i32.const 0x000204) (i32.const 0))
+    (i32.store (i32.const 0x000228) (i32.const 0))
+
+    (block $vm_exit
+      (loop $vm_step
+        (if (i32.ge_u (local.get $pc) (i32.const 32))
+          (then
+            (i32.store (i32.const 0x000200) (local.get $fuel))
+            (i32.store (i32.const 0x000204) (i32.const 1))
+            (return (local.get $fuel))
+          )
+        )
+        (if (i32.ge_s (local.get $fuel) (local.get $max_fuel))
+          (then
+            (i32.store (i32.const 0x000200) (local.get $fuel))
+            (i32.store (i32.const 0x000204) (i32.const 0))
+            (return (i32.const -1))
+          )
+        )
+        (local.set $fuel (i32.add (local.get $fuel) (i32.const 1)))
+        (local.set $base (i32.shl (local.get $pc) (i32.const 4)))
+        (local.set $op (i32.load (local.get $base)))
+        (local.set $a0 (i32.load (i32.add (local.get $base) (i32.const 4))))
+        (local.set $a1 (i32.load (i32.add (local.get $base) (i32.const 8))))
+        (local.set $a2 (i32.load (i32.add (local.get $base) (i32.const 12))))
+
+        (if (i32.eq (local.get $op) (i32.const 1))
+          (then
+            (i32.store (i32.const 0x000214) (i32.const 0))
+            (i32.store (i32.const 0x90006C) (i32.const 0))
+          )
+        )
+        (if (i32.eq (local.get $op) (i32.const 6))
+          (then
+            (if (i32.eqz (i32.load (i32.const 0x000214)))
+              (then
+                (local.set $pc (i32.and (local.get $a0) (i32.const 31)))
+                (br $vm_step)
+              )
+            )
+          )
+        )
+        (if (i32.eq (local.get $op) (i32.const 7))
+          (then
+            (i32.store (i32.const 0x000200) (local.get $fuel))
+            (i32.store (i32.const 0x000204) (i32.const 1))
+            (return (local.get $fuel))
+          )
+        )
+        (if (i32.eq (local.get $op) (i32.const 8))
+          (then
+            (i32.store (i32.const 0x000200) (local.get $fuel))
+            (i32.store (i32.const 0x000204) (i32.const 0))
+            (i32.store (i32.const 0x000228) (i32.const 1))
+            (return (local.get $fuel))
+          )
+        )
+        (if (i32.eq (local.get $op) (i32.const 9))
+          (then (call $op_sync_masks (local.get $a0) (local.get $a1) (local.get $a2)))
+        )
+        (if (i32.eq (local.get $op) (i32.const 10))
+          (then (call $op_seed_bases))
+        )
+        (if (i32.eq (local.get $op) (i32.const 11))
+          (then (call $op_hypergraph_dijkstra))
+        )
+        (if (i32.eq (local.get $op) (i32.const 12))
+          (then (call $op_certify_collapse))
+        )
+
+        (local.set $pc (i32.add (local.get $pc) (i32.const 1)))
+        (br $vm_step)
+      )
+    )
+    (local.get $fuel)
+  )
+)
