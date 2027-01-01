@@ -34,3 +34,15 @@ or infinite Fermat/Shioda character rule synthesis:
    `P(x, y) = 0` purely from local high-precision Taylor jets `T_N(x)` via Hermite–Padé SVD + PSLQ
    + out-of-order tail verification (and recovers `P'(x)` from `exp(P)`, `tanh(P)`, `sin(P)` via
    differential-algebraic Riccati / log-derivative collapse).
+9. **`glove_exact_polynomial_matrix`**: Computes an exact evaluation matrix over `Q` for supplied
+   rational points and a bounded polynomial degree, returning its determinant/rank and exact
+   polynomial kernel. Full rank excludes relations only in that finite degree space; it does not
+   prove that any coordinate is transcendental.
+10. **`glove_diagonal_lattice_certificate`**: Checks the finite Newton-binomial triangular matrix
+    on lattice points `(i,j)` through a requested degree. It certifies polynomial separation on the
+    integer lattice, not transcendence of an arbitrary input.
+11. **`glove_three_q_argon_probe`**: Runs the uploaded three-variable Pythagorean/LLL experiment on
+    three decimal inputs, then passes its report as text context to Argon10. The probe searches only
+    through a bounded degree using finite decimal approximations; LLL candidates are not proofs.
+    Neither the probe nor Argon10 classifies the inputs as algebraic/transcendental, proves algebraic
+    independence, or supplies a Hodge cycle.
