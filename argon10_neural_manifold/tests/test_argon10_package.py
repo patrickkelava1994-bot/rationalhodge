@@ -11,6 +11,8 @@ import numpy as np
 import torch
 
 from argon10_manifold import (
+    BHyperarcSpec,
+    BHypergraphEngine,
     CL33_SIGNATURE,
     Argon10HodgeRungRouter,
     Argon10ManifoldNetwork,
@@ -20,6 +22,8 @@ from argon10_manifold import (
     ExactCertifiedSiegertRateFn,
     GrassmannianConditionalFlowMatcher,
     HardConcreteSelectiveBlindnessGate,
+    HypergraphInputError,
+    INF_DIST,
     LearnableWindowConjunctiveSiegertMoE,
     Shake512BidirectionalWitnessLedger,
     SiegertPadeGaborActivationBank,
@@ -44,6 +48,91 @@ FORBIDDEN_IMPORTS = {"urllib", "requests", "socket", "http", "httpx", "aiohttp",
 
 
 class TestArgon10Package(unittest.TestCase):
+    def test_b_hypergraph_engine_removes_layout_and_weight_caps(self) -> None:
+        nodes = [
+            {"id": "n0", "status": 1, "base_cost": 2},
+            *(
+                {
+                    "id": f"n{i}",
+                    "status": 3,
+                    "is_target": i == 4999,
+                    "is_infinite": i == 4999,
+                }
+                for i in range(1, 5000)
+            ),
+        ]
+        arcs = (
+            BHyperarcSpec(
+                f"a{i}",
+                [f"n{i - 1}"],
+                f"n{i}",
+                70_000 if i % 1000 == 0 else 3,
+                "cap-regression",
+            )
+            for i in range(1, 5000)
+        )
+        result = BHypergraphEngine().solve_and_verify(iter(nodes), arcs)
+        self.assertEqual(len(result["dist"]), 5000)
+        self.assertEqual(result["dist"]["n4999"], 294_987)
+        self.assertEqual(result["max_target_cost"], 294_987)
+        self.assertEqual(result["cert_infinite_collapsed_to_finite"], 1)
+
+    def test_b_hypergraph_engine_normalizes_one_shot_tails_and_rejects_bad_inputs(self) -> None:
+        nodes = [
+            {"id": "base", "status": 1, "base_cost": 10},
+            {"id": "target", "status": 3, "is_target": True, "is_infinite": True},
+        ]
+        arcs = [
+            {
+                "arc_id": "large-weight",
+                "tails": (tail for tail in ["base"]),
+                "head": "target",
+                "weight": 200_000,
+                "source_module": "regression",
+            }
+        ]
+        engine = BHypergraphEngine()
+        result = engine.solve_and_verify(nodes, arcs)
+        self.assertEqual(result["dist"]["target"], 200_010)
+        self.assertEqual(result["finite_closure"]["nodes_reached"], 2)
+
+        with self.assertRaises(HypergraphInputError):
+            engine.solve_and_verify(nodes, arcs, cost_model=True)
+        with self.assertRaises(HypergraphInputError):
+            engine.solve_and_verify(
+                [{"id": "bad", "status": True}],
+                [],
+            )
+        with self.assertRaises(HypergraphInputError):
+            engine.solve_and_verify(
+                nodes,
+                [
+                    BHyperarcSpec("duplicate", ["base"], "target", 1, "test"),
+                    BHyperarcSpec("duplicate", ["base"], "target", 2, "test"),
+                ],
+            )
+
+    def test_b_hypergraph_engine_cost_models_and_refuted_tails(self) -> None:
+        nodes = [
+            {"id": "a", "status": 1, "base_cost": 2},
+            {"id": "b", "status": 1, "base_cost": 7},
+            {"id": "blocked", "status": 2},
+            {"id": "sum", "status": 3},
+            {"id": "max", "status": 3},
+            {"id": "never", "status": 3},
+        ]
+        arcs = [
+            BHyperarcSpec("sum", ["a", "b"], "sum", 3, "test"),
+            BHyperarcSpec("max", ["a", "b"], "max", 3, "test"),
+            BHyperarcSpec("blocked", ["a", "blocked"], "never", 1, "test"),
+        ]
+        engine = BHypergraphEngine()
+        additive = engine.solve_and_verify(nodes, arcs, cost_model=0)
+        bottleneck = engine.solve_and_verify(nodes, arcs, cost_model=1)
+        self.assertEqual(additive["dist"]["sum"], 12)
+        self.assertEqual(bottleneck["dist"]["max"], 10)
+        self.assertEqual(additive["dist"]["never"], INF_DIST)
+
     def test_zero_network_or_crawler_imports(self) -> None:
         for py_file in sorted(PKG_ROOT.glob("*.py")):
             tree = ast.parse(py_file.read_text(encoding="utf-8"), filename=str(py_file))
