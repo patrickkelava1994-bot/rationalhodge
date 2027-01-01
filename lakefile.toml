@@ -143,3 +143,6 @@ name = "ZeroPointMacaulayApolarityMonadBridge"
 
 [[lean_lib]]
 name = "RamanujanMonadRegularityContinuationBridge"
+
+[[lean_lib]]
+name = "ThreeQPythagoreanProbe"
