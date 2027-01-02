@@ -96,36 +96,6 @@ Both modules compile with zero `sorry`, zero `sorryAx`, zero `native_decide`, ze
 
 ---
 
-## Exact finite B-hypergraph solver
-
-`argon10_manifold.BHypergraphEngine` packages the MIT-licensed WST
-Layer-2 upgrade as a reusable Python module. It removes the old WASM
-node/arc layout limits and 16-bit weight truncation, preserves the
-suite's additive and max-bottleneck cost models, validates references,
-and cross-checks its Dijkstra result against an independent fixpoint
-solver. The existing Argon-10 network and dendritic soma are unchanged;
-the hypergraph engine is an additional component, not a claim that the
-network proves Hodge algebraicity.
-
-```python
-from argon10_manifold import BHyperarcSpec, BHypergraphEngine
-
-nodes = [
-    {"id": "base", "status": 1, "base_cost": 2},
-    {"id": "target", "status": 3, "is_target": True, "is_infinite": True},
-]
-arcs = [BHyperarcSpec("close", ["base"], "target", 200_000, "example")]
-result = BHypergraphEngine().solve_and_verify(nodes, arcs)
-assert result["dist"]["target"] == 200_002
-```
-
-Inputs must be finite iterables. Generators are accepted, but a truly
-infinite stream cannot be materialized or solved. `is_infinite` is a
-graph annotation used by the legacy certificate semantics; it is not a
-mathematical proof of an infinite-to-finite reduction.
-
----
-
 ## Quickstart
 
 ```bash

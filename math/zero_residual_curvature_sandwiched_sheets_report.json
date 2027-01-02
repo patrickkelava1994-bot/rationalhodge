@@ -1,0 +1,337 @@
+{
+  "suite_a_official_six": {
+    "kummer_chart": {
+      "status": "CERTIFIED_EXACT_ZERO",
+      "exact_Q_verified": true,
+      "witness_exact_Q": [
+        "1",
+        "1",
+        "-1",
+        "-1",
+        "-2",
+        "1",
+        "1"
+      ],
+      "nonzero_terms_count": 0,
+      "gradient_exact_Q": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "handoff": "grid",
+      "reason": null,
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "fuel_used": [
+        5,
+        5,
+        5
+      ]
+    },
+    "non_kummer_double_sextic": {
+      "status": "REJECTED",
+      "exact_Q_verified": false,
+      "witness_exact_Q": null,
+      "nonzero_terms_count": 10,
+      "gradient_exact_Q": [
+        "2",
+        "2",
+        "-2",
+        "-2",
+        "-4",
+        "2",
+        "2"
+      ],
+      "handoff": null,
+      "reason": "WASM residual or halt check failed",
+      "primes": null,
+      "fuel_used": null
+    },
+    "tiny_constant": {
+      "status": "REJECTED",
+      "exact_Q_verified": false,
+      "witness_exact_Q": null,
+      "nonzero_terms_count": 1,
+      "gradient_exact_Q": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "handoff": "grid",
+      "reason": "WASM residual or halt check failed",
+      "primes": null,
+      "fuel_used": null
+    },
+    "fermat114_euler": {
+      "status": "CERTIFIED_EXACT_ZERO",
+      "exact_Q_verified": true,
+      "witness_exact_Q": [
+        "1/114",
+        "1/114",
+        "1/114",
+        "1/114",
+        "1/114",
+        "1/114"
+      ],
+      "nonzero_terms_count": 0,
+      "gradient_exact_Q": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "handoff": "continuous",
+      "reason": null,
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "fuel_used": [
+        5,
+        5,
+        5
+      ]
+    },
+    "unresolved_nonhalting": {
+      "status": "REJECTED",
+      "exact_Q_verified": false,
+      "witness_exact_Q": null,
+      "nonzero_terms_count": 0,
+      "gradient_exact_Q": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "handoff": null,
+      "reason": "Coefficient identity or prerequisite remains open",
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "fuel_used": [
+        5,
+        5,
+        5
+      ]
+    },
+    "degree_limit": {
+      "status": "NEEDS_HIGHER_DEGREE_RUNG",
+      "exact_Q_verified": false,
+      "witness_exact_Q": null,
+      "nonzero_terms_count": 0,
+      "gradient_exact_Q": null,
+      "handoff": null,
+      "reason": "Full support exceeds rung; no terms were discarded",
+      "primes": null,
+      "fuel_used": null
+    }
+  },
+  "suite_b_macaulay_census": {
+    "prime": 1000003,
+    "hilbert_disj": [
+      1,
+      6,
+      21,
+      50,
+      90,
+      126,
+      141,
+      126,
+      90,
+      50,
+      21,
+      6,
+      1,
+      0
+    ],
+    "hilbert_seam": [
+      1,
+      6,
+      21,
+      50,
+      90,
+      126,
+      141,
+      126,
+      90,
+      50,
+      21,
+      6,
+      1,
+      0
+    ],
+    "disjoint_planes": {
+      "rk_A": 6,
+      "rk_B": 6,
+      "rk_joint_AB": 12,
+      "extra_freedoms_eaten": 6,
+      "moduli_total": 90,
+      "moduli_remaining_after_A": 84,
+      "moduli_remaining_after_AB": 78,
+      "pAA_mod_p": 454922,
+      "pBB_mod_p": 828327,
+      "pAB_mod_p": 758705,
+      "exact_minus_1_over_27": true,
+      "cos_theta": -0.037037037037037035,
+      "repulsion_angle_deg": 92.12255136214335
+    },
+    "sandwiched_pair": {
+      "rk_P2": 6,
+      "rk_S3": 6,
+      "rk_joint_P2_S3": 6,
+      "extra_freedoms_eaten": 0,
+      "antipodal_diffs_out_of_141": 0,
+      "homological_intersection_4x": -24,
+      "d0_dres_vs_delta": {
+        "d0_dres": 3,
+        "delta_P2": 27,
+        "mandatory_seam": true
+      }
+    },
+    "curvature_share_table": [
+      {
+        "name": "CI_K3",
+        "d": 4,
+        "s": 4,
+        "delta": 0,
+        "kappa_num": 1,
+        "kappa_den": 1,
+        "kappa": 1.0,
+        "max_disjoint": 1
+      },
+      {
+        "name": "S3",
+        "d": 3,
+        "s": 9,
+        "delta": 27,
+        "kappa_num": 1,
+        "kappa_den": 4,
+        "kappa": 0.25,
+        "max_disjoint": 4
+      },
+      {
+        "name": "S(2,2)",
+        "d": 4,
+        "s": 20,
+        "delta": 64,
+        "kappa_num": 1,
+        "kappa_den": 5,
+        "kappa": 0.2,
+        "max_disjoint": 5
+      },
+      {
+        "name": "S(1,2)",
+        "d": 3,
+        "s": 15,
+        "delta": 51,
+        "kappa_num": 3,
+        "kappa_den": 20,
+        "kappa": 0.15,
+        "max_disjoint": 6
+      },
+      {
+        "name": "Q^2",
+        "d": 2,
+        "s": 10,
+        "delta": 36,
+        "kappa_num": 1,
+        "kappa_den": 10,
+        "kappa": 0.1,
+        "max_disjoint": 10
+      },
+      {
+        "name": "P^2",
+        "d": 1,
+        "s": 7,
+        "delta": 27,
+        "kappa_num": 1,
+        "kappa_den": 28,
+        "kappa": 0.03571428571428571,
+        "max_disjoint": 28
+      }
+    ]
+  },
+  "suite_c_rg6_zero_residual": {
+    "H1_sandwiched_P2_H2_to_S3": {
+      "status": "CERTIFIED_EXACT_ZERO",
+      "exact_Q_verified": true,
+      "witness_exact_Q": [
+        "-1",
+        "1"
+      ],
+      "handoff": "grid",
+      "steps": 4,
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "fuel_used": [
+        5,
+        5,
+        5
+      ],
+      "reason": null
+    },
+    "H2_disjoint_P2A_minus_P2B": {
+      "status": "CERTIFIED_EXACT_ZERO",
+      "exact_Q_verified": true,
+      "witness_exact_Q": [
+        "1",
+        "-1"
+      ],
+      "handoff": "grid",
+      "steps": 4,
+      "primes": [
+        1000000007,
+        1000000009,
+        1000000021
+      ],
+      "fuel_used": [
+        5,
+        5,
+        5
+      ],
+      "reason": null
+    },
+    "H3_orthogonal_1e14_trap": {
+      "status": "REJECTED",
+      "exact_Q_verified": false,
+      "gradient_exact_Q": [
+        "0",
+        "0"
+      ],
+      "nonzero_terms_count": 3,
+      "handoff": "grid",
+      "eps_denom": "10400000000000000",
+      "reason": "WASM residual or halt check failed"
+    },
+    "H4_open_degree_cap_gate": {
+      "status": "REJECTED",
+      "exact_Q_verified": false,
+      "unresolved_obligations": [
+        "universal_k2_effective_degree_bound_Dmax"
+      ],
+      "reason": "Coefficient identity or prerequisite remains open"
+    }
+  }
+}

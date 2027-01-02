@@ -324,6 +324,28 @@ TOOLS_MANIFEST = [
             "required": ["query_text"],
         },
     },
+    {
+        "name": "glove_wasm_symmetry_certify",
+        "description": (
+            "Exact all-future symmetry certificate for a self-modifying layer-1 WASM neural core. "
+            "Runs the real binary, verifies the exact weight dynamics W_t = W_0 + C_t*P, uses the "
+            "watchdog bound to reduce ALL reachable future weight matrices to a finite set, and "
+            "certifies Aut(W) (neuron-permutation symmetry) for every one of them. Input: wasm_path, "
+            "wasm_base64, or wat_path; with none given it compiles the v5 engine itself."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "wasm_path": {"type": "string", "description": "Path to a layer-1 .wasm file."},
+                "wasm_base64": {"type": "string", "description": "Base64-encoded .wasm bytes."},
+                "wat_path": {"type": "string", "description": "Path to a .wat file to compile."},
+                "seed": {"type": "integer", "default": 202612305},
+                "steps": {"type": "integer", "default": 1500},
+                "gains": {"type": "array", "items": {"type": "integer"}},
+                "lut_spg": {"type": "boolean", "default": False},
+            },
+        },
+    },
 ]
 
 
@@ -408,6 +430,28 @@ def dispatch_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             context_texts=args.get("context_texts"),
             spiking_mode=str(args.get("spiking_mode", "proper_spiking")),
             n_graph_nodes=int(args.get("n_graph_nodes", 10)),
+        )
+    if name == "glove_wasm_symmetry_certify":
+        import base64 as _b64
+        import os as _os
+        import tempfile as _tf
+        sandbox = Path(_os.environ.get("GLOVE_NEURAL_WORKSPACE", "/home/pat/workspace/weather9_balanced_depth_fork")) / "argon10_wasm_dual_sandbox"
+        if str(sandbox) not in sys.path:
+            sys.path.insert(0, str(sandbox))
+        import wasm_symmetry_certify as wsc
+        wasm_path = args.get("wasm_path")
+        if args.get("wasm_base64"):
+            fd, tmp = _tf.mkstemp(suffix=".wasm")
+            with _os.fdopen(fd, "wb") as fh:
+                fh.write(_b64.b64decode(args["wasm_base64"]))
+            wasm_path = tmp
+        return wsc.certify(
+            wasm=wasm_path,
+            wat=args.get("wat_path"),
+            seed=int(args.get("seed", 202612305)),
+            steps=int(args.get("steps", 1500)),
+            gains=args.get("gains"),
+            lut_spg=bool(args.get("lut_spg", False)),
         )
     raise ValueError(f"Unknown GLOVE MCP tool: {name}")
 

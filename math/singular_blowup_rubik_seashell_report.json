@@ -1,0 +1,200 @@
+{
+  "experiment_a_node_counts": [
+    {
+      "name": "CI_K3",
+      "d": 4,
+      "s": 4,
+      "g": 3,
+      "e1": 1,
+      "delta": 0,
+      "N_formula": 0,
+      "N_exact": 0,
+      "squarefree": true,
+      "method": "Fermat smooth gradient check"
+    },
+    {
+      "name": "P2",
+      "d": 1,
+      "s": 7,
+      "g": 0,
+      "e1": 1,
+      "delta": 27,
+      "N_formula": 9,
+      "N_exact": 9,
+      "squarefree": true,
+      "method": "Res_z5(B3, C3) on P^2"
+    },
+    {
+      "name": "S3_cubic",
+      "d": 3,
+      "s": 9,
+      "g": 1,
+      "e1": 1,
+      "delta": 27,
+      "N_formula": 9,
+      "N_exact": 9,
+      "squarefree": true,
+      "method": "Res_z4(F3, B3) on {L1=0}"
+    },
+    {
+      "name": "Q2",
+      "d": 2,
+      "s": 10,
+      "g": 0,
+      "e1": 1,
+      "delta": 36,
+      "N_formula": 12,
+      "N_exact": 12,
+      "squarefree": true,
+      "method": "Res_u(Q2', B3) on P^1 x P^1"
+    },
+    {
+      "name": "S(1,2)",
+      "d": 3,
+      "s": 15,
+      "g": 0,
+      "e1": 1,
+      "delta": 51,
+      "N_formula": 17,
+      "N_exact": 17,
+      "raw_resultant_deg": 21,
+      "spurious_v0_deg": 4,
+      "squarefree": true,
+      "method": "Res_u(HB syzygy) / Q1|_{v=0} on F_1"
+    },
+    {
+      "name": "S(2,2)",
+      "d": 4,
+      "s": 20,
+      "g": 0,
+      "e1": 2,
+      "delta": 64,
+      "N_formula": 32,
+      "N_exact": 32,
+      "hessian_f1_rank": 6,
+      "hessian_f1_det": 4,
+      "squarefree": true,
+      "method": "exact 6-coord gcd of Res_u(grad G - mu grad f1)"
+    }
+  ],
+  "experiment_b_blowup_seashell": {
+    "cocycle_units_q": [
+      "7/5",
+      "-11/13",
+      "19/3"
+    ],
+    "cocycle_residual_q": "0",
+    "puddle_interval_q": [
+      "-101/10000000000000000",
+      "-99/10000000000000000"
+    ],
+    "puddle_excluded": true,
+    "trajectory": [
+      {
+        "step": 0,
+        "label": "Outer Shell S_40",
+        "kind": "init",
+        "delta": 1120,
+        "d": 40,
+        "s": 680,
+        "g": 0,
+        "e1": 1,
+        "theta": 3.2,
+        "E_period": 0,
+        "N": 682,
+        "in_burkhardt_e1_window": false,
+        "radial_gap_r2_theta2": 10.24
+      },
+      {
+        "step": 1,
+        "label": "Involute Unwind",
+        "kind": "seashell_descent",
+        "delta": 1120,
+        "d": 40,
+        "s": 680,
+        "g": 0,
+        "e1": 1,
+        "theta": 1.8,
+        "E_period": 0,
+        "N": 682,
+        "in_burkhardt_e1_window": false,
+        "radial_gap_r2_theta2": 3.24
+      },
+      {
+        "step": 2,
+        "label": "Tabu Reject 1e-14",
+        "kind": "tabu_reject",
+        "delta": 1120,
+        "d": 40,
+        "s": 680,
+        "g": 0,
+        "e1": 1,
+        "theta": 1.8,
+        "E_period": 0,
+        "N": 682,
+        "in_burkhardt_e1_window": false,
+        "radial_gap_r2_theta2": 3.24
+      },
+      {
+        "step": 3,
+        "label": "Rubik CI+Gorenstein",
+        "kind": "rubik_jump",
+        "delta": 115,
+        "d": 5,
+        "s": 35,
+        "g": 0,
+        "e1": 2,
+        "theta": 1.15,
+        "E_period": 0,
+        "N": 49,
+        "in_burkhardt_e1_window": true,
+        "radial_gap_r2_theta2": 1.3225
+      },
+      {
+        "step": 4,
+        "label": "Rubik -> S(2,2)",
+        "kind": "rubik_jump",
+        "delta": 64,
+        "d": 4,
+        "s": 20,
+        "g": 0,
+        "e1": 2,
+        "theta": 0.65,
+        "E_period": 0,
+        "N": 32,
+        "in_burkhardt_e1_window": true,
+        "radial_gap_r2_theta2": 0.4225
+      },
+      {
+        "step": 5,
+        "label": "Rubik -> P^2 (e1=1!)",
+        "kind": "rubik_jump",
+        "delta": 27,
+        "d": 1,
+        "s": 7,
+        "g": 0,
+        "e1": 1,
+        "theta": 0.25,
+        "E_period": 0,
+        "N": 9,
+        "in_burkhardt_e1_window": true,
+        "radial_gap_r2_theta2": 0.0625
+      },
+      {
+        "step": 6,
+        "label": "Core -> CI_K3",
+        "kind": "terminal_blowup",
+        "delta": 0,
+        "d": 4,
+        "s": 4,
+        "g": 3,
+        "e1": 1,
+        "theta": 0.0,
+        "E_period": 0,
+        "N": 0,
+        "in_burkhardt_e1_window": true,
+        "radial_gap_r2_theta2": 0.0
+      }
+    ]
+  }
+}

@@ -5,7 +5,7 @@ glove_mcp_server.py
 Model Context Protocol (MCP) JSON-RPC 2.0 Stdio Server for Project "GLOVE":
   Geometric Lock-in, Oracle-Vortex & Algebraic Verification Engine.
 
-Exposes mathematical discovery, exact finite-degree certification, and verification tools to MCP clients:
+Exposes 5 intelligent mathematical discovery & verification tools to Antigravity / MCP clients:
   1. `glove_siegert_moe_lockin`:
      Argon-10 Spiking Dendritic Siegert Soma + Learnable-Window Conjunctive SoftMoE
      (learns window count, offsets, lengths; certifies `hodge116` hard conjunctive rational
@@ -39,8 +39,6 @@ if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
 import glove_engine as ge
-import exact_algebraicity as ea
-import three_q_probe as tqp
 
 
 TOOLS_MANIFEST = [
@@ -122,44 +120,6 @@ TOOLS_MANIFEST = [
                 "radius_inv": {"type": "integer", "default": 512},
                 "verify_in_lean": {"type": "boolean", "default": False},
             },
-        },
-    },
-    {
-        "name": "glove_exact_polynomial_matrix",
-        "description": (
-            "Build an exact rational evaluation matrix for homogeneous or total-degree-bounded "
-            "polynomials, then return its rank, determinant when square, and an exact kernel basis. "
-            "Certifies only relations or exclusions in the requested finite degree space."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "points": {
-                    "type": "array",
-                    "items": {"type": "array", "items": {"type": "string"}},
-                    "description": "Exact rational coordinates, e.g. '5', '-2/3'; decimals are exact rationals as written.",
-                },
-                "degree": {"type": "integer", "minimum": 0, "maximum": 12},
-                "homogeneous": {"type": "boolean", "default": True},
-                "variable_names": {"type": "array", "items": {"type": "string"}},
-                "include_matrix": {"type": "boolean", "default": True},
-            },
-            "required": ["points", "degree"],
-        },
-    },
-    {
-        "name": "glove_diagonal_lattice_certificate",
-        "description": (
-            "Verify the finite Cantor/Newton diagonalization certificate: the evaluation matrix of "
-            "binom(X,a)binom(Y,b) on lattice points (i,j), ordered by total degree up to d, is unit "
-            "lower triangular. This is not a transcendence test for an arbitrary number."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "degree": {"type": "integer", "minimum": 0, "maximum": 50},
-            },
-            "required": ["degree"],
         },
     },
     {
@@ -338,44 +298,6 @@ TOOLS_MANIFEST = [
         },
     },
     {
-        "name": "glove_three_q_argon_probe",
-        "description": (
-            "Run the uploaded 3-Q Pythagorean/LLL experiment on three decimal-string inputs and "
-            "feed its report as context to an Argon10 forward pass. LLL matches are heuristic only; "
-            "neither output certifies algebraicity, transcendence, algebraic independence, or Hodge."
-        ),
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "x_values": {
-                    "type": "array",
-                    "items": {"type": "string"},
-                    "minItems": 3,
-                    "maxItems": 3,
-                    "description": "Three finite decimal strings [X1, X2, X3].",
-                },
-                "max_degree": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 3,
-                    "default": 2,
-                    "description": "Maximum total degree for the heuristic monomial relation search.",
-                },
-                "query_text": {
-                    "type": "string",
-                    "default": "Summarize the supplied numerical relation-probe report without claiming a proof.",
-                },
-                "spiking_mode": {
-                    "type": "string",
-                    "enum": ["proper_spiking", "continuous"],
-                    "default": "proper_spiking",
-                },
-                "n_graph_nodes": {"type": "integer", "default": 10},
-            },
-            "required": ["x_values"],
-        },
-    },
-    {
         "name": "glove_argon10_manifold_forward",
         "description": (
             "Run a full offline forward pass through the standalone Argon10ManifoldNetwork "
@@ -402,45 +324,32 @@ TOOLS_MANIFEST = [
             "required": ["query_text"],
         },
     },
+    {
+        "name": "glove_wasm_symmetry_certify",
+        "description": (
+            "Exact all-future symmetry certificate for a self-modifying layer-1 WASM neural core. "
+            "Runs the real binary, verifies the exact weight dynamics W_t = W_0 + C_t*P, uses the "
+            "watchdog bound to reduce ALL reachable future weight matrices to a finite set, and "
+            "certifies Aut(W) (neuron-permutation symmetry) for every one of them. Input: wasm_path, "
+            "wasm_base64, or wat_path; with none given it compiles the v5 engine itself."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "wasm_path": {"type": "string", "description": "Path to a layer-1 .wasm file."},
+                "wasm_base64": {"type": "string", "description": "Base64-encoded .wasm bytes."},
+                "wat_path": {"type": "string", "description": "Path to a .wat file to compile."},
+                "seed": {"type": "integer", "default": 202612305},
+                "steps": {"type": "integer", "default": 1500},
+                "gains": {"type": "array", "items": {"type": "integer"}},
+                "lut_spg": {"type": "boolean", "default": False},
+            },
+        },
+    },
 ]
 
 
 def dispatch_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
-    if name == "glove_three_q_argon_probe":
-        probe_report = tqp.run_three_q_probe(
-            x_values=args["x_values"],
-            max_degree=int(args.get("max_degree", 2)),
-        )
-        neural_report = ge.argon10_manifold_forward(
-            query_text=str(args.get(
-                "query_text",
-                "Summarize the supplied numerical relation-probe report without claiming a proof.",
-            )),
-            context_texts=[
-                "Numerical 3-Q report; relation candidates are not mathematical certificates.",
-                json.dumps(probe_report, sort_keys=True),
-            ],
-            spiking_mode=str(args.get("spiking_mode", "proper_spiking")),
-            n_graph_nodes=int(args.get("n_graph_nodes", 10)),
-        )
-        return {
-            "arithmetic_probe": probe_report,
-            "argon10_context_pass": neural_report,
-            "integration_scope": (
-                "The probe report is passed as text context to Argon10. The neural forward-pass "
-                "metrics do not validate or certify any arithmetic or Hodge claim."
-            ),
-        }
-    if name == "glove_exact_polynomial_matrix":
-        return ea.exact_polynomial_matrix(
-            points=args["points"],
-            degree=args["degree"],
-            homogeneous=args.get("homogeneous", True),
-            variable_names=args.get("variable_names"),
-            include_matrix=args.get("include_matrix", True),
-        )
-    if name == "glove_diagonal_lattice_certificate":
-        return ea.diagonal_lattice_certificate(degree=args["degree"])
     if name == "glove_siegert_moe_lockin":
         return ge.siegert_moe_lockin(
             true_p_int=args.get("true_p_int", [19, -27, 11, -5]),
@@ -521,6 +430,28 @@ def dispatch_tool(name: str, args: Dict[str, Any]) -> Dict[str, Any]:
             context_texts=args.get("context_texts"),
             spiking_mode=str(args.get("spiking_mode", "proper_spiking")),
             n_graph_nodes=int(args.get("n_graph_nodes", 10)),
+        )
+    if name == "glove_wasm_symmetry_certify":
+        import base64 as _b64
+        import os as _os
+        import tempfile as _tf
+        sandbox = Path(_os.environ.get("GLOVE_NEURAL_WORKSPACE", "/home/pat/workspace/weather9_balanced_depth_fork")) / "argon10_wasm_dual_sandbox"
+        if str(sandbox) not in sys.path:
+            sys.path.insert(0, str(sandbox))
+        import wasm_symmetry_certify as wsc
+        wasm_path = args.get("wasm_path")
+        if args.get("wasm_base64"):
+            fd, tmp = _tf.mkstemp(suffix=".wasm")
+            with _os.fdopen(fd, "wb") as fh:
+                fh.write(_b64.b64decode(args["wasm_base64"]))
+            wasm_path = tmp
+        return wsc.certify(
+            wasm=wasm_path,
+            wat=args.get("wat_path"),
+            seed=int(args.get("seed", 202612305)),
+            steps=int(args.get("steps", 1500)),
+            gains=args.get("gains"),
+            lut_spg=bool(args.get("lut_spg", False)),
         )
     raise ValueError(f"Unknown GLOVE MCP tool: {name}")
 

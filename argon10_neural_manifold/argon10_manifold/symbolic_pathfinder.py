@@ -915,6 +915,68 @@ class ToleranceFloorRationalPathfinder:
             acc = acc * iv + RationalInterval(c)
         return acc
 
+    @staticmethod
+    def symbolic_grid(w: torch.Tensor) -> torch.Tensor:
+        """Integer forward value with an identity derivative."""
+        return w + (torch.round(w) - w).detach()
+
+    def optimize_coefficient_identity(
+        self, A_q, b_q, *, denominator=1, radius=1, max_radius=128, expand_every=24,
+        max_steps=600, lr=0.15, integer_pull=0.002, tolerance=1e-11,
+        device="auto", log_coordinate=None, sheets=1,
+    ) -> Dict[str, Any]:
+        """Propose numerators for A (n / denominator) = b. Never certify a float."""
+        if any(type(k) is not int or k < 1 for k in
+               (denominator, radius, max_radius, expand_every, max_steps, sheets)):
+            raise ValueError("Grid and step counts must be positive integers")
+        if (not 1e-13 <= tolerance <= 1e-10 or not 0 < lr <= 10 or not 0 <= integer_pull <= 1
+                or not radius <= max_radius <= 2**40 or max_steps > 20000 or sheets > 32):
+            raise ValueError("Unsupported training configuration")
+        if device == "auto":
+            device = "cuda" if torch.cuda.is_available() else "cpu"
+        if device not in ("cpu", "cuda"):
+            raise ValueError("Select cpu, cuda or auto for float64")
+        a = torch.tensor([[float(x) for x in row] for row in A_q], dtype=torch.float64, device=device)
+        b = a.new_tensor([float(x) for x in b_q])
+        w = nn.Parameter(a.new_zeros(a.shape[1]))
+        opt = torch.optim.Adam([w], lr=lr)
+        # Relative weighting is for conditioning only. The handoff uses raw residuals.
+        scale = (a.abs().amax(dim=1) / denominator).clamp(min=1e-30)
+        if sheets > 1:
+            if log_coordinate is None or not math.isfinite(log_coordinate):
+                raise ValueError("Set a finite real log_coordinate for multi-sheet guidance")
+            u = log_coordinate + 2j * torch.pi * torch.arange(sheets, device=device, dtype=w.dtype)
+        radii = [radius]
+        for step in range(max_steps + 1):
+            n = self.symbolic_grid(w)
+            hard = a @ (n / denominator) - b
+            relaxed = a @ (w / denominator) - b
+            h, r = float(hard.detach().abs().max()), float(relaxed.detach().abs().max())
+            if not math.isfinite(h + r):
+                raise ValueError("Non-finite float64 guidance")
+            if min(h, r) <= tolerance or step == max_steps:
+                return {"device": str(a.device), "steps": step, "radii": radii,
+                        "numerators": [int(x) for x in n.detach().tolist()],
+                        "handoff": "grid" if h <= tolerance else "continuous" if r <= tolerance else None,
+                        "grid_residual": h, "continuous_residual": r, "tolerance": tolerance}
+            # Anneal toward the continuous loss for rationals outside the chosen grid.
+            mix = max(0.0, 1 - 3 * step / max_steps)
+            loss = mix * (hard / scale).square().mean() + (1 - mix) * (relaxed / scale).square().mean()
+            loss = loss + mix * integer_pull * torch.sin(torch.pi * w).square().mean()
+            if sheets > 1:
+                # t=exp(u), t^w on successive sheets. Only the phase is compared.
+                values = torch.exp(u[:, None] * w[None, :])
+                phase = values / values.abs().clamp(min=1e-30)
+                loss = loss + mix * integer_pull * (phase[1:] - phase[:1]).abs().square().mean()
+            opt.zero_grad()
+            self.pathfinder_loss(w, loss).backward()
+            opt.step()
+            if (step + 1) % expand_every == 0 and radius < max_radius:
+                radius = min(2 * radius, max_radius)
+                radii.append(radius)
+            with torch.no_grad():
+                w.clamp_(-radius, radius)
+
     def optimize_polynomial_with_rational_detour(
         self,
         coeffs: Sequence[Any],

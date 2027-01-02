@@ -1,11 +1,5 @@
 """Standalone Argon-10 Neural Manifold Package (offline, zero crawler dependencies)."""
 
-from .b_hypergraph_engine import (
-    BHyperarcSpec,
-    BHypergraphEngine,
-    HypergraphInputError,
-    INF_DIST,
-)
 from .combinatorics_attention import (
     ConvolutionalCombinatoricsManifoldScanner,
     FuzzyCodebookAttentionBridge,
@@ -143,10 +137,6 @@ from .topology_pde import (
 __version__ = "1.0.0"
 
 __all__ = [
-    "BHyperarcSpec",
-    "BHypergraphEngine",
-    "HypergraphInputError",
-    "INF_DIST",
     "Argon10ManifoldNetwork",
     "OfflineCodebookTokenizer",
     "GAMMA_RIEMANN_ZETA",

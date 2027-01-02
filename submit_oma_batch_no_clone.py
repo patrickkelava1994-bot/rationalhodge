@@ -97,6 +97,8 @@ WAVE1_FILES = [
     "reductions/wp-hodge-conjecture.R3.H2.R1.H3.R2.H3.R1.H3.R1.lean",
     "proofs/wp-hodge-conjecture.R2.H3.R3.H1.R1.H2.R1.H1.R1.H2.lean",
     "proofs/wp-hodge-conjecture.R2.H3.R3.H1.R1.H2.R1.H1.R1.H3.lean",
+    "proofs/wp-hodge-conjecture.R2.H3.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "proofs/wp-hodge-conjecture.R2.H3.R1.H2.R3.H1.R1.H1.R1.H2.lean",
 ]
 
 WAVE2_FILES = [
@@ -383,6 +385,12 @@ def main() -> int:
             {"path": rel, "mode": "100644", "type": "blob", "sha": blob["sha"]}
         )
 
+    # Append-only: if the PR branch already exists, stack a NEW commit on its current head
+    # (never rewrite/drop existing PR commits).
+    existing_ref = gh_api(f"repos/{args.fork}/git/ref/heads/{args.branch}", allow_404=True)
+    if existing_ref is not None:
+        head_sha = existing_ref["object"]["sha"]
+        base_tree_sha = gh_api(f"repos/{args.fork}/git/commits/{head_sha}")["tree"]["sha"]
     print(f"[4/6] Creating tree & commit parented on {head_sha[:12]}...")
     new_tree = gh_api(
         f"repos/{args.fork}/git/trees",
@@ -403,7 +411,6 @@ def main() -> int:
     print(f"      Commit created: {commit_sha}")
 
     print(f"[5/6] Updating branch refs/heads/{args.branch} on {args.fork}...")
-    existing_ref = gh_api(f"repos/{args.fork}/git/ref/heads/{args.branch}", allow_404=True)
     if existing_ref is None:
         gh_api(
             f"repos/{args.fork}/git/refs",
@@ -414,7 +421,7 @@ def main() -> int:
         gh_api(
             f"repos/{args.fork}/git/refs/heads/{args.branch}",
             method="PATCH",
-            payload={"sha": commit_sha, "force": True},
+            payload={"sha": commit_sha, "force": False},
         )
     print(f"      Branch ready: https://github.com/{args.fork}/tree/{args.branch}")
 

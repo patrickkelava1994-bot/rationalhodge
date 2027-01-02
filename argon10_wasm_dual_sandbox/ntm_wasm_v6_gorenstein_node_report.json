@@ -1,0 +1,204 @@
+{
+  "campaign": "wasm_v6_gorenstein_catalecticant_complete_wall_guard",
+  "wasm_bytes": 711,
+  "wasm_pages": 10,
+  "elapsed_sec": 238.98,
+  "total_tested": 24,
+  "exact_correct": 24,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "records": [
+    {
+      "id": "smooth_0",
+      "true_class": "smooth",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 21,
+      "pred": "smooth"
+    },
+    {
+      "id": "smooth_1",
+      "true_class": "smooth",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 21,
+      "pred": "smooth"
+    },
+    {
+      "id": "smooth_2",
+      "true_class": "smooth",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 21,
+      "pred": "smooth"
+    },
+    {
+      "id": "smooth_3",
+      "true_class": "smooth",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 21,
+      "pred": "smooth"
+    },
+    {
+      "id": "smooth_4",
+      "true_class": "smooth",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 21,
+      "pred": "smooth"
+    },
+    {
+      "id": "smooth_5",
+      "true_class": "smooth",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 21,
+      "pred": "smooth"
+    },
+    {
+      "id": "isolated_node_0",
+      "true_class": "isolated_node",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 1,
+      "pred": "isolated_node"
+    },
+    {
+      "id": "isolated_node_1",
+      "true_class": "isolated_node",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 1,
+      "pred": "isolated_node"
+    },
+    {
+      "id": "isolated_node_2",
+      "true_class": "isolated_node",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 1,
+      "pred": "isolated_node"
+    },
+    {
+      "id": "isolated_node_3",
+      "true_class": "isolated_node",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 1,
+      "pred": "isolated_node"
+    },
+    {
+      "id": "isolated_node_4",
+      "true_class": "isolated_node",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 1,
+      "pred": "isolated_node"
+    },
+    {
+      "id": "isolated_node_5",
+      "true_class": "isolated_node",
+      "rk8": 1197,
+      "rk10": 2982,
+      "wasm_cat_rk": 1,
+      "pred": "isolated_node"
+    },
+    {
+      "id": "singular_line_0",
+      "true_class": "singular_line",
+      "rk8": 1197,
+      "rk10": 2981,
+      "wasm_cat_rk": null,
+      "pred": "singular_line"
+    },
+    {
+      "id": "singular_line_1",
+      "true_class": "singular_line",
+      "rk8": 1197,
+      "rk10": 2981,
+      "wasm_cat_rk": null,
+      "pred": "singular_line"
+    },
+    {
+      "id": "singular_line_2",
+      "true_class": "singular_line",
+      "rk8": 1197,
+      "rk10": 2981,
+      "wasm_cat_rk": null,
+      "pred": "singular_line"
+    },
+    {
+      "id": "singular_line_3",
+      "true_class": "singular_line",
+      "rk8": 1197,
+      "rk10": 2981,
+      "wasm_cat_rk": null,
+      "pred": "singular_line"
+    },
+    {
+      "id": "singular_line_4",
+      "true_class": "singular_line",
+      "rk8": 1197,
+      "rk10": 2981,
+      "wasm_cat_rk": null,
+      "pred": "singular_line"
+    },
+    {
+      "id": "singular_line_5",
+      "true_class": "singular_line",
+      "rk8": 1197,
+      "rk10": 2981,
+      "wasm_cat_rk": null,
+      "pred": "singular_line"
+    },
+    {
+      "id": "singular_plane_0",
+      "true_class": "singular_plane",
+      "rk8": 1191,
+      "rk10": null,
+      "wasm_cat_rk": null,
+      "pred": "singular_plane"
+    },
+    {
+      "id": "singular_plane_1",
+      "true_class": "singular_plane",
+      "rk8": 1191,
+      "rk10": null,
+      "wasm_cat_rk": null,
+      "pred": "singular_plane"
+    },
+    {
+      "id": "singular_plane_2",
+      "true_class": "singular_plane",
+      "rk8": 1191,
+      "rk10": null,
+      "wasm_cat_rk": null,
+      "pred": "singular_plane"
+    },
+    {
+      "id": "singular_plane_3",
+      "true_class": "singular_plane",
+      "rk8": 1191,
+      "rk10": null,
+      "wasm_cat_rk": null,
+      "pred": "singular_plane"
+    },
+    {
+      "id": "singular_plane_4",
+      "true_class": "singular_plane",
+      "rk8": 1191,
+      "rk10": null,
+      "wasm_cat_rk": null,
+      "pred": "singular_plane"
+    },
+    {
+      "id": "singular_plane_5",
+      "true_class": "singular_plane",
+      "rk8": 1191,
+      "rk10": null,
+      "wasm_cat_rk": null,
+      "pred": "singular_plane"
+    }
+  ]
+}

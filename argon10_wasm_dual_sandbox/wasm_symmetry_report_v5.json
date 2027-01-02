@@ -1,0 +1,42 @@
+{
+  "wasm": "/tmp/layer1_ntm_seam_v5_symcert.wasm",
+  "wasm_imports": 0,
+  "seed": 202612305,
+  "steps_run": 1500,
+  "gains_cycle": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    25000
+  ],
+  "watchdog_resets_observed": 112,
+  "derived_pattern_is_permutation": true,
+  "derived_sigma_matches_5i_plus_3_mod_32": true,
+  "exact_model_W_t_eq_W0_plus_C_t_P_on_every_step": true,
+  "observed_C_range": [
+    -49984,
+    50085
+  ],
+  "distinct_C_observed": 293,
+  "reachable_C_interval": [
+    -65520,
+    65520
+  ],
+  "reachable_weight_matrices": 131041,
+  "observed_C_inside_interval": true,
+  "off_pattern_entries_within_watchdog": true,
+  "Aut_W0_order": 1,
+  "Aut_P_order_centralizer_of_sigma": 32,
+  "sigma_cycle_type": {
+    "32": 1
+  },
+  "C_values_with_nontrivial_symmetry": [],
+  "C_values_needing_search_but_trivial": 0,
+  "all_future_states_symmetry_broken": true,
+  "lut_odd_symmetry_mismatches_of_256": 256,
+  "elapsed_sec": 12.78,
+  "verdict": "Every weight matrix this core can EVER hold (any inputs, any number of steps, any gain) is one of 131041 matrices W0 + C*P. For ALL of them Aut(W) = {id}: permutation symmetry is broken now and forever."
+}
